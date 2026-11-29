@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795357661799,
+  "lastUpdate": 1795933337126,
   "repoUrl": "https://github.com/Chris-Wolfgang/IComparable-Extensions",
   "entries": {
     "Mutation score": [
@@ -183,6 +183,33 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/Chris-Wolfgang/IComparable-Extensions/commit/24cd3793b24a60ff6eef990ccd9c0b7b4d443d32"
         },
         "date": 1795357658020,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.IComparable.Tests.Unit)",
+            "value": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang",
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "8ac355ee7666737b460e0d35de83bd89606d262b",
+          "message": "ci: install the .NET 11.0.x SDK and run net11.0 in every test stage (#429) (#482)\n\n* ci: install the .NET 11.0.x SDK and run net11.0 in every test stage (#429)\n\nEvery setup-dotnet list gains 11.0.x, so the global.json move to SDK 11\nin the next PR does not leave a workflow without a matching SDK. The\nStage 1 and Stage 2 TFM allowlists in pr.yaml gain 11\\.0, matching\nrepo-template (Stage 3 already had it). Directory.Build.props forces the\nNuGet Microsoft.NETCore.App.Ref pack for net11.0 under src/, because\nSDK 11.0.100's bundled pack differs between Linux and Windows and would\nbreak the reproducible-build comparison. It is inert until a src/\nproject targets net11.0.\n\nRequired-check job names are unchanged.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* ci: scripts/build-pr.ps1 Stage 2 TFM filter gains 11\\.0 (#429)\n\nThe local mirror of pr.yaml Stage 2 would otherwise skip net11.0 with\nno error. It is a protected file here, so it belongs in this PR.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-28T18:51:53Z",
+          "url": "https://github.com/Chris-Wolfgang/IComparable-Extensions/commit/8ac355ee7666737b460e0d35de83bd89606d262b"
+        },
+        "date": 1795933332910,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
