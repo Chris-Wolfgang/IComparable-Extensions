@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795892264707,
+  "lastUpdate": 1796059162575,
   "repoUrl": "https://github.com/Chris-Wolfgang/IComparable-Extensions",
   "entries": {
     "BenchmarkDotNet": [
@@ -1920,6 +1920,126 @@ window.BENCHMARK_DATA = {
             "value": 33.42644970615705,
             "unit": "ns",
             "range": "± 0.1392216608181459"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "468a0faff81db3412b4a881ca6243558283b5814",
+          "message": "build: target net11.0 and pin SDK 11.0.100 (#429) (#483)\n\n* build: target net11.0 and pin SDK 11.0.100 (#429)\n\nglobal.json moves to SDK 11.0.100 (rollForward latestFeature), synced\nfrom repo-template. The library and the unit tests gain net11.0 on their\nsingle-line TargetFrameworks; the unit tests' modern-slot package group\ncovers net11.0. scripts/build-pr.ps1's Stage 2 TFM filter gains 11\\.0,\nand the docs that named the .NET 10 SDK now name .NET 11.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* build: move the build-pr.ps1 TFM filter change to #482 (protected file)\n\nscripts/build-pr.ps1 is a protected file in this repo, so the Protected\nFiles Guard requires it in the configuration-only PR below.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n* build: keep main's build-pr.ps1 (#482 already added net11.0 to its TFM filter)\n\nThe branch still carried the pre-#482 filter, so its diff vs main undid #482's\n11\\.0 entry and tripped the Protected Files Guard.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-11-30T12:14:30-05:00",
+          "tree_id": "5ef4d6544c4c1c125d9393f4dc4fa029d0955be0",
+          "url": "https://github.com/Chris-Wolfgang/IComparable-Extensions/commit/468a0faff81db3412b4a881ca6243558283b5814"
+        },
+        "date": 1796059161677,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_Int_Inside",
+            "value": 0.14497923540572324,
+            "unit": "ns",
+            "range": "± 0.0004146894799735472"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_Int_Inside",
+            "value": 0.42302170768380165,
+            "unit": "ns",
+            "range": "± 0.0017645259623825865"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_Int_AtLower",
+            "value": 0.00014393962919712067,
+            "unit": "ns",
+            "range": "± 0.0002493107509920376"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_Int_AtLower",
+            "value": 0.4205959600706895,
+            "unit": "ns",
+            "range": "± 0.0025766372186705046"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_String_Inside",
+            "value": 43.43121067682902,
+            "unit": "ns",
+            "range": "± 0.07499530069376274"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_String_Inside",
+            "value": 48.238117069005966,
+            "unit": "ns",
+            "range": "± 0.16126924613364357"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_String_AtLower",
+            "value": 1.7205642648041248,
+            "unit": "ns",
+            "range": "± 0.003470712262396875"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_String_AtLower",
+            "value": 4.0649028445283575,
+            "unit": "ns",
+            "range": "± 0.0135308326802898"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_Int_Inside",
+            "value": 0.15027546137571335,
+            "unit": "ns",
+            "range": "± 0.0028158207294672957"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_Int_Inside",
+            "value": 0.680400125682354,
+            "unit": "ns",
+            "range": "± 0.0006985489788104262"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_Int_AtLower",
+            "value": 0.000900905579328537,
+            "unit": "ns",
+            "range": "± 0.0015604142362192997"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_Int_AtLower",
+            "value": 0.6821432150900364,
+            "unit": "ns",
+            "range": "± 0.0018161211001162653"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_String_Inside",
+            "value": 43.10816596945127,
+            "unit": "ns",
+            "range": "± 0.25440574345872513"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_String_Inside",
+            "value": 42.79298338294029,
+            "unit": "ns",
+            "range": "± 0.11442687306348895"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_String_AtLower",
+            "value": 23.053629646698635,
+            "unit": "ns",
+            "range": "± 0.08744074566060689"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_String_AtLower",
+            "value": 22.888222912947338,
+            "unit": "ns",
+            "range": "± 0.058208042073041984"
           }
         ]
       }
