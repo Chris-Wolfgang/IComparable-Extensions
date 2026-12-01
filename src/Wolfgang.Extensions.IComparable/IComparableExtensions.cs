@@ -14,8 +14,16 @@ public static partial class IComparableExtensions
     /// </summary>
     /// <typeparam name="T">The type of the values being compared.</typeparam>
     /// <param name="value">The value to compare.</param>
-    /// <param name="lowerBound">The exclusive lower bound of the range.</param>
-    /// <param name="upperBound">The exclusive upper bound of the range.</param>
+    /// <param name="lowerBound">The exclusive lower bound of the range. It is passed to
+    /// <see cref="IComparable{T}.CompareTo(T)"/> unchanged, so a <see langword="null"/>
+    /// <paramref name="lowerBound"/> follows that type's contract: for a type that orders
+    /// <see langword="null"/> before every other value, such as <see cref="string"/>, it means
+    /// no lower limit.</param>
+    /// <param name="upperBound">The exclusive upper bound of the range. It is passed to
+    /// <see cref="IComparable{T}.CompareTo(T)"/> unchanged, so a <see langword="null"/>
+    /// <paramref name="upperBound"/> follows that type's contract: for a type that orders
+    /// <see langword="null"/> before every other value, such as <see cref="string"/>, no
+    /// value is in the range.</param>
     /// <returns>
     /// <see langword="true"/> if <paramref name="value"/> is greater than
     /// <paramref name="lowerBound"/> and less than <paramref name="upperBound"/>;
@@ -57,8 +65,16 @@ public static partial class IComparableExtensions
     /// </summary>
     /// <typeparam name="T">The type of the values being compared.</typeparam>
     /// <param name="value">The value to compare.</param>
-    /// <param name="lowerBound">The inclusive lower bound of the range.</param>
-    /// <param name="upperBound">The inclusive upper bound of the range.</param>
+    /// <param name="lowerBound">The inclusive lower bound of the range. It is passed to
+    /// <see cref="IComparable{T}.CompareTo(T)"/> unchanged, so a <see langword="null"/>
+    /// <paramref name="lowerBound"/> follows that type's contract: for a type that orders
+    /// <see langword="null"/> before every other value, such as <see cref="string"/>, it means
+    /// no lower limit.</param>
+    /// <param name="upperBound">The inclusive upper bound of the range. It is passed to
+    /// <see cref="IComparable{T}.CompareTo(T)"/> unchanged, so a <see langword="null"/>
+    /// <paramref name="upperBound"/> follows that type's contract: for a type that orders
+    /// <see langword="null"/> before every other value, such as <see cref="string"/>, no
+    /// value is in the range.</param>
     /// <returns>
     /// <see langword="true"/> if <paramref name="value"/> is greater than or equal to
     /// <paramref name="lowerBound"/> and less than or equal to <paramref name="upperBound"/>;

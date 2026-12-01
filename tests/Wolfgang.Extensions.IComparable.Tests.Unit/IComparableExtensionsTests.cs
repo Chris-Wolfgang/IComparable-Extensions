@@ -195,11 +195,10 @@ public class IComparableExtensionsTests
 
     // ---------------------------------------------------------------
     // T4 audit additions — exercise generic dispatch through a custom
-    // IComparable<T> type, and lock in the *currently undocumented*
-    // behaviour when bound arguments are null. The public XML docs
-    // describe only the value-null contract; bound-null behaviour is
-    // an implementation consequence of deferring to T.CompareTo, and
-    // these tests pin it so a refactor can't silently change it.
+    // IComparable<T> type, and lock in the behaviour when bound
+    // arguments are null. It is a consequence of deferring to
+    // T.CompareTo, described on the lowerBound / upperBound params,
+    // and these tests pin it so a refactor can't silently change it.
     //
     // Concretely: the methods only null-check `value`; null bounds
     // are passed through to T.CompareTo. For string,
