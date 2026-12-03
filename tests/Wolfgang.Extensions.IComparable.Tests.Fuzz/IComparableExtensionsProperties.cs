@@ -42,6 +42,18 @@ public class IComparableExtensionsProperties
 
 
 
+    [FuzzProperty]
+    public bool IsInRange_with_bounds_on_int_matches_manual_CompareTo(int value, int lower, int upper, int flags)
+    {
+        var bounds = (RangeBounds)(flags & 3);
+        var aboveLower = (bounds & RangeBounds.ExcludeLower) == 0 ? value.CompareTo(lower) >= 0 : value.CompareTo(lower) > 0;
+        var belowUpper = (bounds & RangeBounds.ExcludeUpper) == 0 ? value.CompareTo(upper) <= 0 : value.CompareTo(upper) < 0;
+
+        return value.IsInRange(lower, upper, bounds) == (aboveLower && belowUpper);
+    }
+
+
+
     // -- long ----------------------------------------------------------------
 
     [FuzzProperty]

@@ -28,6 +28,7 @@ if (value.IsInRange(min, max))
 
 - **`IsBetween`** — strict (exclusive) range check: `value > lower && value < upper`
 - **`IsInRange`** — inclusive range check: `value >= lower && value <= upper`
+- **`IsInRange(lower, upper, bounds)`** — the bounds' treatment as a `RangeBounds` argument, for half-open ranges such as `lower <= value < upper`
 - **Type-safe** — works with any type that implements `IComparable<T>`
 - **No package dependencies** — the package references nothing at run time
 - **Multi-target** — runs on .NET Framework 4.6.2+, .NET Standard 2.0+, and .NET 8.0+

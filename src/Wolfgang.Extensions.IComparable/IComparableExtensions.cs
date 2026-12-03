@@ -12,6 +12,10 @@ public static partial class IComparableExtensions
     /// Determines if the specified <paramref name="value"/> is strictly greater than the
     /// <paramref name="lowerBound"/> and strictly less than the <paramref name="upperBound"/>.
     /// </summary>
+    /// <remarks>
+    /// The same as <see cref="IsInRange{T}(T, T, T, RangeBounds)"/> with
+    /// <see cref="RangeBounds.ExcludeBoth"/>.
+    /// </remarks>
     /// <typeparam name="T">The type of the values being compared.</typeparam>
     /// <param name="value">The value to compare.</param>
     /// <param name="lowerBound">The exclusive lower bound of the range. It is passed to
@@ -54,7 +58,7 @@ public static partial class IComparableExtensions
             throw new ArgumentNullException(nameof(value));
         }
 
-        return 0 < value.CompareTo(lowerBound) && value.CompareTo(upperBound) < 0;
+        return value.IsInRange(lowerBound, upperBound, RangeBounds.ExcludeBoth);
     }
 
 
@@ -63,6 +67,10 @@ public static partial class IComparableExtensions
     /// Determines if the specified <paramref name="value"/> is greater than or equal to the
     /// <paramref name="lowerBound"/> and less than or equal to the <paramref name="upperBound"/>.
     /// </summary>
+    /// <remarks>
+    /// The same as <see cref="IsInRange{T}(T, T, T, RangeBounds)"/> with
+    /// <see cref="RangeBounds.IncludeBoth"/>.
+    /// </remarks>
     /// <typeparam name="T">The type of the values being compared.</typeparam>
     /// <param name="value">The value to compare.</param>
     /// <param name="lowerBound">The inclusive lower bound of the range. It is passed to
@@ -108,6 +116,100 @@ public static partial class IComparableExtensions
             throw new ArgumentNullException(nameof(value));
         }
 
-        return 0 <= value.CompareTo(lowerBound) && value.CompareTo(upperBound) <= 0;
+        return value.IsInRange(lowerBound, upperBound, RangeBounds.IncludeBoth);
+    }
+
+
+
+    /// <summary>
+    /// Determines if the specified <paramref name="value"/> is within the range from
+    /// <paramref name="lowerBound"/> to <paramref name="upperBound"/>, with <paramref name="bounds"/>
+    /// saying whether each bound is in the range.
+    /// </summary>
+    /// <remarks>
+    /// <see cref="IsInRange{T}(T, T, T)"/> is this method with <see cref="RangeBounds.IncludeBoth"/>,
+    /// and <see cref="IsBetween{T}(T, T, T)"/> is this method with <see cref="RangeBounds.ExcludeBoth"/>.
+    /// Use this overload for a half-open range, such as a date range that includes its start and
+    /// excludes its end.
+    /// </remarks>
+    /// <typeparam name="T">The type of the values being compared.</typeparam>
+    /// <param name="value">The value to compare.</param>
+    /// <param name="lowerBound">The lower bound of the range. It is passed to
+    /// <see cref="IComparable{T}.CompareTo(T)"/> unchanged, so a <see langword="null"/>
+    /// <paramref name="lowerBound"/> follows that type's contract: for a type that orders
+    /// <see langword="null"/> before every other value, such as <see cref="string"/>, it means
+    /// no lower limit.</param>
+    /// <param name="upperBound">The upper bound of the range. It is passed to
+    /// <see cref="IComparable{T}.CompareTo(T)"/> unchanged, so a <see langword="null"/>
+    /// <paramref name="upperBound"/> follows that type's contract: for a type that orders
+    /// <see langword="null"/> before every other value, such as <see cref="string"/>, no
+    /// value is in the range.</param>
+    /// <param name="bounds">Which bounds are excluded from the range. <see cref="RangeBounds.IncludeBoth"/>
+    /// keeps both, <see cref="RangeBounds.ExcludeLower"/> and <see cref="RangeBounds.ExcludeUpper"/>
+    /// drop one, and <see cref="RangeBounds.ExcludeBoth"/> drops both.</param>
+    /// <returns>
+    /// <see langword="true"/> if <paramref name="value"/> is above <paramref name="lowerBound"/>
+    /// (or equal to it, unless <see cref="RangeBounds.ExcludeLower"/> is set) and below
+    /// <paramref name="upperBound"/> (or equal to it, unless <see cref="RangeBounds.ExcludeUpper"/>
+    /// is set); otherwise, <see langword="false"/>.
+    /// </returns>
+    /// <exception cref="ArgumentNullException">
+    /// <paramref name="value"/> is <see langword="null"/>.
+    /// </exception>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// <paramref name="bounds"/> is not one of the four <see cref="RangeBounds"/> values.
+    /// </exception>
+    /// <example>
+    /// <code>
+    /// using System;
+    /// using Wolfgang.Extensions.IComparable;
+    ///
+    /// DateTime start = new DateTime(2026, 4, 1);
+    /// DateTime end   = new DateTime(2026, 7, 1);
+    ///
+    /// // A half-open range: the start is in it, the end is not.
+    /// bool first = start.IsInRange(start, end, RangeBounds.ExcludeUpper);   // true
+    /// bool last  = end.IsInRange(start, end, RangeBounds.ExcludeUpper);     // false
+    /// </code>
+    /// </example>
+    public static bool IsInRange<T>
+    (
+        this T value,
+        T lowerBound,
+        T upperBound,
+        RangeBounds bounds
+    ) where T : IComparable<T>
+    {
+        if (value is null)
+        {
+            throw new ArgumentNullException(nameof(value));
+        }
+
+        if (bounds < RangeBounds.IncludeBoth || bounds > RangeBounds.ExcludeBoth)
+        {
+            throw new ArgumentOutOfRangeException
+            (
+                nameof(bounds),
+                bounds,
+                "Must be RangeBounds.IncludeBoth, ExcludeLower, ExcludeUpper or ExcludeBoth."
+            );
+        }
+
+        // Bitwise tests, not Enum.HasFlag, which boxes on .NET Framework.
+        var lower = value.CompareTo(lowerBound);
+        var aboveLower = (bounds & RangeBounds.ExcludeLower) == 0
+            ? 0 <= lower
+            : 0 < lower;
+
+        if (!aboveLower)
+        {
+            return false;
+        }
+
+        var upper = value.CompareTo(upperBound);
+
+        return (bounds & RangeBounds.ExcludeUpper) == 0
+            ? upper <= 0
+            : upper < 0;
     }
 }

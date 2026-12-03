@@ -120,6 +120,8 @@ if (employee.IsInRange(minSalary, maxSalary))
 |------------|------------|-------|-------|----------------------------------|
 | `IsBetween` | Exclusive  | `>`   | `<`   | `5.IsBetween(1, 10)` → `true`   |
 | `IsInRange` | Inclusive  | `>=`  | `<=`  | `1.IsInRange(1, 10)` → `true`   |
+| `IsInRange(..., RangeBounds.ExcludeLower)` | Half-open | `>` | `<=` | `1.IsInRange(1, 10, RangeBounds.ExcludeLower)` → `false` |
+| `IsInRange(..., RangeBounds.ExcludeUpper)` | Half-open | `>=` | `<` | `10.IsInRange(1, 10, RangeBounds.ExcludeUpper)` → `false` |
 
 ## Next Steps
 
@@ -135,7 +137,7 @@ Ensure the `using Wolfgang.Extensions.IComparable;` directive is present and tha
 
 ### Null arguments
 
-`IsBetween` / `IsInRange` throw `ArgumentNullException` when the value itself is null. Null bounds are passed through to `T.CompareTo`, which for `string` returns `+1` against null — so the inclusive lower-bound check passes against a null lower bound while the upper-bound check fails against a null upper bound.
+`IsBetween` / `IsInRange` throw `ArgumentNullException` when the value itself is null, and `IsInRange` throws `ArgumentOutOfRangeException` for a `RangeBounds` value other than the four defined ones. Null bounds are passed through to `T.CompareTo`, which for `string` returns `+1` against null — so the inclusive lower-bound check passes against a null lower bound while the upper-bound check fails against a null upper bound.
 
 ## Additional Resources
 

@@ -47,6 +47,7 @@ All methods are generic extension methods on `T where T : IComparable<T>`. Each 
 |---|---|---|
 | `value.IsBetween(lowerBound, upperBound)` | **Exclusive** on both ends | `lowerBound < value < upperBound` |
 | `value.IsInRange(lowerBound, upperBound)` | **Inclusive** on both ends | `lowerBound ≤ value ≤ upperBound` |
+| `value.IsInRange(lowerBound, upperBound, bounds)` | Set by `RangeBounds`: `IncludeBoth`, `ExcludeLower`, `ExcludeUpper` or `ExcludeBoth` | e.g. `ExcludeUpper`: `lowerBound ≤ value < upperBound` |
 | `value.IsGreaterThan(other)` | Strict | `value > other` |
 | `value.IsGreaterThanOrEqualTo(other)` | Inclusive | `value ≥ other` |
 | `value.IsLessThan(other)` | Strict | `value < other` |
@@ -56,7 +57,7 @@ All methods are generic extension methods on `T where T : IComparable<T>`. Each 
 | `value.NearestTo(candidates, distance)`, `value.NearestTo(distance, c1, c2, ...)` | You supply the distance (`(a, b) => Math.Abs(a - b)`); ties return the earliest candidate | The candidate closest to `value` (`ArgumentException` if there is none) |
 | `value.Clamp(min, max)` | Inclusive; `ArgumentException` if `min > max` | Returns `min` if `value < min`, `max` if `value > max`, else `value` |
 
-The distinction matters when `value` exactly equals one of the bounds: `IsBetween` returns `false`, `IsInRange` returns `true`. Pick the one whose contract you want.
+The distinction matters when `value` exactly equals one of the bounds: `IsBetween` returns `false`, `IsInRange` returns `true`. Pick the one whose contract you want. `IsBetween` is `IsInRange(..., RangeBounds.ExcludeBoth)` and the two-bound `IsInRange` is `IsInRange(..., RangeBounds.IncludeBoth)`.
 
 ---
 
@@ -85,6 +86,21 @@ DateTime quarterEnd   = new DateTime(2026, 6, 30);
 bool inQ2 = today.IsInRange(quarterStart, quarterEnd);   // true on any Q2 date,
                                                           // including the boundary days
 ```
+
+### `IsInRange` with `RangeBounds` — half-open ranges
+
+```csharp
+using Wolfgang.Extensions.IComparable;
+
+DateTime start = new DateTime(2026, 4, 1);
+DateTime end   = new DateTime(2026, 7, 1);
+
+// The start is in the range, the end is not: start <= day < end.
+bool first = start.IsInRange(start, end, RangeBounds.ExcludeUpper);   // true
+bool last  = end.IsInRange(start, end, RangeBounds.ExcludeUpper);     // false
+```
+
+`RangeBounds` is a `[Flags]` enum; `ExcludeBoth` is `ExcludeLower | ExcludeUpper`, and the zero value is `IncludeBoth`. Any other value throws `ArgumentOutOfRangeException`.
 
 ### Works with any `IComparable<T>`
 

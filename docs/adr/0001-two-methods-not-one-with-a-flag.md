@@ -1,7 +1,7 @@
 # 0001. Two methods (`IsBetween` exclusive, `IsInRange` inclusive) instead of one method with a bound-inclusivity flag
 
 - **Date:** 2026-08-20
-- **Status:** Accepted
+- **Status:** Accepted. Amended by [0006](0006-isinrange-takes-a-rangebounds-argument.md): `IsInRange` also takes a `RangeBounds` enum for half-open ranges.
 
 ## Context
 
