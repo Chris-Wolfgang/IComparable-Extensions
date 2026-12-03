@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796140761004,
+  "lastUpdate": 1796267975906,
   "repoUrl": "https://github.com/Chris-Wolfgang/IComparable-Extensions",
   "entries": {
     "BenchmarkDotNet": [
@@ -2160,6 +2160,126 @@ window.BENCHMARK_DATA = {
             "value": 19.240641822417576,
             "unit": "ns",
             "range": "± 0.34277130834871905"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "9ef17ca2a1d50f1802758c5b7bbf299b2a522647",
+          "message": "feat: IsInRange(lower, upper, RangeBounds) for half-open ranges (#493)\n\nAdds the [Flags] enum RangeBounds (IncludeBoth = 0, ExcludeLower,\nExcludeUpper, ExcludeBoth), with the same names and values as\nWolfgang.Extensions.IQueryable's, and an IsInRange overload that takes it.\nAn undefined value throws ArgumentOutOfRangeException. The check is\nbitwise, not Enum.HasFlag, so the value-type path stays allocation-free.\n\nIsBetween and the two-bound IsInRange keep their behaviour and now call\nthe overload with ExcludeBoth and IncludeBoth. ADR 0006 records the\ndecision and amends ADR 0001.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-02T22:14:30-05:00",
+          "tree_id": "e1c2d715d69e626348ae9754bfff1f611888f66e",
+          "url": "https://github.com/Chris-Wolfgang/IComparable-Extensions/commit/9ef17ca2a1d50f1802758c5b7bbf299b2a522647"
+        },
+        "date": 1796267974498,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_Int_Inside",
+            "value": 0.14582604728639126,
+            "unit": "ns",
+            "range": "± 0.0008811094945724525"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_Int_Inside",
+            "value": 1.4689628841976325,
+            "unit": "ns",
+            "range": "± 0.0016641428170747416"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_Int_AtLower",
+            "value": 0.00012013688683509827,
+            "unit": "ns",
+            "range": "± 0.0002080831918615428"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_Int_AtLower",
+            "value": 0.95316123838226,
+            "unit": "ns",
+            "range": "± 0.00619119026025381"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_String_Inside",
+            "value": 41.206452975670494,
+            "unit": "ns",
+            "range": "± 0.28310473852244317"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_String_Inside",
+            "value": 50.16305054227511,
+            "unit": "ns",
+            "range": "± 0.16193434914948399"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_String_AtLower",
+            "value": 1.7183801581462224,
+            "unit": "ns",
+            "range": "± 0.0037504703856458366"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_String_AtLower",
+            "value": 4.323532278339068,
+            "unit": "ns",
+            "range": "± 0.007114520154771566"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_Int_Inside",
+            "value": 0.14975399586061636,
+            "unit": "ns",
+            "range": "± 0.0016198616255103321"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_Int_Inside",
+            "value": 1.4733515505989392,
+            "unit": "ns",
+            "range": "± 0.0019135749079195773"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_Int_AtLower",
+            "value": 0.15044194273650646,
+            "unit": "ns",
+            "range": "± 0.0025838306510960005"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_Int_AtLower",
+            "value": 1.4647425301373005,
+            "unit": "ns",
+            "range": "± 0.002256137192381822"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_String_Inside",
+            "value": 44.05418173472086,
+            "unit": "ns",
+            "range": "± 0.36007923647239376"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_String_Inside",
+            "value": 47.943032463391624,
+            "unit": "ns",
+            "range": "± 0.13643416718555818"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_String_AtLower",
+            "value": 24.182387451330822,
+            "unit": "ns",
+            "range": "± 0.01378934197363141"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_String_AtLower",
+            "value": 26.508239289124806,
+            "unit": "ns",
+            "range": "± 0.03546818397013612"
           }
         ]
       }
