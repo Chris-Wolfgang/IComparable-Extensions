@@ -50,6 +50,20 @@ public class AllocationTests
 
 
     [Fact]
+    public void IsInRange_with_bounds_on_int_allocates_zero_bytes()
+    {
+        AssertZeroAllocation(() =>
+        {
+            for (var i = 0; i < Iterations; i++)
+            {
+                _ = 5.IsInRange(1, 10, RangeBounds.ExcludeUpper);
+            }
+        });
+    }
+
+
+
+    [Fact]
     public void IsBetween_on_DateTime_allocates_zero_bytes()
     {
         var value = new DateTime(2026, 5, 15);
