@@ -197,7 +197,7 @@ public static partial class IComparableExtensions
 
         // Bitwise tests, not Enum.HasFlag, which boxes on .NET Framework.
         var lower = value.CompareTo(lowerBound);
-        var aboveLower = (bounds & RangeBounds.ExcludeLower) == 0
+        var aboveLower = (bounds & RangeBounds.ExcludeLower) == RangeBounds.IncludeBoth
             ? 0 <= lower
             : 0 < lower;
 
@@ -208,7 +208,7 @@ public static partial class IComparableExtensions
 
         var upper = value.CompareTo(upperBound);
 
-        return (bounds & RangeBounds.ExcludeUpper) == 0
+        return (bounds & RangeBounds.ExcludeUpper) == RangeBounds.IncludeBoth
             ? upper <= 0
             : upper < 0;
     }
