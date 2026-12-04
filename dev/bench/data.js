@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796267975906,
+  "lastUpdate": 1796411104301,
   "repoUrl": "https://github.com/Chris-Wolfgang/IComparable-Extensions",
   "entries": {
     "BenchmarkDotNet": [
@@ -2280,6 +2280,126 @@ window.BENCHMARK_DATA = {
             "value": 26.508239289124806,
             "unit": "ns",
             "range": "± 0.03546818397013612"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "01302e0d817fbaeed6507bac7ccdce2e27b462cf",
+          "message": "test: suppress MA0096/MA0097 on the CountingComparable helper (#504)\n\nInspectCode flagged CountingComparable in IsInRangeWithBoundsTests\n(code-scanning alerts 232, 233). It is a test-only helper that counts\nCompareTo calls. Suppress both rules with [SuppressMessage] and a\njustification, the same way the Money helper in IComparableExtensionsTests\ndoes (Money has never raised either alert).\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-04T14:00:21-05:00",
+          "tree_id": "6e80f7b02acbbfeb2f506e37b995d7996e61650b",
+          "url": "https://github.com/Chris-Wolfgang/IComparable-Extensions/commit/01302e0d817fbaeed6507bac7ccdce2e27b462cf"
+        },
+        "date": 1796411103326,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_Int_Inside",
+            "value": 0.0003629724184672038,
+            "unit": "ns",
+            "range": "± 0.00042920746381418126"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_Int_Inside",
+            "value": 1.3063404286901157,
+            "unit": "ns",
+            "range": "± 0.018178135695590077"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_Int_AtLower",
+            "value": 0.0009012501686811447,
+            "unit": "ns",
+            "range": "± 0.0011302020526933302"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_Int_AtLower",
+            "value": 0.7872208245098591,
+            "unit": "ns",
+            "range": "± 0.01825980791961865"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_String_Inside",
+            "value": 60.055955588817596,
+            "unit": "ns",
+            "range": "± 0.5450176823737553"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_String_Inside",
+            "value": 60.88985331853231,
+            "unit": "ns",
+            "range": "± 0.6782446222715387"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_String_AtLower",
+            "value": 1.646285593509674,
+            "unit": "ns",
+            "range": "± 0.0024172393856474114"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_String_AtLower",
+            "value": 3.7772200231750808,
+            "unit": "ns",
+            "range": "± 0.022164545914785002"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_Int_Inside",
+            "value": 0.0006699909766515096,
+            "unit": "ns",
+            "range": "± 0.0004870424489878029"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_Int_Inside",
+            "value": 1.1103561011453469,
+            "unit": "ns",
+            "range": "± 0.017806991393060825"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_Int_AtLower",
+            "value": 0.004901376863320668,
+            "unit": "ns",
+            "range": "± 0.0073664761970392584"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_Int_AtLower",
+            "value": 1.097126265366872,
+            "unit": "ns",
+            "range": "± 0.0009428638198465185"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_String_Inside",
+            "value": 60.97842152913412,
+            "unit": "ns",
+            "range": "± 0.5591754215294676"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_String_Inside",
+            "value": 60.665361086527504,
+            "unit": "ns",
+            "range": "± 0.10104113366914858"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_String_AtLower",
+            "value": 33.80251803994179,
+            "unit": "ns",
+            "range": "± 0.15225460600657706"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_String_AtLower",
+            "value": 35.74409351746241,
+            "unit": "ns",
+            "range": "± 1.4070859494390127"
           }
         ]
       }
