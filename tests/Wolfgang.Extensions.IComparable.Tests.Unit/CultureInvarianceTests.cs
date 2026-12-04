@@ -9,7 +9,7 @@ namespace Wolfgang.Extensions.IComparable.Tests.Unit;
 
 /// <summary>
 /// Verifies the library adds no culture-sensitivity of its own — every call to
-/// <see cref="IComparableExtensions.IsBetween{T}"/> / <see cref="IComparableExtensions.IsInRange{T}"/>
+/// <see cref="IComparableExtensions.IsBetween{T}"/> / <see cref="IComparableExtensions.IsInRange{T}(T, T, T)"/>
 /// agrees with what <c>T.CompareTo(T)</c> would say under the same culture. When
 /// <c>T = string</c>, that means the extensions propagate whatever culture-sensitivity
 /// <see cref="string.CompareTo(string)"/> has (per ADR-0005). When <c>T</c> is a

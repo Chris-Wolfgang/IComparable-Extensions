@@ -5,7 +5,7 @@ namespace Wolfgang.Extensions.IComparable.Tests.Unit;
 
 /// <summary>
 /// Verifies the value-type hot paths through <see cref="IComparableExtensions.IsBetween{T}"/>
-/// and <see cref="IComparableExtensions.IsInRange{T}"/> allocate zero managed bytes. The
+/// and <see cref="IComparableExtensions.IsInRange{T}(T, T, T)"/> allocate zero managed bytes. The
 /// generic constraint <c>where T : IComparable&lt;T&gt;</c> allows non-boxing calls to
 /// <c>T.CompareTo(T)</c> for value types; if a future change ever accidentally boxes T
 /// (for example by widening the constraint to non-generic <c>IComparable</c>, or by
