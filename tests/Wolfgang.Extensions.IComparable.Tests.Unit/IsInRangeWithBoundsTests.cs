@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Wolfgang.Extensions.IComparable.Tests.Unit;
 
@@ -184,6 +185,8 @@ public class IsInRangeWithBoundsTests
 
 
 
+    [SuppressMessage("Design", "MA0096:A class that implements IComparable<T> or IComparable should also implement IEquatable<T>", Justification = "Test-only helper; it only counts CompareTo calls.")]
+    [SuppressMessage("Design", "MA0097:A class that implements IComparable<T> or IComparable should override comparison operators", Justification = "Test-only helper; comparison operators are never invoked.")]
     private sealed class CountingComparable : IComparable<CountingComparable>
     {
         private readonly int _value;
