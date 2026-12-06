@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1795933337126,
+  "lastUpdate": 1796538161343,
   "repoUrl": "https://github.com/Chris-Wolfgang/IComparable-Extensions",
   "entries": {
     "Mutation score": [
@@ -215,6 +215,33 @@ window.BENCHMARK_DATA = {
           {
             "name": "Mutation score (tests/Wolfgang.Extensions.IComparable.Tests.Unit)",
             "value": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang",
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "1cc57faf42dfdd3a587ea341224dfff1de1a6778",
+          "message": "build(deps): bump the net8.0+ xunit.runner.visualstudio refs to 4.0.2 (#506)\n\nDependabot cannot offer this bump: it checks the runner against every\nframework in the project, and the .NET Framework targets block 3.x/4.x.\nThe older-slot pins (2.4.5/2.8.2) are unchanged.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-05T21:05:34Z",
+          "url": "https://github.com/Chris-Wolfgang/IComparable-Extensions/commit/1cc57faf42dfdd3a587ea341224dfff1de1a6778"
+        },
+        "date": 1796538157756,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.IComparable.Tests.Unit)",
+            "value": 97.62,
             "unit": "%"
           }
         ]
