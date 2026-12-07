@@ -97,6 +97,21 @@ public class IsInRangeWithBoundsTests
 
 
     [Fact]
+    public void IsInRange_when_bounds_is_not_a_defined_value_names_the_defined_values_in_the_message()
+    {
+        var ex = Assert.Throws<ArgumentOutOfRangeException>(() => 5.IsInRange(1, 10, (RangeBounds)4));
+
+        Assert.StartsWith
+        (
+            "Must be RangeBounds.IncludeBoth, ExcludeLower, ExcludeUpper or ExcludeBoth.",
+            ex.Message,
+            StringComparison.Ordinal
+        );
+    }
+
+
+
+    [Fact]
     public void IsInRange_when_value_is_null_throws_argument_null_exception()
     {
         string? value = null;

@@ -53,6 +53,7 @@ public static partial class IComparableExtensions
         T upperBound
     ) where T : IComparable<T>
     {
+        // Stryker disable once Statement,Block : the IsInRange overload called below throws the same ArgumentNullException for value, so removing this throw is not observable.
         if (value is null)
         {
             throw new ArgumentNullException(nameof(value));
@@ -111,6 +112,7 @@ public static partial class IComparableExtensions
         T upperBound
     ) where T : IComparable<T>
     {
+        // Stryker disable once Statement,Block : the IsInRange overload called below throws the same ArgumentNullException for value, so removing this throw is not observable.
         if (value is null)
         {
             throw new ArgumentNullException(nameof(value));
