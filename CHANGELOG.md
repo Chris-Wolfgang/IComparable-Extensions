@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-07
+
+### Added
+
+- Add `Clamp(min, max)` for any `IComparable<T>` (including `DateTime`, `string`, `Version` and custom types), with `Math.Clamp`'s rule that `min` must not exceed `max`. (#32)
+- Add `IsGreaterThan`, `IsGreaterThanOrEqualTo`, `IsLessThan` and `IsLessThanOrEqualTo` extension methods for any `IComparable<T>`. (#34)
+- Add `Min` and `Max` for any `IComparable<T>`: two-value, several-value (`value.Min(a, b, c)`) and sequence (`value.Max(list)`) overloads; null candidates are ignored and ties return the earliest value. (#35)
+- Add `NearestTo`, which returns the candidate closest to a value using a caller-supplied distance function (sequence and `params` overloads; ties return the earliest candidate). (#37)
+- The package now ships a `net11.0` build, and the unit tests run on .NET 11. (#429)
+- Add `IsInRange(lowerBound, upperBound, RangeBounds bounds)` and the `[Flags]` enum `RangeBounds` (`IncludeBoth`, `ExcludeLower`, `ExcludeUpper`, `ExcludeBoth`) for half-open ranges such as `start <= day < end`. `IsBetween` and the two-bound `IsInRange` are unchanged: they are this overload with `ExcludeBoth` and `IncludeBoth`. (#493)
+
+### Documentation
+
+- The XML docs for `IsBetween` and `IsInRange` now say what a `null` bound does: it is passed to `CompareTo` unchanged, so for `string` a null lower bound means no lower limit and a null upper bound matches nothing. (#491)
+- The NuGet package description now says the methods require `IComparable<T>`; it previously also promised non-generic `IComparable` support, which the `where T : IComparable<T>` constraint never offered. (#336)
+
+### Internal
+
+- The hand-written AOT smoke console app is gone; the Native AOT check now runs the whole unit suite through `Tests.Aot` instead. (#468)
+- The package now declares `IsAotCompatible` and `IsTrimmable` on net8.0 and net10.0, so the trim and native-AOT analyzers run on every build. (#266)
+- The C# language version is set once, in `Directory.Build.props` (14); projects no longer override it. (#308)
+- Tests now pin the message of the `ArgumentOutOfRangeException` that `IsInRange` throws for an undefined `RangeBounds`, and two unobservable mutants are annotated for Stryker. (#507)
+- The NuGet package now carries search tags (`icomparable`, `range`, `between`, `extension-methods`, `comparison`). (#340)
+- `IsInRange(lowerBound, upperBound, RangeBounds)` compares the masked flags with `RangeBounds.IncludeBoth` instead of the literal `0`; behaviour is unchanged. (#502)
+
 ## [1.1.2] - 2026-08-21
 
 Infrastructure and quality-hardening round. No public API or runtime
@@ -186,7 +211,8 @@ Initial release (#1, #4).
 - Both work for any `T : IComparable<T>` and target `net462`,
   `netstandard2.0`, `net8.0` and `net10.0`.
 
-[Unreleased]: https://github.com/Chris-Wolfgang/IComparable-Extensions/compare/v1.1.2...HEAD
+[Unreleased]: https://github.com/Chris-Wolfgang/IComparable-Extensions/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Chris-Wolfgang/IComparable-Extensions/compare/v1.1.2...v1.2.0
 [1.1.2]: https://github.com/Chris-Wolfgang/IComparable-Extensions/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/Chris-Wolfgang/IComparable-Extensions/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Chris-Wolfgang/IComparable-Extensions/compare/v1.0.0...v1.1.0
