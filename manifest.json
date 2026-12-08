@@ -1,4 +1,5 @@
 {
+  "docfx_version": "2.82.0+313077c44426d596596696a799f0d672bf347920",
   "source_base_path": "D:/a/IComparable-Extensions/IComparable-Extensions/docfx_project",
   "xrefmap": "xrefmap.yml",
   "files": [
@@ -33,6 +34,20 @@
       "IsMRef": true,
       "Title": "Wolfgang.Extensions.IComparable.IComparableExtensions",
       "Summary": "<p sourcefile=\"api/Wolfgang.Extensions.IComparable.IComparableExtensions.yml\" sourcestartlinenumber=\"1\">A collection of extension methods for types that implement <xref href=\"System.IComparable%601\" data-throw-if-not-resolved=\"false\"></xref>.</p>\n"
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/Wolfgang.Extensions.IComparable.RangeBounds.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/Wolfgang.Extensions.IComparable.RangeBounds.html"
+        }
+      },
+      "version": "",
+      "Uid": null,
+      "IsMRef": true,
+      "Title": "Wolfgang.Extensions.IComparable.RangeBounds",
+      "Summary": "<p sourcefile=\"api/Wolfgang.Extensions.IComparable.RangeBounds.yml\" sourcestartlinenumber=\"1\">Which bounds of a range\n<xref href=\"Wolfgang.Extensions.IComparable.IComparableExtensions.IsInRange%60%601(%60%600%2c%60%600%2c%60%600%2cWolfgang.Extensions.IComparable.RangeBounds)\" data-throw-if-not-resolved=\"false\"></xref> excludes.</p>\n"
     },
     {
       "type": "ManagedReference",

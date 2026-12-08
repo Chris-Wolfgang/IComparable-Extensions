@@ -1,0 +1,259 @@
+### YamlMime:XRefMap
+sorted: true
+references:
+- uid: Wolfgang.Extensions.IComparable
+  name: Wolfgang.Extensions.IComparable
+  href: api/Wolfgang.Extensions.IComparable.html
+  commentId: N:Wolfgang.Extensions.IComparable
+  fullName: Wolfgang.Extensions.IComparable
+  nameWithType: Wolfgang.Extensions.IComparable
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions
+  name: IComparableExtensions
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html
+  commentId: T:Wolfgang.Extensions.IComparable.IComparableExtensions
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions
+  nameWithType: IComparableExtensions
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.Clamp*
+  name: Clamp
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_Clamp_
+  commentId: Overload:Wolfgang.Extensions.IComparable.IComparableExtensions.Clamp
+  isSpec: "True"
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Clamp
+  nameWithType: IComparableExtensions.Clamp
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.Clamp``1(``0,``0,``0)
+  name: Clamp<T>(T, T, T)
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_Clamp__1___0___0___0_
+  commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.Clamp``1(``0,``0,``0)
+  name.vb: Clamp(Of T)(T, T, T)
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Clamp<T>(T, T, T)
+  fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.Clamp(Of T)(T, T, T)
+  nameWithType: IComparableExtensions.Clamp<T>(T, T, T)
+  nameWithType.vb: IComparableExtensions.Clamp(Of T)(T, T, T)
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.IsBetween*
+  name: IsBetween
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_IsBetween_
+  commentId: Overload:Wolfgang.Extensions.IComparable.IComparableExtensions.IsBetween
+  isSpec: "True"
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.IsBetween
+  nameWithType: IComparableExtensions.IsBetween
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.IsBetween``1(``0,``0,``0)
+  name: IsBetween<T>(T, T, T)
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_IsBetween__1___0___0___0_
+  commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.IsBetween``1(``0,``0,``0)
+  name.vb: IsBetween(Of T)(T, T, T)
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.IsBetween<T>(T, T, T)
+  fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.IsBetween(Of T)(T, T, T)
+  nameWithType: IComparableExtensions.IsBetween<T>(T, T, T)
+  nameWithType.vb: IComparableExtensions.IsBetween(Of T)(T, T, T)
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.IsGreaterThan*
+  name: IsGreaterThan
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_IsGreaterThan_
+  commentId: Overload:Wolfgang.Extensions.IComparable.IComparableExtensions.IsGreaterThan
+  isSpec: "True"
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.IsGreaterThan
+  nameWithType: IComparableExtensions.IsGreaterThan
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.IsGreaterThanOrEqualTo*
+  name: IsGreaterThanOrEqualTo
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_IsGreaterThanOrEqualTo_
+  commentId: Overload:Wolfgang.Extensions.IComparable.IComparableExtensions.IsGreaterThanOrEqualTo
+  isSpec: "True"
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.IsGreaterThanOrEqualTo
+  nameWithType: IComparableExtensions.IsGreaterThanOrEqualTo
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.IsGreaterThanOrEqualTo``1(``0,``0)
+  name: IsGreaterThanOrEqualTo<T>(T, T)
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_IsGreaterThanOrEqualTo__1___0___0_
+  commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.IsGreaterThanOrEqualTo``1(``0,``0)
+  name.vb: IsGreaterThanOrEqualTo(Of T)(T, T)
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.IsGreaterThanOrEqualTo<T>(T, T)
+  fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.IsGreaterThanOrEqualTo(Of T)(T, T)
+  nameWithType: IComparableExtensions.IsGreaterThanOrEqualTo<T>(T, T)
+  nameWithType.vb: IComparableExtensions.IsGreaterThanOrEqualTo(Of T)(T, T)
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.IsGreaterThan``1(``0,``0)
+  name: IsGreaterThan<T>(T, T)
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_IsGreaterThan__1___0___0_
+  commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.IsGreaterThan``1(``0,``0)
+  name.vb: IsGreaterThan(Of T)(T, T)
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.IsGreaterThan<T>(T, T)
+  fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.IsGreaterThan(Of T)(T, T)
+  nameWithType: IComparableExtensions.IsGreaterThan<T>(T, T)
+  nameWithType.vb: IComparableExtensions.IsGreaterThan(Of T)(T, T)
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.IsInRange*
+  name: IsInRange
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_IsInRange_
+  commentId: Overload:Wolfgang.Extensions.IComparable.IComparableExtensions.IsInRange
+  isSpec: "True"
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.IsInRange
+  nameWithType: IComparableExtensions.IsInRange
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.IsInRange``1(``0,``0,``0)
+  name: IsInRange<T>(T, T, T)
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_IsInRange__1___0___0___0_
+  commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.IsInRange``1(``0,``0,``0)
+  name.vb: IsInRange(Of T)(T, T, T)
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.IsInRange<T>(T, T, T)
+  fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.IsInRange(Of T)(T, T, T)
+  nameWithType: IComparableExtensions.IsInRange<T>(T, T, T)
+  nameWithType.vb: IComparableExtensions.IsInRange(Of T)(T, T, T)
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.IsInRange``1(``0,``0,``0,Wolfgang.Extensions.IComparable.RangeBounds)
+  name: IsInRange<T>(T, T, T, RangeBounds)
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_IsInRange__1___0___0___0_Wolfgang_Extensions_IComparable_RangeBounds_
+  commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.IsInRange``1(``0,``0,``0,Wolfgang.Extensions.IComparable.RangeBounds)
+  name.vb: IsInRange(Of T)(T, T, T, RangeBounds)
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.IsInRange<T>(T, T, T, Wolfgang.Extensions.IComparable.RangeBounds)
+  fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.IsInRange(Of T)(T, T, T, Wolfgang.Extensions.IComparable.RangeBounds)
+  nameWithType: IComparableExtensions.IsInRange<T>(T, T, T, RangeBounds)
+  nameWithType.vb: IComparableExtensions.IsInRange(Of T)(T, T, T, RangeBounds)
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.IsLessThan*
+  name: IsLessThan
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_IsLessThan_
+  commentId: Overload:Wolfgang.Extensions.IComparable.IComparableExtensions.IsLessThan
+  isSpec: "True"
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.IsLessThan
+  nameWithType: IComparableExtensions.IsLessThan
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.IsLessThanOrEqualTo*
+  name: IsLessThanOrEqualTo
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_IsLessThanOrEqualTo_
+  commentId: Overload:Wolfgang.Extensions.IComparable.IComparableExtensions.IsLessThanOrEqualTo
+  isSpec: "True"
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.IsLessThanOrEqualTo
+  nameWithType: IComparableExtensions.IsLessThanOrEqualTo
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.IsLessThanOrEqualTo``1(``0,``0)
+  name: IsLessThanOrEqualTo<T>(T, T)
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_IsLessThanOrEqualTo__1___0___0_
+  commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.IsLessThanOrEqualTo``1(``0,``0)
+  name.vb: IsLessThanOrEqualTo(Of T)(T, T)
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.IsLessThanOrEqualTo<T>(T, T)
+  fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.IsLessThanOrEqualTo(Of T)(T, T)
+  nameWithType: IComparableExtensions.IsLessThanOrEqualTo<T>(T, T)
+  nameWithType.vb: IComparableExtensions.IsLessThanOrEqualTo(Of T)(T, T)
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.IsLessThan``1(``0,``0)
+  name: IsLessThan<T>(T, T)
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_IsLessThan__1___0___0_
+  commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.IsLessThan``1(``0,``0)
+  name.vb: IsLessThan(Of T)(T, T)
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.IsLessThan<T>(T, T)
+  fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.IsLessThan(Of T)(T, T)
+  nameWithType: IComparableExtensions.IsLessThan<T>(T, T)
+  nameWithType.vb: IComparableExtensions.IsLessThan(Of T)(T, T)
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.Max*
+  name: Max
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_Max_
+  commentId: Overload:Wolfgang.Extensions.IComparable.IComparableExtensions.Max
+  isSpec: "True"
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Max
+  nameWithType: IComparableExtensions.Max
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.Max``1(``0,System.Collections.Generic.IEnumerable{``0})
+  name: Max<T>(T, IEnumerable<T>)
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_Max__1___0_System_Collections_Generic_IEnumerable___0__
+  commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.Max``1(``0,System.Collections.Generic.IEnumerable{``0})
+  name.vb: Max(Of T)(T, IEnumerable(Of T))
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Max<T>(T, System.Collections.Generic.IEnumerable<T>)
+  fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.Max(Of T)(T, System.Collections.Generic.IEnumerable(Of T))
+  nameWithType: IComparableExtensions.Max<T>(T, IEnumerable<T>)
+  nameWithType.vb: IComparableExtensions.Max(Of T)(T, IEnumerable(Of T))
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.Max``1(``0,``0)
+  name: Max<T>(T, T?)
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_Max__1___0___0_
+  commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.Max``1(``0,``0)
+  name.vb: Max(Of T)(T, T)
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Max<T>(T, T?)
+  fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.Max(Of T)(T, T)
+  nameWithType: IComparableExtensions.Max<T>(T, T?)
+  nameWithType.vb: IComparableExtensions.Max(Of T)(T, T)
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.Max``1(``0,``0,``0[])
+  name: Max<T>(T, T?, params T[])
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_Max__1___0___0___0___
+  commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.Max``1(``0,``0,``0[])
+  name.vb: Max(Of T)(T, T, ParamArray T())
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Max<T>(T, T?, params T[])
+  fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.Max(Of T)(T, T, ParamArray T())
+  nameWithType: IComparableExtensions.Max<T>(T, T?, params T[])
+  nameWithType.vb: IComparableExtensions.Max(Of T)(T, T, ParamArray T())
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.Min*
+  name: Min
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_Min_
+  commentId: Overload:Wolfgang.Extensions.IComparable.IComparableExtensions.Min
+  isSpec: "True"
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Min
+  nameWithType: IComparableExtensions.Min
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.Min``1(``0,System.Collections.Generic.IEnumerable{``0})
+  name: Min<T>(T, IEnumerable<T>)
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_Min__1___0_System_Collections_Generic_IEnumerable___0__
+  commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.Min``1(``0,System.Collections.Generic.IEnumerable{``0})
+  name.vb: Min(Of T)(T, IEnumerable(Of T))
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Min<T>(T, System.Collections.Generic.IEnumerable<T>)
+  fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.Min(Of T)(T, System.Collections.Generic.IEnumerable(Of T))
+  nameWithType: IComparableExtensions.Min<T>(T, IEnumerable<T>)
+  nameWithType.vb: IComparableExtensions.Min(Of T)(T, IEnumerable(Of T))
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.Min``1(``0,``0)
+  name: Min<T>(T, T?)
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_Min__1___0___0_
+  commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.Min``1(``0,``0)
+  name.vb: Min(Of T)(T, T)
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Min<T>(T, T?)
+  fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.Min(Of T)(T, T)
+  nameWithType: IComparableExtensions.Min<T>(T, T?)
+  nameWithType.vb: IComparableExtensions.Min(Of T)(T, T)
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.Min``1(``0,``0,``0[])
+  name: Min<T>(T, T?, params T[])
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_Min__1___0___0___0___
+  commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.Min``1(``0,``0,``0[])
+  name.vb: Min(Of T)(T, T, ParamArray T())
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Min<T>(T, T?, params T[])
+  fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.Min(Of T)(T, T, ParamArray T())
+  nameWithType: IComparableExtensions.Min<T>(T, T?, params T[])
+  nameWithType.vb: IComparableExtensions.Min(Of T)(T, T, ParamArray T())
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo*
+  name: NearestTo
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_NearestTo_
+  commentId: Overload:Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo
+  isSpec: "True"
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo
+  nameWithType: IComparableExtensions.NearestTo
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo``2(``0,System.Collections.Generic.IEnumerable{``0},System.Func{``0,``0,``1})
+  name: NearestTo<T, TDistance>(T, IEnumerable<T?>, Func<T, T, TDistance>)
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_NearestTo__2___0_System_Collections_Generic_IEnumerable___0__System_Func___0___0___1__
+  commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo``2(``0,System.Collections.Generic.IEnumerable{``0},System.Func{``0,``0,``1})
+  name.vb: NearestTo(Of T, TDistance)(T, IEnumerable(Of T), Func(Of T, T, TDistance))
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo<T, TDistance>(T, System.Collections.Generic.IEnumerable<T?>, System.Func<T, T, TDistance>)
+  fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo(Of T, TDistance)(T, System.Collections.Generic.IEnumerable(Of T), System.Func(Of T, T, TDistance))
+  nameWithType: IComparableExtensions.NearestTo<T, TDistance>(T, IEnumerable<T?>, Func<T, T, TDistance>)
+  nameWithType.vb: IComparableExtensions.NearestTo(Of T, TDistance)(T, IEnumerable(Of T), Func(Of T, T, TDistance))
+- uid: Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo``2(``0,System.Func{``0,``0,``1},``0[])
+  name: NearestTo<T, TDistance>(T, Func<T, T, TDistance>, params T?[])
+  href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_NearestTo__2___0_System_Func___0___0___1____0___
+  commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo``2(``0,System.Func{``0,``0,``1},``0[])
+  name.vb: NearestTo(Of T, TDistance)(T, Func(Of T, T, TDistance), ParamArray T())
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo<T, TDistance>(T, System.Func<T, T, TDistance>, params T?[])
+  fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo(Of T, TDistance)(T, System.Func(Of T, T, TDistance), ParamArray T())
+  nameWithType: IComparableExtensions.NearestTo<T, TDistance>(T, Func<T, T, TDistance>, params T?[])
+  nameWithType.vb: IComparableExtensions.NearestTo(Of T, TDistance)(T, Func(Of T, T, TDistance), ParamArray T())
+- uid: Wolfgang.Extensions.IComparable.RangeBounds
+  name: RangeBounds
+  href: api/Wolfgang.Extensions.IComparable.RangeBounds.html
+  commentId: T:Wolfgang.Extensions.IComparable.RangeBounds
+  fullName: Wolfgang.Extensions.IComparable.RangeBounds
+  nameWithType: RangeBounds
+- uid: Wolfgang.Extensions.IComparable.RangeBounds.ExcludeBoth
+  name: ExcludeBoth
+  href: api/Wolfgang.Extensions.IComparable.RangeBounds.html#Wolfgang_Extensions_IComparable_RangeBounds_ExcludeBoth
+  commentId: F:Wolfgang.Extensions.IComparable.RangeBounds.ExcludeBoth
+  fullName: Wolfgang.Extensions.IComparable.RangeBounds.ExcludeBoth
+  nameWithType: RangeBounds.ExcludeBoth
+- uid: Wolfgang.Extensions.IComparable.RangeBounds.ExcludeLower
+  name: ExcludeLower
+  href: api/Wolfgang.Extensions.IComparable.RangeBounds.html#Wolfgang_Extensions_IComparable_RangeBounds_ExcludeLower
+  commentId: F:Wolfgang.Extensions.IComparable.RangeBounds.ExcludeLower
+  fullName: Wolfgang.Extensions.IComparable.RangeBounds.ExcludeLower
+  nameWithType: RangeBounds.ExcludeLower
+- uid: Wolfgang.Extensions.IComparable.RangeBounds.ExcludeUpper
+  name: ExcludeUpper
+  href: api/Wolfgang.Extensions.IComparable.RangeBounds.html#Wolfgang_Extensions_IComparable_RangeBounds_ExcludeUpper
+  commentId: F:Wolfgang.Extensions.IComparable.RangeBounds.ExcludeUpper
+  fullName: Wolfgang.Extensions.IComparable.RangeBounds.ExcludeUpper
+  nameWithType: RangeBounds.ExcludeUpper
+- uid: Wolfgang.Extensions.IComparable.RangeBounds.IncludeBoth
+  name: IncludeBoth
+  href: api/Wolfgang.Extensions.IComparable.RangeBounds.html#Wolfgang_Extensions_IComparable_RangeBounds_IncludeBoth
+  commentId: F:Wolfgang.Extensions.IComparable.RangeBounds.IncludeBoth
+  fullName: Wolfgang.Extensions.IComparable.RangeBounds.IncludeBoth
+  nameWithType: RangeBounds.IncludeBoth

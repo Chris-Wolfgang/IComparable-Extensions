@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class IComparableExtensions | Wolfgang.Extensions.IComparable Documentation </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class IComparableExtensions | Wolfgang.Extensions.IComparable Documentation ">
+      
+      <meta name="description" content="A collection of extension methods for types that implement .">
+      <link rel="icon" href="../favicon.svg">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="../toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/IComparable-Extensions/new/v1.2.0/apiSpec/new?filename=Wolfgang_Extensions_IComparable_IComparableExtensions.md&amp;value=---%0Auid%3A%20Wolfgang.Extensions.IComparable.IComparableExtensions%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+
+      <script type="module" src="./../public/docfx.min.js"></script>
+
+      <script>
+        const theme = localStorage.getItem('theme') || 'auto'
+        document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+      </script>
+
+  </head>
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="Wolfgang.Extensions.IComparable">
+            Wolfgang.Extensions.IComparable
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+
+      <div class="content">
+        <div class="actionbar">
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions">
+
+
+
+  <h1 id="Wolfgang_Extensions_IComparable_IComparableExtensions" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions" class="text-break">
+    <span dir="auto">Class IComparableExtensions</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/src/Wolfgang.Extensions.IComparable/IComparableExtensions.NearestTo.cs/#L7"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><span class="xref">Wolfgang</span>.<span class="xref">Extensions</span>.<a class="xref" href="Wolfgang.Extensions.IComparable.html">IComparable</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>Wolfgang.Extensions.IComparable.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>A collection of extension methods for types that implement <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1">IComparable&lt;T&gt;</a>.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class IComparableExtensions</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">IComparableExtensions</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="Wolfgang_Extensions_IComparable_IComparableExtensions_Clamp_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.Clamp*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_IComparable_IComparableExtensions_Clamp__1___0___0___0_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.Clamp``1(``0,``0,``0)">
+    <span dir="auto">Clamp&lt;T&gt;(T, T, T)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/src/Wolfgang.Extensions.IComparable/IComparableExtensions.Clamp.cs/#L48"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns <code class="paramref">value</code> constrained to the inclusive range
+[<code class="paramref">min</code>, <code class="paramref">max</code>]: <code class="paramref">min</code> when
+<code class="paramref">value</code> is less than it, <code class="paramref">max</code> when
+<code class="paramref">value</code> is greater than it, otherwise <code class="paramref">value</code> itself.
+Works for any <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1">IComparable&lt;T&gt;</a>, including types <code>Math.Clamp</code> does not
+cover (<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.datetime">DateTime</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.version">Version</a>, custom types)
+and on frameworks that predate <code>Math.Clamp</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Clamp&lt;T&gt;(this T value, T min, T max) where T : IComparable&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The value to clamp.</p>
+</dd>
+    <dt><code>min</code> <span class="xref">T</span></dt>
+    <dd><p>The inclusive lower bound.</p>
+</dd>
+    <dt><code>max</code> <span class="xref">T</span></dt>
+    <dd><p>The inclusive upper bound.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd><p><code class="paramref">min</code>, <code class="paramref">max</code> or <code class="paramref">value</code>, as described
+above. When <code class="paramref">value</code> compares equal to a bound, <code class="paramref">value</code>
+itself is returned.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the values being compared.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_Clamp__1___0___0___0__examples">Examples</h4>
+  <pre><code class="lang-csharp">using System;
+using Wolfgang.Extensions.IComparable;
+
+int high = 15.Clamp(1, 10);   // 10
+int low  = 0.Clamp(1, 10);    // 1
+int mid  = 5.Clamp(1, 10);    // 5
+
+DateTime requested = new DateTime(2026, 7, 4);
+DateTime booked = requested.Clamp(new DateTime(2026, 4, 1), new DateTime(2026, 6, 30));   // 2026-06-30</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">value</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p><code class="paramref">min</code> is greater than <code class="paramref">max</code> (the same rule as
+<code>Math.Clamp</code>), as decided by <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.comparer-1.default">Default</a>, which orders a
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> bound before every other value.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsBetween_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.IsBetween*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsBetween__1___0___0___0_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.IsBetween``1(``0,``0,``0)">
+    <span dir="auto">IsBetween&lt;T&gt;(T, T, T)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/src/Wolfgang.Extensions.IComparable/IComparableExtensions.cs/#L49"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Determines if the specified <code class="paramref">value</code> is strictly greater than the
+<code class="paramref">lowerBound</code> and strictly less than the <code class="paramref">upperBound</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsBetween&lt;T&gt;(this T value, T lowerBound, T upperBound) where T : IComparable&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The value to compare.</p>
+</dd>
+    <dt><code>lowerBound</code> <span class="xref">T</span></dt>
+    <dd><p>The exclusive lower bound of the range. It is passed to
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a> unchanged, so a <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>
+<code class="paramref">lowerBound</code> follows that type's contract: for a type that orders
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> before every other value, such as <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, it means
+no lower limit.</p>
+</dd>
+    <dt><code>upperBound</code> <span class="xref">T</span></dt>
+    <dd><p>The exclusive upper bound of the range. It is passed to
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a> unchanged, so a <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>
+<code class="paramref">upperBound</code> follows that type's contract: for a type that orders
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> before every other value, such as <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, no
+value is in the range.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if <code class="paramref">value</code> is greater than
+<code class="paramref">lowerBound</code> and less than <code class="paramref">upperBound</code>;
+otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the values being compared.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsBetween__1___0___0___0__examples">Examples</h4>
+  <pre><code class="lang-csharp">using Wolfgang.Extensions.IComparable;
+
+int score = 75;
+bool inOpenRange = score.IsBetween(70, 80);   // true  — 70 &lt; 75 &lt; 80
+bool atLower     = 70.IsBetween(70, 80);      // false — 70 is NOT &gt; 70
+bool atUpper     = 80.IsBetween(70, 80);      // false — 80 is NOT &lt; 80</code></pre>
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsBetween__1___0___0___0__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The same as <a class="xref" href="Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_IsInRange__1___0___0___0_Wolfgang_Extensions_IComparable_RangeBounds_">IsInRange&lt;T&gt;(T, T, T, RangeBounds)</a> with
+<a class="xref" href="Wolfgang.Extensions.IComparable.RangeBounds.html#Wolfgang_Extensions_IComparable_RangeBounds_ExcludeBoth">ExcludeBoth</a>.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">value</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsGreaterThan_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.IsGreaterThan*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsGreaterThan__1___0___0_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.IsGreaterThan``1(``0,``0)">
+    <span dir="auto">IsGreaterThan&lt;T&gt;(T, T)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/src/Wolfgang.Extensions.IComparable/IComparableExtensions.Comparison.cs/#L34"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Determines whether <code class="paramref">value</code> is strictly greater than <code class="paramref">other</code>,
+according to <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsGreaterThan&lt;T&gt;(this T value, T other) where T : IComparable&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The value to compare.</p>
+</dd>
+    <dt><code>other</code> <span class="xref">T</span></dt>
+    <dd><p>The value to compare <code class="paramref">value</code> against. It is passed to
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a> unchanged, so a <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>
+<code class="paramref">other</code> follows that type's contract.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if <code class="paramref">value</code> is strictly greater than
+<code class="paramref">other</code>; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the values being compared.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsGreaterThan__1___0___0__examples">Examples</h4>
+  <pre><code class="lang-csharp">using System;
+using Wolfgang.Extensions.IComparable;
+
+int total = 120;
+bool overMinimum = total.IsGreaterThan(100);   // true
+bool notOver     = 100.IsGreaterThan(100);     // false — equal is not greater</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">value</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsGreaterThanOrEqualTo_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.IsGreaterThanOrEqualTo*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsGreaterThanOrEqualTo__1___0___0_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.IsGreaterThanOrEqualTo``1(``0,``0)">
+    <span dir="auto">IsGreaterThanOrEqualTo&lt;T&gt;(T, T)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/src/Wolfgang.Extensions.IComparable/IComparableExtensions.Comparison.cs/#L116"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Determines whether <code class="paramref">value</code> is greater than or equal to <code class="paramref">other</code>,
+according to <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsGreaterThanOrEqualTo&lt;T&gt;(this T value, T other) where T : IComparable&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The value to compare.</p>
+</dd>
+    <dt><code>other</code> <span class="xref">T</span></dt>
+    <dd><p>The value to compare <code class="paramref">value</code> against. It is passed to
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a> unchanged, so a <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>
+<code class="paramref">other</code> follows that type's contract.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if <code class="paramref">value</code> is greater than or equal to
+<code class="paramref">other</code>; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the values being compared.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsGreaterThanOrEqualTo__1___0___0__examples">Examples</h4>
+  <pre><code class="lang-csharp">using System;
+using Wolfgang.Extensions.IComparable;
+
+Version installed = new Version(2, 1);
+bool supported = installed.IsGreaterThanOrEqualTo(new Version(2, 0));   // true</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">value</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsInRange_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.IsInRange*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsInRange__1___0___0___0_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.IsInRange``1(``0,``0,``0)">
+    <span dir="auto">IsInRange&lt;T&gt;(T, T, T)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/src/Wolfgang.Extensions.IComparable/IComparableExtensions.cs/#L108"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Determines if the specified <code class="paramref">value</code> is greater than or equal to the
+<code class="paramref">lowerBound</code> and less than or equal to the <code class="paramref">upperBound</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsInRange&lt;T&gt;(this T value, T lowerBound, T upperBound) where T : IComparable&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The value to compare.</p>
+</dd>
+    <dt><code>lowerBound</code> <span class="xref">T</span></dt>
+    <dd><p>The inclusive lower bound of the range. It is passed to
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a> unchanged, so a <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>
+<code class="paramref">lowerBound</code> follows that type's contract: for a type that orders
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> before every other value, such as <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, it means
+no lower limit.</p>
+</dd>
+    <dt><code>upperBound</code> <span class="xref">T</span></dt>
+    <dd><p>The inclusive upper bound of the range. It is passed to
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a> unchanged, so a <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>
+<code class="paramref">upperBound</code> follows that type's contract: for a type that orders
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> before every other value, such as <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, no
+value is in the range.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if <code class="paramref">value</code> is greater than or equal to
+<code class="paramref">lowerBound</code> and less than or equal to <code class="paramref">upperBound</code>;
+otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the values being compared.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsInRange__1___0___0___0__examples">Examples</h4>
+  <pre><code class="lang-csharp">using System;
+using Wolfgang.Extensions.IComparable;
+
+DateTime today = DateTime.UtcNow.Date;
+DateTime quarterStart = new DateTime(2026, 4, 1);
+DateTime quarterEnd   = new DateTime(2026, 6, 30);
+
+// True on any Q2 date, including the boundary days.
+bool inQ2 = today.IsInRange(quarterStart, quarterEnd);</code></pre>
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsInRange__1___0___0___0__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p>The same as <a class="xref" href="Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_IsInRange__1___0___0___0_Wolfgang_Extensions_IComparable_RangeBounds_">IsInRange&lt;T&gt;(T, T, T, RangeBounds)</a> with
+<a class="xref" href="Wolfgang.Extensions.IComparable.RangeBounds.html#Wolfgang_Extensions_IComparable_RangeBounds_IncludeBoth">IncludeBoth</a>.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">value</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsInRange_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.IsInRange*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsInRange__1___0___0___0_Wolfgang_Extensions_IComparable_RangeBounds_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.IsInRange``1(``0,``0,``0,Wolfgang.Extensions.IComparable.RangeBounds)">
+    <span dir="auto">IsInRange&lt;T&gt;(T, T, T, RangeBounds)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/src/Wolfgang.Extensions.IComparable/IComparableExtensions.cs/#L177"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Determines if the specified <code class="paramref">value</code> is within the range from
+<code class="paramref">lowerBound</code> to <code class="paramref">upperBound</code>, with <code class="paramref">bounds</code>
+saying whether each bound is in the range.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsInRange&lt;T&gt;(this T value, T lowerBound, T upperBound, RangeBounds bounds) where T : IComparable&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The value to compare.</p>
+</dd>
+    <dt><code>lowerBound</code> <span class="xref">T</span></dt>
+    <dd><p>The lower bound of the range. It is passed to
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a> unchanged, so a <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>
+<code class="paramref">lowerBound</code> follows that type's contract: for a type that orders
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> before every other value, such as <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, it means
+no lower limit.</p>
+</dd>
+    <dt><code>upperBound</code> <span class="xref">T</span></dt>
+    <dd><p>The upper bound of the range. It is passed to
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a> unchanged, so a <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>
+<code class="paramref">upperBound</code> follows that type's contract: for a type that orders
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> before every other value, such as <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, no
+value is in the range.</p>
+</dd>
+    <dt><code>bounds</code> <a class="xref" href="Wolfgang.Extensions.IComparable.RangeBounds.html">RangeBounds</a></dt>
+    <dd><p>Which bounds are excluded from the range. <a class="xref" href="Wolfgang.Extensions.IComparable.RangeBounds.html#Wolfgang_Extensions_IComparable_RangeBounds_IncludeBoth">IncludeBoth</a>
+keeps both, <a class="xref" href="Wolfgang.Extensions.IComparable.RangeBounds.html#Wolfgang_Extensions_IComparable_RangeBounds_ExcludeLower">ExcludeLower</a> and <a class="xref" href="Wolfgang.Extensions.IComparable.RangeBounds.html#Wolfgang_Extensions_IComparable_RangeBounds_ExcludeUpper">ExcludeUpper</a>
+drop one, and <a class="xref" href="Wolfgang.Extensions.IComparable.RangeBounds.html#Wolfgang_Extensions_IComparable_RangeBounds_ExcludeBoth">ExcludeBoth</a> drops both.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if <code class="paramref">value</code> is above <code class="paramref">lowerBound</code>
+(or equal to it, unless <a class="xref" href="Wolfgang.Extensions.IComparable.RangeBounds.html#Wolfgang_Extensions_IComparable_RangeBounds_ExcludeLower">ExcludeLower</a> is set) and below
+<code class="paramref">upperBound</code> (or equal to it, unless <a class="xref" href="Wolfgang.Extensions.IComparable.RangeBounds.html#Wolfgang_Extensions_IComparable_RangeBounds_ExcludeUpper">ExcludeUpper</a>
+is set); otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the values being compared.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsInRange__1___0___0___0_Wolfgang_Extensions_IComparable_RangeBounds__examples">Examples</h4>
+  <pre><code class="lang-csharp">using System;
+using Wolfgang.Extensions.IComparable;
+
+DateTime start = new DateTime(2026, 4, 1);
+DateTime end   = new DateTime(2026, 7, 1);
+
+// A half-open range: the start is in it, the end is not.
+bool first = start.IsInRange(start, end, RangeBounds.ExcludeUpper);   // true
+bool last  = end.IsInRange(start, end, RangeBounds.ExcludeUpper);     // false</code></pre>
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsInRange__1___0___0___0_Wolfgang_Extensions_IComparable_RangeBounds__remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p><a class="xref" href="Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_IsInRange__1___0___0___0_">IsInRange&lt;T&gt;(T, T, T)</a> is this method with <a class="xref" href="Wolfgang.Extensions.IComparable.RangeBounds.html#Wolfgang_Extensions_IComparable_RangeBounds_IncludeBoth">IncludeBoth</a>,
+and <a class="xref" href="Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_IsBetween__1___0___0___0_">IsBetween&lt;T&gt;(T, T, T)</a> is this method with <a class="xref" href="Wolfgang.Extensions.IComparable.RangeBounds.html#Wolfgang_Extensions_IComparable_RangeBounds_ExcludeBoth">ExcludeBoth</a>.
+Use this overload for a half-open range, such as a date range that includes its start and
+excludes its end.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">value</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentoutofrangeexception">ArgumentOutOfRangeException</a></dt>
+    <dd><p><code class="paramref">bounds</code> is not one of the four <a class="xref" href="Wolfgang.Extensions.IComparable.RangeBounds.html">RangeBounds</a> values.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsLessThan_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.IsLessThan*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsLessThan__1___0___0_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.IsLessThan``1(``0,``0)">
+    <span dir="auto">IsLessThan&lt;T&gt;(T, T)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/src/Wolfgang.Extensions.IComparable/IComparableExtensions.Comparison.cs/#L75"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Determines whether <code class="paramref">value</code> is strictly less than <code class="paramref">other</code>,
+according to <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsLessThan&lt;T&gt;(this T value, T other) where T : IComparable&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The value to compare.</p>
+</dd>
+    <dt><code>other</code> <span class="xref">T</span></dt>
+    <dd><p>The value to compare <code class="paramref">value</code> against. It is passed to
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a> unchanged, so a <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>
+<code class="paramref">other</code> follows that type's contract.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if <code class="paramref">value</code> is strictly less than
+<code class="paramref">other</code>; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the values being compared.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsLessThan__1___0___0__examples">Examples</h4>
+  <pre><code class="lang-csharp">using System;
+using Wolfgang.Extensions.IComparable;
+
+DateTime due = new DateTime(2026, 3, 1);
+bool overdue = due.IsLessThan(new DateTime(2026, 3, 15));   // true</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">value</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsLessThanOrEqualTo_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.IsLessThanOrEqualTo*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsLessThanOrEqualTo__1___0___0_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.IsLessThanOrEqualTo``1(``0,``0)">
+    <span dir="auto">IsLessThanOrEqualTo&lt;T&gt;(T, T)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/src/Wolfgang.Extensions.IComparable/IComparableExtensions.Comparison.cs/#L157"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Determines whether <code class="paramref">value</code> is less than or equal to <code class="paramref">other</code>,
+according to <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool IsLessThanOrEqualTo&lt;T&gt;(this T value, T other) where T : IComparable&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The value to compare.</p>
+</dd>
+    <dt><code>other</code> <span class="xref">T</span></dt>
+    <dd><p>The value to compare <code class="paramref">value</code> against. It is passed to
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a> unchanged, so a <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>
+<code class="paramref">other</code> follows that type's contract.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd><p><a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">true</a> if <code class="paramref">value</code> is less than or equal to
+<code class="paramref">other</code>; otherwise, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/builtin-types/bool">false</a>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the values being compared.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_IsLessThanOrEqualTo__1___0___0__examples">Examples</h4>
+  <pre><code class="lang-csharp">using System;
+using Wolfgang.Extensions.IComparable;
+
+string name = "apple";
+bool inFirstHalf = name.IsLessThanOrEqualTo("m");   // true (culture-sensitive, see string.CompareTo)</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">value</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wolfgang_Extensions_IComparable_IComparableExtensions_Max_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.Max*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_IComparable_IComparableExtensions_Max__1___0___0_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.Max``1(``0,``0)">
+    <span dir="auto">Max&lt;T&gt;(T, T?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/src/Wolfgang.Extensions.IComparable/IComparableExtensions.MinMax.cs/#L182"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the larger of <code class="paramref">value</code> and <code class="paramref">other</code>, according to
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a>. When values compare equal, the earliest one (starting with <code class="paramref">value</code>) is returned.
+A <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> candidate is ignored, so the result is never <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Max&lt;T&gt;(this T value, T? other) where T : IComparable&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The first value.</p>
+</dd>
+    <dt><code>other</code> <span class="xref">T</span></dt>
+    <dd><p>The second value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd><p><code class="paramref">value</code> or <code class="paramref">other</code>, whichever is larger.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the values being compared.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_Max__1___0___0__examples">Examples</h4>
+  <pre><code class="lang-csharp">using System;
+using Wolfgang.Extensions.IComparable;
+
+Version installed = new Version(1, 4);
+Version effective = installed.Max(new Version(2, 0));   // 2.0</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">value</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wolfgang_Extensions_IComparable_IComparableExtensions_Max_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.Max*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_IComparable_IComparableExtensions_Max__1___0___0___0___" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.Max``1(``0,``0,``0[])">
+    <span dir="auto">Max&lt;T&gt;(T, T?, params T[])</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/src/Wolfgang.Extensions.IComparable/IComparableExtensions.MinMax.cs/#L222"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the largest of <code class="paramref">value</code>, <code class="paramref">other</code> and every element of
+<code class="paramref">others</code>, according to <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a>. When values compare equal, the earliest one (starting with <code class="paramref">value</code>) is returned.
+A <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> candidate is ignored, so the result is never <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Max&lt;T&gt;(this T value, T? other, params T[] others) where T : IComparable&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The first value.</p>
+</dd>
+    <dt><code>other</code> <span class="xref">T</span></dt>
+    <dd><p>The second value.</p>
+</dd>
+    <dt><code>others</code> T[]</dt>
+    <dd><p>Any further values.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd><p>The largest of the values.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the values being compared.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_Max__1___0___0___0____examples">Examples</h4>
+  <pre><code class="lang-csharp">using Wolfgang.Extensions.IComparable;
+
+int highest = 7.Max(3, 9, 5);   // 9</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">value</code> or <code class="paramref">others</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wolfgang_Extensions_IComparable_IComparableExtensions_Max_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.Max*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_IComparable_IComparableExtensions_Max__1___0_System_Collections_Generic_IEnumerable___0__" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.Max``1(``0,System.Collections.Generic.IEnumerable{``0})">
+    <span dir="auto">Max&lt;T&gt;(T, IEnumerable&lt;T&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/src/Wolfgang.Extensions.IComparable/IComparableExtensions.MinMax.cs/#L272"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the largest of <code class="paramref">value</code> and every element of <code class="paramref">others</code>,
+according to <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a>. When values compare equal, the earliest one (starting with <code class="paramref">value</code>) is returned.
+A <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> candidate is ignored, so the result is never <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Max&lt;T&gt;(this T value, IEnumerable&lt;T&gt; others) where T : IComparable&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The first value.</p>
+</dd>
+    <dt><code>others</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</dt>
+    <dd><p>The other values. It must contain at least one element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd><p>The largest of the values.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the values being compared.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_Max__1___0_System_Collections_Generic_IEnumerable___0___examples">Examples</h4>
+  <pre><code class="lang-csharp">using System.Collections.Generic;
+using Wolfgang.Extensions.IComparable;
+
+List&lt;int&gt; candidates = new List&lt;int&gt; { 12, 4, 30 };
+int highest = 10.Max(candidates);   // 30</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">value</code> or <code class="paramref">others</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p><code class="paramref">others</code> contains no elements.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wolfgang_Extensions_IComparable_IComparableExtensions_Min_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.Min*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_IComparable_IComparableExtensions_Min__1___0___0_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.Min``1(``0,``0)">
+    <span dir="auto">Min&lt;T&gt;(T, T?)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/src/Wolfgang.Extensions.IComparable/IComparableExtensions.MinMax.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the smaller of <code class="paramref">value</code> and <code class="paramref">other</code>, according to
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a>. When values compare equal, the earliest one (starting with <code class="paramref">value</code>) is returned.
+A <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> candidate is ignored, so the result is never <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Min&lt;T&gt;(this T value, T? other) where T : IComparable&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The first value.</p>
+</dd>
+    <dt><code>other</code> <span class="xref">T</span></dt>
+    <dd><p>The second value.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd><p><code class="paramref">value</code> or <code class="paramref">other</code>, whichever is smaller.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the values being compared.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_Min__1___0___0__examples">Examples</h4>
+  <pre><code class="lang-csharp">using System;
+using Wolfgang.Extensions.IComparable;
+
+DateTime deadline = new DateTime(2026, 9, 30);
+DateTime capped = deadline.Min(new DateTime(2026, 6, 30));   // 2026-06-30</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">value</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wolfgang_Extensions_IComparable_IComparableExtensions_Min_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.Min*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_IComparable_IComparableExtensions_Min__1___0___0___0___" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.Min``1(``0,``0,``0[])">
+    <span dir="auto">Min&lt;T&gt;(T, T?, params T[])</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/src/Wolfgang.Extensions.IComparable/IComparableExtensions.MinMax.cs/#L72"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the smallest of <code class="paramref">value</code>, <code class="paramref">other</code> and every element of
+<code class="paramref">others</code>, according to <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a>. When values compare equal, the earliest one (starting with <code class="paramref">value</code>) is returned.
+A <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> candidate is ignored, so the result is never <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Min&lt;T&gt;(this T value, T? other, params T[] others) where T : IComparable&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The first value.</p>
+</dd>
+    <dt><code>other</code> <span class="xref">T</span></dt>
+    <dd><p>The second value.</p>
+</dd>
+    <dt><code>others</code> T[]</dt>
+    <dd><p>Any further values.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd><p>The smallest of the values.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the values being compared.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_Min__1___0___0___0____examples">Examples</h4>
+  <pre><code class="lang-csharp">using Wolfgang.Extensions.IComparable;
+
+int lowest = 7.Min(3, 9, 5);   // 3</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">value</code> or <code class="paramref">others</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wolfgang_Extensions_IComparable_IComparableExtensions_Min_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.Min*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_IComparable_IComparableExtensions_Min__1___0_System_Collections_Generic_IEnumerable___0__" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.Min``1(``0,System.Collections.Generic.IEnumerable{``0})">
+    <span dir="auto">Min&lt;T&gt;(T, IEnumerable&lt;T&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/src/Wolfgang.Extensions.IComparable/IComparableExtensions.MinMax.cs/#L122"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the smallest of <code class="paramref">value</code> and every element of <code class="paramref">others</code>,
+according to <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1.compareto">CompareTo(T)</a>. When values compare equal, the earliest one (starting with <code class="paramref">value</code>) is returned.
+A <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> candidate is ignored, so the result is never <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T Min&lt;T&gt;(this T value, IEnumerable&lt;T&gt; others) where T : IComparable&lt;T&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The first value.</p>
+</dd>
+    <dt><code>others</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</dt>
+    <dd><p>The other values. It must contain at least one element.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd><p>The smallest of the values.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the values being compared.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_Min__1___0_System_Collections_Generic_IEnumerable___0___examples">Examples</h4>
+  <pre><code class="lang-csharp">using System.Collections.Generic;
+using Wolfgang.Extensions.IComparable;
+
+int[] candidates = { 12, 4, 30 };
+int lowest = 10.Min(candidates);   // 4</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">value</code> or <code class="paramref">others</code> is <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p><code class="paramref">others</code> contains no elements.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wolfgang_Extensions_IComparable_IComparableExtensions_NearestTo_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_IComparable_IComparableExtensions_NearestTo__2___0_System_Collections_Generic_IEnumerable___0__System_Func___0___0___1__" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo``2(``0,System.Collections.Generic.IEnumerable{``0},System.Func{``0,``0,``1})">
+    <span dir="auto">NearestTo&lt;T, TDistance&gt;(T, IEnumerable&lt;T?&gt;, Func&lt;T, T, TDistance&gt;)</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/src/Wolfgang.Extensions.IComparable/IComparableExtensions.NearestTo.cs/#L52"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the element of <code class="paramref">candidates</code> closest to <code class="paramref">value</code>,
+where closeness is measured by <code class="paramref">distance</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T NearestTo&lt;T, TDistance&gt;(this T value, IEnumerable&lt;T?&gt; candidates, Func&lt;T, T, TDistance&gt; distance) where T : IComparable&lt;T&gt; where TDistance : IComparable&lt;TDistance&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The value to find the nearest candidate to.</p>
+</dd>
+    <dt><code>candidates</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1">IEnumerable</a>&lt;T&gt;</dt>
+    <dd><p>The values to choose from. At least one must be non-null.</p>
+</dd>
+    <dt><code>distance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-3">Func</a>&lt;T, T, TDistance&gt;</dt>
+    <dd><p>Returns the distance between <code class="paramref">value</code> (first argument)
+and a candidate (second argument). Smaller means closer.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd><p>The candidate with the smallest distance to <code class="paramref">value</code>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the value and the candidates.</p>
+</dd>
+    <dt><code>TDistance</code></dt>
+    <dd><p>The type of the distance, for example <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a>,
+<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a> or <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.timespan">TimeSpan</a>.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_NearestTo__2___0_System_Collections_Generic_IEnumerable___0__System_Func___0___0___1___examples">Examples</h4>
+  <pre><code class="lang-csharp">using System;
+using System.Collections.Generic;
+using Wolfgang.Extensions.IComparable;
+
+var milestones = new List&lt;DateTime&gt;
+{
+    new DateTime(2026, 1, 15),
+    new DateTime(2026, 3, 1),
+    new DateTime(2026, 6, 30),
+};
+
+DateTime target = new DateTime(2026, 3, 15);
+DateTime nearest = target.NearestTo(milestones, (a, b) =&gt; (a - b).Duration());   // 2026-03-01</code></pre>
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_NearestTo__2___0_System_Collections_Generic_IEnumerable___0__System_Func___0___0___1___remarks">Remarks</h4>
+  <div class="markdown level1 remarks"><p><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.icomparable-1">IComparable&lt;T&gt;</a> orders values but has no notion of how far apart two values
+are, so the caller supplies the distance (for example
+<code>(a, b) =&gt; Math.Abs(a - b)</code> or <code>(a, b) =&gt; (a - b).Duration()</code>). When two
+candidates are equally close, the one that appears first in
+<code class="paramref">candidates</code> is returned. <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> candidates are ignored.</p>
+</div>
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">value</code>, <code class="paramref">candidates</code> or <code class="paramref">distance</code> is
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p><code class="paramref">candidates</code> contains no non-null element.</p>
+</dd>
+  </dl>
+
+
+
+  <a id="Wolfgang_Extensions_IComparable_IComparableExtensions_NearestTo_" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo*" data-overload></a>
+
+  <h3 id="Wolfgang_Extensions_IComparable_IComparableExtensions_NearestTo__2___0_System_Func___0___0___1____0___" data-uid="Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo``2(``0,System.Func{``0,``0,``1},``0[])">
+    <span dir="auto">NearestTo&lt;T, TDistance&gt;(T, Func&lt;T, T, TDistance&gt;, params T?[])</span>
+  <a class="header-action link-secondary" title="View Source" href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/src/Wolfgang.Extensions.IComparable/IComparableExtensions.NearestTo.cs/#L138"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the candidate closest to <code class="paramref">value</code>, where closeness is measured by
+<code class="paramref">distance</code>. A <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/params">params</a> convenience form of
+<a class="xref" href="Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_NearestTo__2___0_System_Collections_Generic_IEnumerable___0__System_Func___0___0___1__">NearestTo&lt;T, TDistance&gt;(T, IEnumerable&lt;T?&gt;, Func&lt;T, T, TDistance&gt;)</a>, with the
+same tie, <a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a> and exception rules.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static T NearestTo&lt;T, TDistance&gt;(this T value, Func&lt;T, T, TDistance&gt; distance, params T?[] candidates) where T : IComparable&lt;T&gt; where TDistance : IComparable&lt;TDistance&gt;</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>value</code> <span class="xref">T</span></dt>
+    <dd><p>The value to find the nearest candidate to.</p>
+</dd>
+    <dt><code>distance</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.func-3">Func</a>&lt;T, T, TDistance&gt;</dt>
+    <dd><p>Returns the distance between <code class="paramref">value</code> (first argument)
+and a candidate (second argument). Smaller means closer.</p>
+</dd>
+    <dt><code>candidates</code> T[]</dt>
+    <dd><p>The values to choose from. At least one must be non-null.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><span class="xref">T</span></dt>
+    <dd><p>The candidate with the smallest distance to <code class="paramref">value</code>.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>T</code></dt>
+    <dd><p>The type of the value and the candidates.</p>
+</dd>
+    <dt><code>TDistance</code></dt>
+    <dd><p>The type of the distance.</p>
+</dd>
+  </dl>
+
+
+
+
+
+  <h4 class="section" id="Wolfgang_Extensions_IComparable_IComparableExtensions_NearestTo__2___0_System_Func___0___0___1____0____examples">Examples</h4>
+  <pre><code class="lang-csharp">using System;
+using Wolfgang.Extensions.IComparable;
+
+int snapped = 5.NearestTo((a, b) =&gt; Math.Abs(a - b), 1, 3, 8, 12);   // 3</code></pre>
+
+
+
+  <h4 class="section">Exceptions</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentnullexception">ArgumentNullException</a></dt>
+    <dd><p><code class="paramref">value</code>, <code class="paramref">distance</code> or <code class="paramref">candidates</code> is
+<a href="https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/null">null</a>.</p>
+</dd>
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.argumentexception">ArgumentException</a></dt>
+    <dd><p><code class="paramref">candidates</code> contains no non-null element.</p>
+</dd>
+  </dl>
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/src/Wolfgang.Extensions.IComparable/IComparableExtensions.NearestTo.cs/#L7" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          Made with DocFX <script>(function(){var r='/';if(window.location.hostname.endsWith('.github.io')){var s=window.location.pathname.split('/').filter(Boolean);if(s.length)r='/'+s[0]+'/';}var t=document.createElement('script');t.src=r+'public/version-picker.js';t.async=true;document.head.appendChild(t);})();</script>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

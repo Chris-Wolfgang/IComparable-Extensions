@@ -16,17 +16,23 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.1.2/docfx_project/docs/introduction.md/#L1">
+      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/docfx_project/docs/introduction.md/#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
       <meta name="loc:tocFilter" content="Filter by title">
       <meta name="loc:nextArticle" content="Next">
       <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:pagePrev" content="Previous">
+      <meta name="loc:pageNext" content="Next">
+      <meta name="loc:anchor" content="Anchor">
       <meta name="loc:themeLight" content="Light">
       <meta name="loc:themeDark" content="Dark">
       <meta name="loc:themeAuto" content="Auto">
       <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:changeVersion" content="Change version">
+      <meta name="loc:changeLocale" content="Change locale">
+      <meta name="loc:changeMoniker" content="Change moniker">
       <meta name="loc:copy" content="Copy">
       <meta name="loc:downloadPdf" content="Download PDF">
 
@@ -94,8 +100,9 @@ if (value.IsInRange(min, max))
 <ul>
 <li><strong><code>IsBetween</code></strong> — strict (exclusive) range check: <code>value &gt; lower &amp;&amp; value &lt; upper</code></li>
 <li><strong><code>IsInRange</code></strong> — inclusive range check: <code>value &gt;= lower &amp;&amp; value &lt;= upper</code></li>
+<li><strong><code>IsInRange(lower, upper, bounds)</code></strong> — the bounds' treatment as a <code>RangeBounds</code> argument, for half-open ranges such as <code>lower &lt;= value &lt; upper</code></li>
 <li><strong>Type-safe</strong> — works with any type that implements <code>IComparable&lt;T&gt;</code></li>
-<li><strong>Zero dependencies</strong> — pure .NET Standard 2.0 library</li>
+<li><strong>No package dependencies</strong> — the package references nothing at run time</li>
 <li><strong>Multi-target</strong> — runs on .NET Framework 4.6.2+, .NET Standard 2.0+, and .NET 8.0+</li>
 </ul>
 <h2 id="available-extension-methods">Available Extension Methods</h2>
@@ -129,7 +136,7 @@ bool result = value.IsInRange(5, 10); // true — 5 &gt;= 5 AND 5 &lt;= 10
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.1.2/docfx_project/docs/introduction.md/#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/docfx_project/docs/introduction.md/#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>

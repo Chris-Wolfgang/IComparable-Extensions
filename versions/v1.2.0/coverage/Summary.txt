@@ -1,0 +1,47 @@
+Summary
+  Generated on: 12/8/2026 - 12:44:06 AM
+  Coverage date: 12/8/2026 - 12:44:01 AM - 12/8/2026 - 12:44:04 AM
+  Parser: MultiReport (3x Cobertura)
+  Assemblies: 4
+  Classes: 19
+  Files: 19
+  Line coverage: 100%
+  Covered lines: 903
+  Uncovered lines: 0
+  Coverable lines: 903
+  Total lines: 3451
+  Branch coverage: 84.4% (245 of 290)
+  Covered branches: 245
+  Total branches: 290
+  Method coverage: 100% (211 of 211)
+  Full method coverage: 100% (211 of 211)
+  Covered methods: 211
+  Fully covered methods: 211
+  Total methods: 211
+
+Wolfgang.Extensions.IComparable                                                      100%
+  Wolfgang.Extensions.IComparable.IComparableExtensions                              100%
+
+Wolfgang.Extensions.IComparable.Tests.DocExamples                                    100%
+  Wolfgang.Extensions.IComparable.Tests.DocExamples.DocExample                       100%
+  Wolfgang.Extensions.IComparable.Tests.DocExamples.DocExampleCompiler               100%
+  Wolfgang.Extensions.IComparable.Tests.DocExamples.DocExampleInfrastructureTests    100%
+  Wolfgang.Extensions.IComparable.Tests.DocExamples.DocExampleRotTests               100%
+  Wolfgang.Extensions.IComparable.Tests.DocExamples.DocExampleSource                 100%
+
+Wolfgang.Extensions.IComparable.Tests.Fuzz                                           100%
+  Wolfgang.Extensions.IComparable.Tests.Fuzz.ComparisonClampMinMaxProperties         100%
+  Wolfgang.Extensions.IComparable.Tests.Fuzz.FuzzPropertyAttribute                   100%
+  Wolfgang.Extensions.IComparable.Tests.Fuzz.FuzzPropertyAttributeTests              100%
+  Wolfgang.Extensions.IComparable.Tests.Fuzz.IComparableExtensionsProperties         100%
+
+Wolfgang.Extensions.IComparable.Tests.Unit                                           100%
+  Wolfgang.Extensions.IComparable.Tests.Unit.AllocationTests                         100%
+  Wolfgang.Extensions.IComparable.Tests.Unit.ClampTests                              100%
+  Wolfgang.Extensions.IComparable.Tests.Unit.ComparisonTests                         100%
+  Wolfgang.Extensions.IComparable.Tests.Unit.CultureInvarianceTests                  100%
+  Wolfgang.Extensions.IComparable.Tests.Unit.CultureScope                            100%
+  Wolfgang.Extensions.IComparable.Tests.Unit.IComparableExtensionsTests              100%
+  Wolfgang.Extensions.IComparable.Tests.Unit.IsInRangeWithBoundsTests                100%
+  Wolfgang.Extensions.IComparable.Tests.Unit.MinMaxTests                             100%
+  Wolfgang.Extensions.IComparable.Tests.Unit.NearestToTests                          100%
