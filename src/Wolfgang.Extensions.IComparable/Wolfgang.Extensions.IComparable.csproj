@@ -28,7 +28,7 @@
 		     Baseline stays at the last-published version — bump this
 		     line as part of the release PR that ships the next version. -->
 		<EnablePackageValidation>true</EnablePackageValidation>
-		<PackageValidationBaselineVersion>1.1.2</PackageValidationBaselineVersion>
+		<PackageValidationBaselineVersion>1.2.0</PackageValidationBaselineVersion>
 	</PropertyGroup>
 
 	<!-- Repository baseline item 18 (#266): declare the library trim- and native-AOT-
