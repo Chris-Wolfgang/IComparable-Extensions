@@ -183,7 +183,7 @@ natively, so Native AOT on .NET 8 is not a supported scenario.
 ## 🛠️ Building from Source
 
 ### Prerequisites
-- [.NET SDK](https://dotnet.microsoft.com/download) - the current release (10.0); see *Supported Frameworks* for the targets that are built
+- [.NET 11.0 SDK](https://dotnet.microsoft.com/download) or later (pinned by `global.json`) - a build-tool requirement only; see *Supported Frameworks* for the frameworks your own project can target
 - [PowerShell 7](https://github.com/PowerShell/PowerShell) (`pwsh`) for the scripts under `scripts/`
 
 ### Build Steps
