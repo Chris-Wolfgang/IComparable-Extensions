@@ -6,14 +6,14 @@
 
 **Repository Type**: Production library (NuGet-published)
 **Primary Language**: C# (file-scoped namespaces, nullable enabled, multi-line argument lists in Allman style)
-**Target Frameworks (src)**: `net462;netstandard2.0;net8.0;net10.0`
+**Target Frameworks (src)**: `net462;netstandard2.0;net8.0;net10.0;net11.0`
 **Target Frameworks (tests)**: `net462;net472;net48;net481;net5.0;net6.0;net7.0;net8.0;net9.0;net10.0`
 **Public surface**: 2 generic extension methods on `IComparable<T>` (see `src/Wolfgang.Extensions.IComparable/IComparableExtensions.cs`)
 
 ## Build and Validation
 
 ### Prerequisites
-- **.NET 10.0 SDK** is the primary requirement and drives the modern src targets (`net8.0`, `net10.0`).
+- **.NET 11.0 SDK** (pinned by `global.json`) is needed to build the repo, including the `net11.0` src target. That is a build-tool requirement only: consumers can target any framework the package ships for.
 - CI also installs **.NET 8.0 / 9.0 / 6.0 / 7.0 / 5.0 / 3.1** SDKs so the test project can build and run those TFMs; locally, you only need the ones whose TFMs you actually intend to test. See `.github/workflows/pr.yaml` for the canonical CI matrix.
 - On Windows, the **.NET Framework 4.6.2 / 4.7.2 / 4.8 / 4.8.1 targeting packs** are needed for the `net462`/`net47x`/`net48x` builds of the test project. The .NET SDK ships reference assemblies for the netstandard2.0 src build, but the test project's framework TFMs require the Windows-installed targeting packs (install via Visual Studio's "Individual components → .NET Framework <version> targeting pack" or `scripts/build-pr.ps1` which mirrors the pr.yaml Windows job).
 - The Release build enforces `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>` via `Directory.Build.props` — any analyzer warning is a build error.
