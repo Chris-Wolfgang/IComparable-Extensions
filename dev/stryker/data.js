@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796538161343,
+  "lastUpdate": 1797143164222,
   "repoUrl": "https://github.com/Chris-Wolfgang/IComparable-Extensions",
   "entries": {
     "Mutation score": [
@@ -242,6 +242,33 @@ window.BENCHMARK_DATA = {
           {
             "name": "Mutation score (tests/Wolfgang.Extensions.IComparable.Tests.Unit)",
             "value": 97.62,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang",
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "8460d24e232a09d667231b83e7906f6c64e3d0ac",
+          "message": "docs: say the .NET SDK requirement is for building, not a consumer TFM limit (#521)\n\nThe SDK prerequisite lines read as if a consumer's project must target the\nnewest framework (\"required for the repo's netNN.0 target; older SDKs cannot\nload the csproj\"). The SDK only applies to building this repository; the\npackage ships net462;netstandard2.0;net8.0;net10.0;net11.0 for consumers. Same fix as ETL-SqlBulkCopy#745.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-10T01:54:08Z",
+          "url": "https://github.com/Chris-Wolfgang/IComparable-Extensions/commit/8460d24e232a09d667231b83e7906f6c64e3d0ac"
+        },
+        "date": 1797143146719,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.IComparable.Tests.Unit)",
+            "value": 100,
             "unit": "%"
           }
         ]
