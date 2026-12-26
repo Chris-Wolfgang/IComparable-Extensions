@@ -2,13 +2,13 @@
 
 ## Repository Summary
 
-**Wolfgang.Extensions.IComparable** is a small, focused .NET library that ships extension methods (`IsBetween<T>`, `IsInRange<T>`) for any type implementing `IComparable<T>`. It is a published NuGet package (`Wolfgang.Extensions.IComparable`), multi-targeted across .NET Framework and modern .NET.
+**Wolfgang.Extensions.IComparable** is a small, focused .NET library that ships extension methods (`IsBetween`, `IsInRange`, `IsGreaterThan` / `IsLessThan` and their `...OrEqualTo` forms, `Clamp`, `Min`, `Max`, `NearestTo`) for any type implementing `IComparable<T>`. It is a published NuGet package (`Wolfgang.Extensions.IComparable`), multi-targeted across .NET Framework and modern .NET.
 
 **Repository Type**: Production library (NuGet-published)
 **Primary Language**: C# (file-scoped namespaces, nullable enabled, multi-line argument lists in Allman style)
 **Target Frameworks (src)**: `net462;netstandard2.0;net8.0;net10.0;net11.0`
-**Target Frameworks (tests)**: `net462;net472;net48;net481;net5.0;net6.0;net7.0;net8.0;net9.0;net10.0`
-**Public surface**: 2 generic extension methods on `IComparable<T>` (see `src/Wolfgang.Extensions.IComparable/IComparableExtensions.cs`)
+**Target Frameworks (tests)**: `net462;net472;net48;net481;net5.0;net6.0;net7.0;net8.0;net9.0;net10.0;net11.0`
+**Public surface**: the generic extension methods on `IComparable<T>` in the partial class `IComparableExtensions`, and the `RangeBounds` enum. `src/Wolfgang.Extensions.IComparable/PublicAPI.Shipped.txt` lists every member
 
 ## Build and Validation
 
@@ -70,11 +70,16 @@ root/
 ├── Directory.Build.props              # Canonical analyzers, nullable, package metadata
 ├── src/
 │   └── Wolfgang.Extensions.IComparable/
-│       ├── IComparableExtensions.cs   # The two extension methods
-│       └── PublicAPI.Shipped.txt      # Tracked public surface (when present)
+│       ├── IComparableExtensions.cs            # IsBetween, IsInRange
+│       ├── IComparableExtensions.Comparison.cs # IsGreaterThan, IsLessThan and the ...OrEqualTo forms
+│       ├── IComparableExtensions.Clamp.cs      # Clamp
+│       ├── IComparableExtensions.MinMax.cs     # Min, Max
+│       ├── IComparableExtensions.NearestTo.cs  # NearestTo
+│       ├── RangeBounds.cs                      # [Flags] enum for IsInRange
+│       └── PublicAPI.Shipped.txt               # Tracked public surface
 ├── tests/
 │   ├── .editorconfig                  # Test-specific analyzer relaxations
-│   ├── Wolfgang.Extensions.IComparable.Tests.Unit/        # Unit, culture and allocation tests (net462-net10.0)
+│   ├── Wolfgang.Extensions.IComparable.Tests.Unit/        # Unit, culture and allocation tests (net462-net11.0)
 │   ├── Wolfgang.Extensions.IComparable.Tests.DocExamples/ # Compiles every XML-doc <example> (doc-rot gate)
 │   ├── Wolfgang.Extensions.IComparable.Tests.Fuzz/        # FsCheck properties vs a manual CompareTo chain
 │   └── Wolfgang.Extensions.IComparable.Tests.Aot/         # Native AOT xunit.v3 runner over the unit suite (aot-smoke.yaml)
@@ -121,7 +126,7 @@ These rules come from the repo's `.editorconfig`, `Directory.Build.props`, and `
 ## Branch model
 
 - `main` is the release branch.
-- The latest release is v1.1.2 (2026-08-21). A `vNext` integration branch is cut from `main` only when a release cycle needs one.
+- The latest release is the newest version section in `CHANGELOG.md`. A `vNext` integration branch is cut from `main` only when a release cycle needs one.
 - Work lands as small PRs against `main` (or stacked on each other, merged bottom-up). Protected configuration files (workflows, `Directory.Build.*`, `.editorconfig`, `BannedSymbols.txt`, …) go in a PR of their own: the Protected Files Guard fails a PR that mixes them with other changes, and passes a configuration-only PR for review.
 - Every PR that changes `src/` adds a fragment under `changelog/unreleased/` (or carries the `no-changelog` label).
 
@@ -135,4 +140,4 @@ These rules come from the repo's `.editorconfig`, `Directory.Build.props`, and `
 
 ## Trust these instructions
 
-This file has been validated against the repository state after v1.1.2 (October 2026). If you find these instructions incomplete or wrong, prefer asking for an updated version over guessing — the authoritative in-repo sources are `.editorconfig`, `Directory.Build.props`, `CONTRIBUTING.md`, and the workflow files under `.github/workflows/`.
+This file has been validated against the repository state after v1.2.0 (December 2026). If you find these instructions incomplete or wrong, prefer asking for an updated version over guessing — the authoritative in-repo sources are `.editorconfig`, `Directory.Build.props`, `CONTRIBUTING.md`, and the workflow files under `.github/workflows/`.

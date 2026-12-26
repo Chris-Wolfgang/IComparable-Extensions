@@ -40,6 +40,12 @@ if (score.IsInRange(0, 100))
 {
     Console.WriteLine("Score is within 0-100 (inclusive)");
 }
+
+// Clamp — keep a value inside inclusive bounds
+int volume = 130.Clamp(0, 100); // 100
+
+// Min / Max — the smallest or largest of several values
+int fastest = 42.Min(37, 51); // 37
 ```
 
 ## Examples
@@ -116,12 +122,32 @@ if (employee.IsInRange(minSalary, maxSalary))
 
 ## Quick Reference
 
+### Range checks
+
 | Method     | Comparison | Lower | Upper | Example                          |
 |------------|------------|-------|-------|----------------------------------|
 | `IsBetween` | Exclusive  | `>`   | `<`   | `5.IsBetween(1, 10)` → `true`   |
 | `IsInRange` | Inclusive  | `>=`  | `<=`  | `1.IsInRange(1, 10)` → `true`   |
 | `IsInRange(..., RangeBounds.ExcludeLower)` | Half-open | `>` | `<=` | `1.IsInRange(1, 10, RangeBounds.ExcludeLower)` → `false` |
 | `IsInRange(..., RangeBounds.ExcludeUpper)` | Half-open | `>=` | `<` | `10.IsInRange(1, 10, RangeBounds.ExcludeUpper)` → `false` |
+
+### Comparisons
+
+| Method | Comparison | Example |
+|--------|------------|---------|
+| `IsGreaterThan` | `>` | `5.IsGreaterThan(5)` → `false` |
+| `IsGreaterThanOrEqualTo` | `>=` | `5.IsGreaterThanOrEqualTo(5)` → `true` |
+| `IsLessThan` | `<` | `5.IsLessThan(5)` → `false` |
+| `IsLessThanOrEqualTo` | `<=` | `5.IsLessThanOrEqualTo(5)` → `true` |
+
+### Picking a value
+
+| Method | Returns | Example |
+|--------|---------|---------|
+| `Clamp(min, max)` | The value, or the bound it lies outside of | `15.Clamp(1, 10)` → `10` |
+| `Min(...)` | The smallest of two values, several values or a sequence | `7.Min(3, 9, 5)` → `3` |
+| `Max(...)` | The largest of two values, several values or a sequence | `7.Max(3, 9, 5)` → `9` |
+| `NearestTo(...)` | The candidate at the smallest distance, which you supply | `5.NearestTo((a, b) => Math.Abs(a - b), 1, 3, 8)` → `3` |
 
 ## Next Steps
 
@@ -137,7 +163,11 @@ Ensure the `using Wolfgang.Extensions.IComparable;` directive is present and tha
 
 ### Null arguments
 
-`IsBetween` / `IsInRange` throw `ArgumentNullException` when the value itself is null, and `IsInRange` throws `ArgumentOutOfRangeException` for a `RangeBounds` value other than the four defined ones. Null bounds are passed through to `T.CompareTo`, which for `string` returns `+1` against null — so the inclusive lower-bound check passes against a null lower bound while the upper-bound check fails against a null upper bound.
+Every method throws `ArgumentNullException` when the value itself is null, and `IsInRange` throws `ArgumentOutOfRangeException` for a `RangeBounds` value other than the four defined ones.
+
+For `IsBetween` and `IsInRange`, null bounds are passed through to `T.CompareTo`, which for `string` returns `+1` against null — so the inclusive lower-bound check passes against a null lower bound while the upper-bound check fails against a null upper bound. The four comparison methods pass a null `other` through in the same way.
+
+`Min`, `Max` and `NearestTo` ignore null candidates. A null sequence of candidates, or a null distance function, throws `ArgumentNullException`.
 
 ## Additional Resources
 

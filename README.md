@@ -1,6 +1,6 @@
 # Wolfgang.Extensions.IComparable
 
-Extension methods for `IComparable<T>` that make ordering and range checks read the way you'd say them — `value.IsBetween(low, high)` instead of `value.CompareTo(low) > 0 && value.CompareTo(high) < 0`.
+Extension methods for `IComparable<T>` that make ordering and range checks read the way you'd say them — `value.IsBetween(low, high)` instead of `value.CompareTo(low) > 0 && value.CompareTo(high) < 0` — plus `Clamp`, `Min`, `Max` and `NearestTo` for any comparable type.
 
 [![NuGet](https://img.shields.io/nuget/v/Wolfgang.Extensions.IComparable.svg?logo=nuget&label=NuGet)](https://www.nuget.org/packages/Wolfgang.Extensions.IComparable)
 [![NuGet downloads](https://img.shields.io/nuget/dt/Wolfgang.Extensions.IComparable.svg?logo=nuget&label=downloads)](https://www.nuget.org/packages/Wolfgang.Extensions.IComparable)
@@ -41,7 +41,10 @@ This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) f
 
 ## ✨ Methods
 
-All methods are generic extension methods on `T where T : IComparable<T>`. Each throws `ArgumentNullException` when `value` is `null`; the other arguments are passed to `T.CompareTo` unchanged.
+All methods are generic extension methods on `T where T : IComparable<T>`. Each throws `ArgumentNullException` when `value` is `null`. How the other arguments treat `null` depends on the method:
+
+- `IsBetween`, `IsInRange`, `IsGreaterThan`, `IsGreaterThanOrEqualTo`, `IsLessThan` and `IsLessThanOrEqualTo` pass the bounds or `other` to `T.CompareTo` unchanged, so a `null` there follows that type's own rules.
+- `Min`, `Max` and `NearestTo` ignore a `null` candidate. A `null` sequence of candidates, or a `null` `distance` function, throws `ArgumentNullException`.
 
 | Method | Bound semantics | Returns `true` when |
 |---|---|---|
@@ -151,7 +154,7 @@ This library targets:
 
 - **.NET Framework:** 4.6.2
 - **.NET Standard:** 2.0
-- **.NET:** 8.0, 10.0
+- **.NET:** 8.0, 10.0, 11.0
 
 See the [NuGet package page](https://www.nuget.org/packages/Wolfgang.Extensions.IComparable/) for the authoritative per-TFM compatibility matrix.
 
