@@ -672,7 +672,7 @@ jobs:
             tag        = "$env:TAG_NAME"
             commit     = "$env:GITHUB_SHA"
             sdk        = (dotnet --version).Trim()
-            note       = 'Compare the files[].sha256 values (assemblies and symbols). Package file hashes differ on every pack because NuGet stamps the pack time.'
+            note       = 'Compare the files[].sha256 values (assemblies and symbols). Package file hashes differ on every pack because NuGet stamps the pack time.'  # DevSkim: ignore DS197836
             packages   = @($entries)
           }
 
