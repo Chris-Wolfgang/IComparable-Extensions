@@ -1,6 +1,5 @@
 using FsCheck;
 using FsCheck.Fluent;
-using FsCheck.Xunit;
 
 namespace Wolfgang.Extensions.IComparable.Tests.Fuzz;
 
@@ -17,27 +16,27 @@ public class ComparisonClampMinMaxProperties
 {
     // -- IsGreaterThan / IsLessThan / ...OrEqualTo ------------------------------
 
-    [Property]
+    [FuzzProperty]
     public bool IsGreaterThan_on_int_matches_manual_CompareTo(int value, int other) =>
         value.IsGreaterThan(other) == (value.CompareTo(other) > 0);
 
 
-    [Property]
+    [FuzzProperty]
     public bool IsLessThan_on_int_matches_manual_CompareTo(int value, int other) =>
         value.IsLessThan(other) == (value.CompareTo(other) < 0);
 
 
-    [Property]
+    [FuzzProperty]
     public bool IsGreaterThanOrEqualTo_on_int_matches_manual_CompareTo(int value, int other) =>
         value.IsGreaterThanOrEqualTo(other) == (value.CompareTo(other) >= 0);
 
 
-    [Property]
+    [FuzzProperty]
     public bool IsLessThanOrEqualTo_on_int_matches_manual_CompareTo(int value, int other) =>
         value.IsLessThanOrEqualTo(other) == (value.CompareTo(other) <= 0);
 
 
-    [Property]
+    [FuzzProperty]
     public Property IsGreaterThan_on_string_matches_manual_CompareTo() =>
         Prop.ForAll<NonNull<string>, string>((value, other) =>
             value.Get.IsGreaterThan(other) == (string.Compare(value.Get, other, StringComparison.CurrentCulture) > 0));
@@ -45,7 +44,7 @@ public class ComparisonClampMinMaxProperties
 
     // -- Clamp -----------------------------------------------------------------
 
-    [Property]
+    [FuzzProperty]
     public bool Clamp_on_int_matches_Math_Min_Max(int value, int a, int b)
     {
         var min = Math.Min(a, b);
@@ -55,7 +54,7 @@ public class ComparisonClampMinMaxProperties
     }
 
 
-    [Property]
+    [FuzzProperty]
     public bool Clamp_on_int_result_is_in_range(int value, int a, int b)
     {
         var min = Math.Min(a, b);
@@ -67,13 +66,13 @@ public class ComparisonClampMinMaxProperties
 
     // -- Min / Max ---------------------------------------------------------------
 
-    [Property]
+    [FuzzProperty]
     public bool Min_and_Max_on_int_match_Math(int value, int other) =>
         value.Min(other) == Math.Min(value, other)
             && value.Max(other) == Math.Max(value, other);
 
 
-    [Property]
+    [FuzzProperty]
     public bool Min_and_Max_with_params_on_int_match_Enumerable(int value, int other, int[] others)
     {
         var all = new[] { value, other }.Concat(others).ToArray();
@@ -83,7 +82,7 @@ public class ComparisonClampMinMaxProperties
     }
 
 
-    [Property]
+    [FuzzProperty]
     public Property Min_and_Max_over_a_sequence_on_int_match_Enumerable() =>
         Prop.ForAll<int, NonEmptyArray<int>>((value, others) =>
         {
@@ -96,7 +95,7 @@ public class ComparisonClampMinMaxProperties
 
     // -- NearestTo ---------------------------------------------------------------
 
-    [Property]
+    [FuzzProperty]
     public Property NearestTo_on_int_returns_a_candidate_at_the_smallest_distance() =>
         Prop.ForAll<int, NonEmptyArray<int>>((value, candidates) =>
         {
