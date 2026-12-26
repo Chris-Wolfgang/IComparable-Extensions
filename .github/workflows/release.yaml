@@ -807,12 +807,13 @@ jobs:
 
       - name: Build DocFX metadata
         if: steps.check.outputs.found == 'true'
-        run: dotnet docfx metadata
+        # DocFX exits 0 on a broken link or an unresolved cref unless told otherwise.
+        run: dotnet docfx metadata --warningsAsErrors
         working-directory: docfx_project
 
       - name: Build documentation (no deploy)
         if: steps.check.outputs.found == 'true'
-        run: dotnet docfx build
+        run: dotnet docfx build --warningsAsErrors
         working-directory: docfx_project
 
       - name: Verify documentation output
