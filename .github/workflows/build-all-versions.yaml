@@ -382,6 +382,24 @@ jobs:
         # Publishes the entire all_version_docs/ output directory to gh-pages
         # at the site root.  keep_files: true preserves any other content
         # already present on the branch (CNAME, root assets, etc.).
+        #
+        # The action clones gh-pages, commits and pushes once. benchmarks.yaml and
+        # stryker.yaml also push to gh-pages, outside this workflow's concurrency group, so
+        # that push can be rejected as a non-fast-forward. continue-on-error hands a failure
+        # to the retry step below, which decides the job.
+        id: deploy
+        continue-on-error: true
+        uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453  # v4.1.0
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ${{ runner.temp }}/all_version_docs
+          destination_dir: .
+          keep_files: true
+          force_orphan: false
+
+      - name: Deploy all versioned docs to gh-pages (retry)
+        # Runs the same deploy on a fresh clone, so it builds on whatever landed in between.
+        if: steps.deploy.outcome == 'failure'
         uses: peaceiris/actions-gh-pages@84c30a85c19949d7eee79c4ff27748b70285e453  # v4.1.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
