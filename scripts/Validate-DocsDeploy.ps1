@@ -6,8 +6,8 @@
 .DESCRIPTION
     Checks that the root of origin/gh-pages contains index.html, versions.json and
     .nojekyll, that versions.json is correctly structured, that every referenced
-    version folder exists with an index.html, and that no known stale DocFX root
-    artifacts remain.
+    version folder exists with an index.html, and that the root holds nothing left
+    over from an earlier deploy.
 
     Inspects a detached temporary worktree of origin/gh-pages so it validates what
     is actually deployed, not a stale local branch.
@@ -278,25 +278,30 @@ try {
     }
 
     # ------------------------------------------------------------------
-    # 5. Check for known stale DocFX root artifacts
+    # 5. Check for stale artifacts at the root
     # ------------------------------------------------------------------
     Write-Host ""
-    Write-Host "5. Checking for stale DocFX root artifacts..."
+    Write-Host "5. Checking for stale root artifacts..."
 
-    # 'public/' is a DocFX build artifact that should never appear at the
-    # gh-pages root; its presence means a previous deploy did not clean up.
-    # A hard failure (the .sh this replaced only warned): a botched deploy
-    # must not validate as good.
-    $stalePatterns = @('public')
-    $foundStale = $false
-    foreach ($p in $stalePatterns) {
-        if (Test-Path (Join-Path $workDir $p)) {
-            Write-Fail "Stale DocFX artifact at the gh-pages root: '$p' - a previous deploy did not clean up"
-            $foundStale = $true
-        }
+    # docfx.yaml deploys the same DocFX output to versions/latest/ and to the root, public/
+    # included, and clears everything else from the root first except the entries below. So a
+    # root entry that is neither preserved nor in versions/latest/ was left by an earlier
+    # deploy. Keep $preserved in step with the root cleanup in docfx.yaml. A hard failure: a
+    # botched deploy must not validate as good.
+    $preserved = @('.git', 'CNAME', '.nojekyll', 'versions', 'dev')
+    $latestDir = Join-Path $workDir 'versions/latest'
+    if (-not (Test-Path -LiteralPath $latestDir -PathType Container)) {
+        Write-Fail "versions/latest/ is MISSING, so the root cannot be checked for stale artifacts (and the root page redirects there)"
     }
-    if (-not $foundStale) {
-        Write-Pass "No known stale DocFX artifacts found at root"
+    else {
+        $expected = $preserved + @(Get-ChildItem -LiteralPath $latestDir -Force | ForEach-Object { $_.Name })
+        $stale = @(Get-ChildItem -LiteralPath $workDir -Force | ForEach-Object { $_.Name } | Where-Object { $_ -cnotin $expected })
+        foreach ($name in $stale) {
+            Write-Fail "Stale artifact at the gh-pages root: '$name' is not in versions/latest/ - a previous deploy did not clean up"
+        }
+        if ($stale.Count -eq 0) {
+            Write-Pass "No stale artifacts found at root"
+        }
     }
 }
 finally {
