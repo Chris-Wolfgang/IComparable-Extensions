@@ -7,7 +7,7 @@ name: PR benchmarks
 # mode, then compares the results against the gh-pages baseline from the
 # last main-branch run via benchmark-action/github-action-benchmark.
 #
-# Fails the PR if any metric regressed by more than 150% vs baseline.
+# Advisory: flags any metric that takes more than 200% of its baseline, without failing the PR.
 # The threshold is deliberately loose — GitHub-hosted runners are noisy;
 # tighten once the noise floor settles.
 
