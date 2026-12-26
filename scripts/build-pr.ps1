@@ -76,6 +76,16 @@ function Restore-LocalTools {
     return $true
 }
 
+# Asks MSBuild for a property or item of one project. Throws when the evaluation fails, so a
+# broken probe can never read as an empty answer and quietly skip a project.
+function Get-MSBuildValue([string]$Project, [string[]]$Arguments) {
+    $output = @(dotnet msbuild $Project -noLogo -p:Configuration=Release @Arguments)
+    if ($LASTEXITCODE -ne 0) {
+        throw "MSBuild evaluation failed ($($Arguments -join ' ')): $($output -join [Environment]::NewLine)"
+    }
+    return ($output | Out-String).Trim()
+}
+
 # ============================================================================
 # STEP 1: Restore and Build
 # ============================================================================
@@ -136,6 +146,7 @@ if (-not $SkipTests -and $failed.Count -eq 0) {
         }
     }
     else {
+        $projectsRun = 0
         foreach ($testProj in $testProjects) {
             Write-Host ""
             Write-Host "Testing: $($testProj.FullName)" -ForegroundColor White
@@ -143,13 +154,19 @@ if (-not $SkipTests -and $failed.Count -eq 0) {
             # Evaluate the TFMs through MSBuild exactly as pr.yaml does, so
             # values inherited from Directory.Build.props or set conditionally
             # are seen; a regex over the raw csproj misses both.
-            $tfmRaw = (dotnet msbuild $testProj.FullName -noLogo -p:Configuration=Release -getProperty:TargetFrameworks 2>$null |
-                Where-Object { $_ -and "$_".Trim() } | Select-Object -Last 1)
-            if (-not $tfmRaw) {
-                $tfmRaw = (dotnet msbuild $testProj.FullName -noLogo -p:Configuration=Release -getProperty:TargetFramework 2>$null |
-                    Where-Object { $_ -and "$_".Trim() } | Select-Object -Last 1)
+            # A failed evaluation fails the step, as in pr.yaml; it must not read as "no frameworks".
+            try {
+                $tfmRaw = Get-MSBuildValue $testProj.FullName @('-getProperty:TargetFrameworks')
+                if (-not $tfmRaw) {
+                    $tfmRaw = Get-MSBuildValue $testProj.FullName @('-getProperty:TargetFramework')
+                }
             }
-            $tfmRaw = ("$tfmRaw" -replace '^TargetFrameworks?[=:]\s*', '') -replace '\s', ''
+            catch {
+                Write-Fail "  $($_.Exception.Message)"
+                $failed += "Tests ($($testProj.BaseName): MSBuild evaluation)"
+                break
+            }
+            $tfmRaw = $tfmRaw -replace '\s', ''
 
             if (-not $tfmRaw) {
                 Write-Host "  No target frameworks found — skipping" -ForegroundColor Yellow
@@ -168,19 +185,34 @@ if (-not $SkipTests -and $failed.Count -eq 0) {
             # fixture under tests/ has nothing for the test adapter to execute and
             # would trip the zero-tests guard below. IsTestProject comes from
             # Microsoft.NET.Test.Sdk's props, imported per TFM after restore, so
-            # check it per framework and fall back to the PackageReference itself
-            # (mirrors scripts/tfm-parity.ps1).
+            # check it per framework and fall back to the PackageReference itself.
+            # Same rule as pr.yaml: skip ONLY on an explicit
+            # <IsTestProject>false</IsTestProject>; a probe that fails, or finds
+            # neither, is a failure.
             $isTestProject = $false
-            foreach ($fw in $frameworks) {
-                $isTest = (dotnet msbuild $testProj.FullName -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getProperty:IsTestProject 2>$null |
-                    Where-Object { $_ -and "$_".Trim() } | Select-Object -Last 1)
-                if (("$isTest" -replace '^IsTestProject[=:]\s*', '').Trim() -ieq 'true') { $isTestProject = $true; break }
-                $refs = (dotnet msbuild $testProj.FullName -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getItem:PackageReference 2>$null | Out-String)
-                if ($refs.Trim() -and ((ConvertFrom-Json $refs).Items.PackageReference | Where-Object { $_.Identity -ieq 'Microsoft.NET.Test.Sdk' })) { $isTestProject = $true; break }
+            $optedOut = $false
+            try {
+                foreach ($fw in $frameworks) {
+                    $isTestValue = Get-MSBuildValue $testProj.FullName @("-p:TargetFramework=$fw", '-getProperty:IsTestProject')
+                    if ($isTestValue -ieq 'true') { $isTestProject = $true; break }
+                    if ($isTestValue -ieq 'false') { $optedOut = $true; break }
+                    $refs = Get-MSBuildValue $testProj.FullName @("-p:TargetFramework=$fw", '-getItem:PackageReference')
+                    if ($refs -match '"Identity":\s*"Microsoft\.NET\.Test\.Sdk"') { $isTestProject = $true; break }
+                }
+            }
+            catch {
+                Write-Fail "  $($_.Exception.Message)"
+                $failed += "Tests ($($testProj.BaseName): MSBuild evaluation)"
+                break
+            }
+            if ($optedOut) {
+                Write-Host "  Opted out of dotnet test (<IsTestProject>false</IsTestProject>) — skipping" -ForegroundColor Yellow
+                continue
             }
             if (-not $isTestProject) {
-                Write-Host "  Not a test project (no IsTestProject / Microsoft.NET.Test.Sdk) — skipping dotnet test" -ForegroundColor Yellow
-                continue
+                Write-Fail "  Not a test project (no IsTestProject / Microsoft.NET.Test.Sdk) and no explicit opt-out"
+                $failed += "Tests ($($testProj.BaseName): not a test project)"
+                break
             }
 
             Write-Host "  Frameworks: $($frameworks -join ', ')"
@@ -226,6 +258,14 @@ if (-not $SkipTests -and $failed.Count -eq 0) {
             }
 
             if ($failed.Count -gt 0) { break }
+            $projectsRun++
+        }
+
+        # Every project was skipped, so the coverage gate would have nothing to measure.
+        $srcHasProjects = @(Get-ChildItem -Path './src' -Recurse -File -Include '*.csproj','*.vbproj','*.fsproj' -ErrorAction SilentlyContinue).Count -gt 0
+        if ($failed.Count -eq 0 -and $projectsRun -eq 0 -and $srcHasProjects) {
+            Write-Fail "No test project under ./tests ran, but ./src contains projects"
+            $failed += "Tests (none ran)"
         }
 
         if ($failed.Count -eq 0) {
