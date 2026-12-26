@@ -16,6 +16,14 @@ namespace Wolfgang.Extensions.IComparable.Tests.DocExamples;
 /// </summary>
 public sealed class DocExampleRotTests
 {
+    /// <summary>
+    /// The number of <c>&lt;example&gt;</c> blocks in the src project. Raise it when a public
+    /// member gains an example, so that losing any one of them fails the build.
+    /// </summary>
+    private const int ExampleFloor = 17;
+
+
+
     public static IEnumerable<object[]> Examples() =>
         DocExampleSource.Extract().Select(e => new object[] { e });
 
@@ -41,16 +49,16 @@ public sealed class DocExampleRotTests
 
 
     [Fact]
-    public void at_least_one_example_was_extracted()
+    public void The_extractor_finds_at_least_as_many_examples_as_src_is_known_to_hold()
     {
-        // Floor guard — a broken extractor would silently yield zero examples,
-        // and a vacuously-passing Theory would look green. Explicitly assert
-        // that the scan found the examples we know exist in the src project.
+        // Floor guard — an extractor that loses examples simply yields fewer theory
+        // cases, and the rest still look green. Explicitly assert that the scan found
+        // the examples we know exist in the src project.
         var count = DocExampleSource.Extract().Count();
         Assert.True
         (
-            count >= 2,
-            $"Expected at least 2 <example> blocks in the src project; extractor found {count}."
+            count >= ExampleFloor,
+            $"Expected at least {ExampleFloor} <example> blocks in the src project; extractor found {count}."
         );
     }
 }
@@ -75,7 +83,7 @@ internal static class DocExampleSource
 
         foreach (var file in files)
         {
-            foreach (var example in ExtractFromFile(file))
+            foreach (var example in ExtractFromLines(file, File.ReadAllLines(file)))
             {
                 yield return example;
             }
@@ -84,9 +92,8 @@ internal static class DocExampleSource
 
 
 
-    private static IEnumerable<DocExample> ExtractFromFile(string file)
+    internal static IEnumerable<DocExample> ExtractFromLines(string file, string[] lines)
     {
-        var lines = File.ReadAllLines(file);
         var inExample = false;
         var inCode = false;
         var codeStartLine = 0;
@@ -103,6 +110,18 @@ internal static class DocExampleSource
             var content = trimmed.Length > 3 && trimmed[3] == ' '
                 ? trimmed.Substring(4)
                 : trimmed.Substring(3);
+
+            // The scan below reads the code from the lines between the two tags, so it would
+            // drop a one-line element without a trace. Refuse it instead.
+            if ((inExample || content.Contains("<example>", StringComparison.Ordinal)) &&
+                content.Contains("<code>", StringComparison.Ordinal) &&
+                content.Contains("</code>", StringComparison.Ordinal))
+            {
+                throw new InvalidDataException
+                (
+                    $"{file}:{i + 1} opens and closes <code> on one line, so the example would not be compiled. Put <code> and </code> on their own lines."
+                );
+            }
 
             if (!inExample)
             {

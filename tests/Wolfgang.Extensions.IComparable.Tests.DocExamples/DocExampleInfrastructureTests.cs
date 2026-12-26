@@ -5,7 +5,7 @@ namespace Wolfgang.Extensions.IComparable.Tests.DocExamples;
 /// <summary>
 /// Exercises the paths of the doc-example harness that a green
 /// <see cref="DocExampleRotTests"/> run never reaches on its own: the
-/// "src project not found" failure and the xunit serialization round-trip
+/// "src project not found" failure, the one-line <c>&lt;code&gt;</c> failure and the xunit serialization round-trip
 /// that a discovery/execution split relies on.
 /// </summary>
 public sealed class DocExampleInfrastructureTests
@@ -24,6 +24,21 @@ public sealed class DocExampleInfrastructureTests
         );
 
         Assert.Contains(startDirectory, exception.Message, StringComparison.Ordinal);
+    }
+
+
+
+    [Theory]
+    [InlineData("/// <example>", "/// <code>int x = 1;</code>", "/// </example>")]
+    [InlineData("/// <summary>One line.</summary>", "/// <example><code>int x = 1;</code></example>", "public int X;")]
+    public void A_code_element_that_opens_and_closes_on_one_line_fails_the_extraction(params string[] lines)
+    {
+        var exception = Assert.Throws<InvalidDataException>
+        (
+            () => DocExampleSource.ExtractFromLines("Sample.cs", lines).ToArray()
+        );
+
+        Assert.Contains("Sample.cs:2", exception.Message, StringComparison.Ordinal);
     }
 
 
