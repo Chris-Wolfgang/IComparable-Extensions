@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797747589872,
+  "lastUpdate": 1798352401944,
   "repoUrl": "https://github.com/Chris-Wolfgang/IComparable-Extensions",
   "entries": {
     "Mutation score": [
@@ -291,6 +291,33 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/Chris-Wolfgang/IComparable-Extensions/commit/5a8561cbff65718e9da63c02032a4242b29aa8e0"
         },
         "date": 1797747584908,
+        "tool": "customBiggerIsBetter",
+        "benches": [
+          {
+            "name": "Mutation score (tests/Wolfgang.Extensions.IComparable.Tests.Unit)",
+            "value": 100,
+            "unit": "%"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]",
+            "email": "49699333+dependabot[bot]@users.noreply.github.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "username": "web-flow",
+            "email": "noreply@github.com"
+          },
+          "id": "341feca5e4aceb1793b66687896b3cc8bcc37418",
+          "message": "Bump Microsoft.CodeAnalysis.CSharp to 5.13.0 (#533)\n\n---\nupdated-dependencies:\n- dependency-name: Microsoft.CodeAnalysis.CSharp\n  dependency-version: 5.13.0\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>\nCo-authored-by: Chris Wolfgang <210299580+Chris-Wolfgang@users.noreply.github.com>",
+          "timestamp": "2026-12-25T02:14:46Z",
+          "url": "https://github.com/Chris-Wolfgang/IComparable-Extensions/commit/341feca5e4aceb1793b66687896b3cc8bcc37418"
+        },
+        "date": 1798352397046,
         "tool": "customBiggerIsBetter",
         "benches": [
           {
