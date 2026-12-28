@@ -720,21 +720,39 @@ jobs:
             # under tests/ has nothing for the adapter to execute and would trip the
             # zero-tests guard below. IsTestProject comes from Microsoft.NET.Test.Sdk's
             # props (imported per TFM after restore); fall back to the PackageReference
-            # itself. Mirrors scripts/build-pr.ps1 and scripts/tfm-parity.ps1.
+            # itself. Skip ONLY on an explicit <IsTestProject>false</IsTestProject>. A probe that
+            # fails, or finds neither, must fail the stage: read as "not a test project", it
+            # would skip the suite and leave the stage green. Same rule in Stages 1-5 and
+            # scripts/build-pr.ps1.
             is_test_project=false
+            opted_out=false
             while IFS= read -r fw; do
               [ -z "$fw" ] && continue
-              if dotnet msbuild "$test_proj" -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getProperty:IsTestProject 2>/dev/null | grep -qi '^true$'; then
+              if ! probe_out=$(dotnet msbuild "$test_proj" -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getProperty:IsTestProject 2>"$RUNNER_TEMP/msbuild-eval.err"); then
+                echo "::error file=$test_proj::MSBuild evaluation of IsTestProject failed for $test_proj ($fw)"; printf '%s\n' "$probe_out"; cat "$RUNNER_TEMP/msbuild-eval.err"; exit 1
+              fi
+              is_test_value=$(printf '%s' "$probe_out" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')
+              if [ "$is_test_value" = "true" ]; then
                 is_test_project=true; break
               fi
-              if dotnet msbuild "$test_proj" -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getItem:PackageReference 2>/dev/null | grep -qi '"Identity": *"Microsoft.NET.Test.Sdk"'; then
+              if [ "$is_test_value" = "false" ]; then
+                opted_out=true; break
+              fi
+              if ! probe_out=$(dotnet msbuild "$test_proj" -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getItem:PackageReference 2>"$RUNNER_TEMP/msbuild-eval.err"); then
+                echo "::error file=$test_proj::MSBuild evaluation of PackageReference failed for $test_proj ($fw)"; printf '%s\n' "$probe_out"; cat "$RUNNER_TEMP/msbuild-eval.err"; exit 1
+              fi
+              if grep -qi '"Identity": *"Microsoft.NET.Test.Sdk"' <<< "$probe_out"; then
                 is_test_project=true; break
               fi
             done <<< "$frameworks"
-            if [ "$is_test_project" = false ]; then
-              echo "⊘ Skipping: not a test project (no IsTestProject / Microsoft.NET.Test.Sdk)"
+            if [ "$opted_out" = true ]; then
+              echo "⊘ Skipping: opted out of dotnet test (<IsTestProject>false</IsTestProject> is set explicitly)"
               echo ""
               continue
+            fi
+            if [ "$is_test_project" = false ]; then
+              echo "::error file=$test_proj::Not a test project (no IsTestProject / Microsoft.NET.Test.Sdk) and no explicit opt-out. A project under ./tests must either reference Microsoft.NET.Test.Sdk or set <IsTestProject>false</IsTestProject>."
+              exit 1
             fi
 
             echo "Target frameworks: $(echo "$frameworks" | tr '\n' ' ')"
@@ -776,6 +794,12 @@ jobs:
             echo "$asm" >> "$ran_assemblies_file"
             echo ""
           done
+
+          # Every project under ./tests was skipped, so nothing below has anything to gate.
+          if [ ! -s "$ran_assemblies_file" ] && find ./src -type f \( -name "*.csproj" -o -name "*.vbproj" -o -name "*.fsproj" \) -print -quit 2>/dev/null | grep -q .; then
+            echo "::error::No test project under ./tests ran, but ./src contains projects — refusing to pass a stage that tested nothing."
+            exit 1
+          fi
 
       - name: Check for coverage files
         id: check-coverage
@@ -1066,6 +1090,7 @@ jobs:
           # netcoreapp3.1 are tested below without the XPlat collector by design, so a project
           # targeting only those must not be expected to have a coverage row.
           $ranAssemblies = @()
+          $projectsRun = 0
 
           foreach ($testProj in $testProjects) {
             Write-Host "==========================================" -ForegroundColor Cyan
@@ -1134,20 +1159,37 @@ jobs:
               continue
             }
 
-            # Only projects that really run tests (see the Linux stage): IsTestProject
-            # per TFM, falling back to the Microsoft.NET.Test.Sdk PackageReference.
+            # Only projects that really run tests: same rule as Stage 1, which explains it. Skip
+            # only on an explicit <IsTestProject>false</IsTestProject>; a failed probe fails the stage.
             $isTestProject = $false
+            $optedOut = $false
+            $evalErr = Join-Path $env:RUNNER_TEMP 'msbuild-eval.err'
             foreach ($fw in $frameworks) {
-              $isTest = (dotnet msbuild $testProj.FullName -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getProperty:IsTestProject 2>$null |
-                Where-Object { $_ -and "$_".Trim() } | Select-Object -Last 1)
-              if (("$isTest" -replace '^IsTestProject[=:]\s*', '').Trim() -ieq 'true') { $isTestProject = $true; break }
-              $refs = (dotnet msbuild $testProj.FullName -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getItem:PackageReference 2>$null | Out-String)
-              if ($refs.Trim() -and ((ConvertFrom-Json $refs).Items.PackageReference | Where-Object { $_.Identity -ieq 'Microsoft.NET.Test.Sdk' })) { $isTestProject = $true; break }
+              $probe = @(dotnet msbuild $testProj.FullName -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getProperty:IsTestProject 2>$evalErr)
+              if ($LASTEXITCODE -ne 0) {
+                Write-Host "::error file=$($testProj.FullName)::MSBuild evaluation of IsTestProject failed ($fw)"
+                $probe + @(Get-Content $evalErr) | Out-Host
+                exit 1
+              }
+              $isTestValue = ($probe -join '').Trim()
+              if ($isTestValue -ieq 'true') { $isTestProject = $true; break }
+              if ($isTestValue -ieq 'false') { $optedOut = $true; break }
+              $probe = @(dotnet msbuild $testProj.FullName -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getItem:PackageReference 2>$evalErr)
+              if ($LASTEXITCODE -ne 0) {
+                Write-Host "::error file=$($testProj.FullName)::MSBuild evaluation of PackageReference failed ($fw)"
+                $probe + @(Get-Content $evalErr) | Out-Host
+                exit 1
+              }
+              if (($probe -join "`n") -match '"Identity":\s*"Microsoft\.NET\.Test\.Sdk"') { $isTestProject = $true; break }
             }
-            if (-not $isTestProject) {
-              Write-Host "⊘ Skipping: not a test project (no IsTestProject / Microsoft.NET.Test.Sdk)" -ForegroundColor Yellow
+            if ($optedOut) {
+              Write-Host "⊘ Skipping: opted out of dotnet test (<IsTestProject>false</IsTestProject> is set explicitly)" -ForegroundColor Yellow
               Write-Host ""
               continue
+            }
+            if (-not $isTestProject) {
+              Write-Host "::error file=$($testProj.FullName)::Not a test project (no IsTestProject / Microsoft.NET.Test.Sdk) and no explicit opt-out. A project under ./tests must either reference Microsoft.NET.Test.Sdk or set <IsTestProject>false</IsTestProject>."
+              exit 1
             }
 
             Write-Host "Target frameworks: $($frameworks -join ', ')" -ForegroundColor White
@@ -1202,7 +1244,14 @@ jobs:
               $asmMatch = [regex]::Match((Get-Content $testProj.FullName -Raw), '<AssemblyName>([^<]+)</AssemblyName>')
               $ranAssemblies += if ($asmMatch.Success) { $asmMatch.Groups[1].Value.Trim() } else { $testProj.BaseName }
             }
+            $projectsRun++
             Write-Host ""
+          }
+
+          # Every project was skipped, so nothing below has anything to gate.
+          if ($projectsRun -eq 0 -and $srcHasProjects) {
+            Write-Host "::error::No test project under ./tests ran, but ./src contains projects — refusing to pass a stage that tested nothing."
+            exit 1
           }
 
           $ranFile = Join-Path $env:RUNNER_TEMP 'stage2-ran-test-assemblies.txt'
@@ -1597,6 +1646,7 @@ jobs:
           printf '%s\n' "${test_projects[@]}"
           echo ""
 
+          projects_run=0
           for test_proj in "${test_projects[@]}"; do
             echo "=========================================="
             echo "Testing project: $test_proj"
@@ -1633,21 +1683,39 @@ jobs:
             # under tests/ has nothing for the adapter to execute and would trip the
             # zero-tests guard below. IsTestProject comes from Microsoft.NET.Test.Sdk's
             # props (imported per TFM after restore); fall back to the PackageReference
-            # itself. Mirrors scripts/build-pr.ps1 and scripts/tfm-parity.ps1.
+            # itself. Skip ONLY on an explicit <IsTestProject>false</IsTestProject>. A probe that
+            # fails, or finds neither, must fail the stage: read as "not a test project", it
+            # would skip the suite and leave the stage green. Same rule in Stages 1-5 and
+            # scripts/build-pr.ps1.
             is_test_project=false
+            opted_out=false
             while IFS= read -r fw; do
               [ -z "$fw" ] && continue
-              if dotnet msbuild "$test_proj" -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getProperty:IsTestProject 2>/dev/null | grep -qi '^true$'; then
+              if ! probe_out=$(dotnet msbuild "$test_proj" -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getProperty:IsTestProject 2>"$RUNNER_TEMP/msbuild-eval.err"); then
+                echo "::error file=$test_proj::MSBuild evaluation of IsTestProject failed for $test_proj ($fw)"; printf '%s\n' "$probe_out"; cat "$RUNNER_TEMP/msbuild-eval.err"; exit 1
+              fi
+              is_test_value=$(printf '%s' "$probe_out" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')
+              if [ "$is_test_value" = "true" ]; then
                 is_test_project=true; break
               fi
-              if dotnet msbuild "$test_proj" -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getItem:PackageReference 2>/dev/null | grep -qi '"Identity": *"Microsoft.NET.Test.Sdk"'; then
+              if [ "$is_test_value" = "false" ]; then
+                opted_out=true; break
+              fi
+              if ! probe_out=$(dotnet msbuild "$test_proj" -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getItem:PackageReference 2>"$RUNNER_TEMP/msbuild-eval.err"); then
+                echo "::error file=$test_proj::MSBuild evaluation of PackageReference failed for $test_proj ($fw)"; printf '%s\n' "$probe_out"; cat "$RUNNER_TEMP/msbuild-eval.err"; exit 1
+              fi
+              if grep -qi '"Identity": *"Microsoft.NET.Test.Sdk"' <<< "$probe_out"; then
                 is_test_project=true; break
               fi
             done <<< "$frameworks"
-            if [ "$is_test_project" = false ]; then
-              echo "⊘ Skipping: not a test project (no IsTestProject / Microsoft.NET.Test.Sdk)"
+            if [ "$opted_out" = true ]; then
+              echo "⊘ Skipping: opted out of dotnet test (<IsTestProject>false</IsTestProject> is set explicitly)"
               echo ""
               continue
+            fi
+            if [ "$is_test_project" = false ]; then
+              echo "::error file=$test_proj::Not a test project (no IsTestProject / Microsoft.NET.Test.Sdk) and no explicit opt-out. A project under ./tests must either reference Microsoft.NET.Test.Sdk or set <IsTestProject>false</IsTestProject>."
+              exit 1
             fi
 
             echo "Target frameworks: $(echo "$frameworks" | tr '\n' ' ')"
@@ -1675,8 +1743,15 @@ jobs:
               fi
               rm -f "$test_log"
             done <<< "$frameworks"
+            projects_run=$((projects_run + 1))
             echo ""
           done
+
+          # Every project was skipped, so nothing below has anything to gate.
+          if [ "$projects_run" -eq 0 ] && find ./src -type f \( -name "*.csproj" -o -name "*.vbproj" -o -name "*.fsproj" \) -print -quit 2>/dev/null | grep -q .; then
+            echo "::error::No test project under ./tests ran, but ./src contains projects — refusing to pass a stage that tested nothing."
+            exit 1
+          fi
 
       - name: Restore CI tools (ReportGenerator)
         # Pinned in .config/dotnet-tools.json (a protected file); never installed unversioned.
@@ -2129,7 +2204,7 @@ jobs:
             # A project with neither Test.Sdk nor the opt-out FAILS the step: a test
             # project that lost its Microsoft.NET.Test.Sdk reference used to drop out
             # of the gate silently, before the zero-tests guard could see it.
-            # Mirrors scripts/build-pr.ps1 and scripts/tfm-parity.ps1 (which still skip).
+            # Same rule as Stages 1-3 and scripts/build-pr.ps1.
             is_test_project=false
             opted_out=false
             while IFS= read -r fw; do
@@ -2471,7 +2546,7 @@ jobs:
             # A project with neither Test.Sdk nor the opt-out FAILS the step: a test
             # project that lost its Microsoft.NET.Test.Sdk reference used to drop out
             # of the gate silently, before the zero-tests guard could see it.
-            # Mirrors scripts/build-pr.ps1 and scripts/tfm-parity.ps1 (which still skip).
+            # Same rule as Stages 1-3 and scripts/build-pr.ps1.
             is_test_project=false
             opted_out=false
             while IFS= read -r fw; do
