@@ -42,12 +42,20 @@ jobs:
       - name: Run fuzz properties
         env:
           FSCHECK_MAX_TESTS: '100000'
-        run: >
-          dotnet test tests/Wolfgang.Extensions.IComparable.Tests.Fuzz/Wolfgang.Extensions.IComparable.Tests.Fuzz.csproj
-          --configuration Release
-          --logger "console;verbosity=detailed"
-          --logger "trx;LogFileName=fuzz.trx"
-          --results-directory fuzz-results
+        shell: bash  # explicit, for pipefail: `| tee` must not mask a failing property
+        run: |
+          test_proj=tests/Wolfgang.Extensions.IComparable.Tests.Fuzz/Wolfgang.Extensions.IComparable.Tests.Fuzz.csproj
+          test_log=$(mktemp)
+          dotnet test "$test_proj" \
+            --configuration Release \
+            --logger "console;verbosity=detailed" \
+            --logger "trx;LogFileName=fuzz.trx" \
+            --results-directory fuzz-results 2>&1 | tee "$test_log"
+          # `dotnet test` exits 0 when the runner finds NO tests; same matcher as pr.yaml.
+          if grep -q "No test is available" "$test_log" || ! grep -qiE "total( tests)?:[[:space:]]*[1-9][0-9]*" "$test_log"; then
+            echo "::error file=$test_proj::Zero tests ran — the test adapter found nothing to execute (missing/incompatible xunit.runner.visualstudio?). dotnet test exits 0 in this case, so this guard fails the job instead."
+            exit 1
+          fi
 
       - name: Upload fuzz results
         if: failure()
