@@ -49,15 +49,12 @@ public class FuzzPropertyAttributeTests
 
         Assert.NotEmpty(properties);
 
-        var plain = properties
-            .Where(property => property.Attribute is not FuzzPropertyAttribute)
-            .Select(property => $"{property.Method.DeclaringType?.Name}.{property.Method.Name}")
-            .ToArray();
-
-        Assert.True
+        // Assert.All names every method that fails, and its lambda runs on a passing test too,
+        // so the test assembly's 100% coverage gate holds.
+        Assert.All
         (
-            plain.Length == 0,
-            $"{plain.Length} method(s) use [Property] instead of [FuzzProperty]:\n{string.Join("\n", plain)}"
+            properties,
+            property => Assert.IsType<FuzzPropertyAttribute>(property.Attribute)
         );
     }
 }
