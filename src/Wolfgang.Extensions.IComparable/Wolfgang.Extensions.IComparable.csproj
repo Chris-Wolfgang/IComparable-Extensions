@@ -11,12 +11,12 @@
 		<AssemblyVersion>1.0.0.0</AssemblyVersion>
 		<FileVersion>$([System.Text.RegularExpressions.Regex]::Replace("$(Version)", "[-+].*$", "")).0</FileVersion>
 		<Title>$(AssemblyName)</Title>
-		<Description>IsBetween and IsInRange range-check extension methods for any type that implements IComparable&lt;T&gt;</Description>
+		<Description>Extension methods for any type that implements IComparable&lt;T&gt;: range checks (IsBetween, IsInRange), comparisons (IsGreaterThan, IsLessThan and their OrEqualTo forms), Clamp, Min, Max and NearestTo</Description>
 		<PackageProjectUrl>https://github.com/Chris-Wolfgang/IComparable-Extensions</PackageProjectUrl>
 		<RepositoryUrl>https://github.com/Chris-Wolfgang/IComparable-Extensions.git</RepositoryUrl>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-		<PackageTags>icomparable;range;between;extension-methods;comparison</PackageTags>
+		<PackageTags>icomparable;range;between;clamp;min;max;nearest;extension-methods;comparison</PackageTags>
 		<GenerateDocumentationFile>True</GenerateDocumentationFile>
 		<PackageIcon>icon.png</PackageIcon>
 

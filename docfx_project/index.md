@@ -15,7 +15,7 @@ Welcome to the Wolfgang.Extensions.IComparable documentation. This site contains
 
 ## About Wolfgang.Extensions.IComparable
 
-Extension methods for `IComparable<T>` that make ordering and range checks read the way you'd say them — `value.IsBetween(low, high)` instead of `value.CompareTo(low) > 0 && value.CompareTo(high) < 0`.
+Extension methods for `IComparable<T>` that make ordering and range checks read the way you'd say them — `value.IsBetween(low, high)` instead of `value.CompareTo(low) > 0 && value.CompareTo(high) < 0` — plus `Clamp`, `Min`, `Max` and `NearestTo` for any comparable type.
 
 ## Installation
 
@@ -26,7 +26,7 @@ dotnet add package Wolfgang.Extensions.IComparable
 ## Documentation Sections
 
 ### 📖 [Getting Started](docs/getting-started.md)
-Step-by-step instructions for installing the package and using `IsBetween` / `IsInRange` in your project.
+Step-by-step instructions for installing the package and using the range checks, comparisons, `Clamp`, `Min` / `Max` and `NearestTo` in your project.
 
 ### 📚 [API Reference](api/Wolfgang.Extensions.IComparable.html)
 Complete API documentation automatically generated from source XML comments.
