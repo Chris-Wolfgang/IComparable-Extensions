@@ -64,6 +64,12 @@ jobs:
     permissions:
       contents: write # Allow write access for gh-pages branch
 
+    env:
+      # DocFX exits 0 on a broken link or an unresolved cref unless told otherwise. A manual
+      # rebuild of a tag is the exception: that content is already published and cannot be
+      # fixed, so its warnings are only shown. (A release run is not a workflow_dispatch.)
+      DOCFX_FAIL_ON_WARNINGS: ${{ !(github.event_name == 'workflow_dispatch' && github.ref_type == 'tag') }}
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -161,12 +167,18 @@ jobs:
         shell: pwsh
 
       - name: Build DocFX Metadata
-        run: dotnet docfx metadata
+        run: |
+          $strict = @()
+          if ($env:DOCFX_FAIL_ON_WARNINGS -ne 'false') { $strict += '--warningsAsErrors' }
+          dotnet docfx metadata @strict
         working-directory: docfx_project
         shell: pwsh
 
       - name: Build Docs
-        run: dotnet docfx build
+        run: |
+          $strict = @()
+          if ($env:DOCFX_FAIL_ON_WARNINGS -ne 'false') { $strict += '--warningsAsErrors' }
+          dotnet docfx build @strict
         working-directory: docfx_project
         shell: pwsh
 
