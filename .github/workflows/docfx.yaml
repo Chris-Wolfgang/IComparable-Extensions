@@ -692,10 +692,27 @@ jobs:
                 Write-Error "❌ git commit failed with exit code $LASTEXITCODE — aborting deploy."
                 throw "git commit failed"
               }
-              git -C $WORK_DIR push origin HEAD:gh-pages
-              if ($LASTEXITCODE -ne 0) {
-                Write-Error "❌ git push origin HEAD:gh-pages failed with exit code $LASTEXITCODE — deploy did not land."
-                throw "git push failed"
+              # benchmarks.yaml and stryker.yaml also push to gh-pages (under dev/), outside
+              # this workflow's concurrency group. A push of theirs between the fetch above and
+              # this push makes it a non-fast-forward, so replay the commit on the new tip and
+              # try again. Nothing here writes dev/, so the replay cannot conflict with them;
+              # a conflict means something else rewrote the docs, and that must fail.
+              $maxAttempts = 5
+              for ($attempt = 1; ; $attempt++) {
+                git -C $WORK_DIR push origin HEAD:gh-pages
+                if ($LASTEXITCODE -eq 0) { break }
+                if ($attempt -ge $maxAttempts) {
+                  throw "git push origin HEAD:gh-pages failed $maxAttempts times — deploy did not land."
+                }
+                Write-Host "::warning::Push to gh-pages failed (attempt $attempt of $maxAttempts) — rebasing onto the current gh-pages and retrying."
+                Start-Sleep -Seconds (2 * $attempt)
+                git -C $WORK_DIR fetch origin gh-pages
+                if ($LASTEXITCODE -ne 0) { throw "git fetch origin gh-pages failed with exit code $LASTEXITCODE — deploy did not land." }
+                git -C $WORK_DIR rebase FETCH_HEAD
+                if ($LASTEXITCODE -ne 0) {
+                  git -C $WORK_DIR rebase --abort
+                  throw "Rebasing the docs commit onto the current gh-pages failed — deploy did not land."
+                }
               }
               Write-Host "✅ Documentation deployed in a single commit."
             } elseif ($diffExit -eq 0) {
