@@ -24,10 +24,9 @@
 
     A project whose closure nuget-license rejects (a licence outside the allow-list, or a
     repository whose licence policy lives in another tool) gets a ::warning and no notices
-    file rather than failing the run: the licence GATE is license-audit.yaml's job, this
-    script only renders attribution, and a missing attribution file must not block a
-    release. -Strict turns those warnings into a non-zero exit (what license-audit.yaml
-    uses on pull requests, so the drift is visible there).
+    file rather than failing the run. -Strict turns those warnings into a non-zero exit.
+    license-audit.yaml uses it on pull requests, so the drift is visible there, and
+    release.yaml uses it because no package may ship without its attribution file.
 
 .PARAMETER Project
     One project file to generate for. Default: every *.csproj under src/.
