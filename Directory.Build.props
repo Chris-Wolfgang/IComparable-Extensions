@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <!-- One C# language version for every project (#340): 14 is the version the .NET 10
-         SDK (the repo's required SDK) ships. Projects should not override it. -->
+         SDK shipped, kept on purpose although global.json pins a newer SDK. Projects should not override it. -->
     <LangVersion>14</LangVersion>
     <!-- Enable nullable reference types for every SDK-style C# project.
          The condition excludes:
@@ -142,7 +142,7 @@
          does not exist makes the SDK download the Microsoft.NETCore.App.Ref package from NuGet,
          which is the same on every OS. That package carries no package-pruning data, and this
          project has no runtime package references to prune, so the missing data is allowed.
-         Inert until a src/ project targets net11.0. -->
+         Only the net11.0 build of a src/ project is affected. -->
     <NetCoreTargetingPackRoot>$(MSBuildThisFileDirectory)obj/no-installed-targeting-packs</NetCoreTargetingPackRoot>
     <AllowMissingPrunePackageData>true</AllowMissingPrunePackageData>
   </PropertyGroup>
