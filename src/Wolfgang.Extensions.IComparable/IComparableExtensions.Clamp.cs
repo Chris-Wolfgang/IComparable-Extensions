@@ -24,6 +24,15 @@ public static partial class IComparableExtensions
     /// above. When <paramref name="value"/> compares equal to a bound, <paramref name="value"/>
     /// itself is returned.
     /// </returns>
+    /// <remarks>
+    /// A <see langword="null"/> bound is not rejected; it is compared like any other value, and
+    /// <see langword="null"/> orders before every other value. A <see langword="null"/>
+    /// <paramref name="min"/> therefore sets no lower limit. A <see langword="null"/>
+    /// <paramref name="max"/> is only accepted together with a <see langword="null"/>
+    /// <paramref name="min"/>, and the result is then <see langword="null"/>, because every
+    /// value is greater than a <see langword="null"/> maximum. Check the bounds first if they
+    /// can both be <see langword="null"/>.
+    /// </remarks>
     /// <exception cref="ArgumentNullException">
     /// <paramref name="value"/> is <see langword="null"/>.
     /// </exception>
