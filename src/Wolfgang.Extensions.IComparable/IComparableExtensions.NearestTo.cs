@@ -16,6 +16,13 @@ public static partial class IComparableExtensions
     /// <c>(a, b) =&gt; Math.Abs(a - b)</c> or <c>(a, b) =&gt; (a - b).Duration()</c>). When two
     /// candidates are equally close, the one that appears first in
     /// <paramref name="candidates"/> is returned. <see langword="null"/> candidates are ignored.
+    /// <para>
+    /// Distances are ordered by <typeparamref name="TDistance"/>'s own
+    /// <see cref="IComparable{T}.CompareTo(T)"/>, whatever it says. For <see cref="double"/> and
+    /// <see cref="float"/> that puts <c>NaN</c> before every other value, so a candidate whose
+    /// distance is <c>NaN</c> is treated as the closest. Filter such candidates out first if
+    /// the distance can be <c>NaN</c>.
+    /// </para>
     /// </remarks>
     /// <typeparam name="T">The type of the value and the candidates.</typeparam>
     /// <typeparam name="TDistance">The type of the distance, for example <see cref="int"/>,
@@ -31,6 +38,9 @@ public static partial class IComparableExtensions
     /// </exception>
     /// <exception cref="ArgumentException">
     /// <paramref name="candidates"/> contains no non-null element.
+    /// </exception>
+    /// <exception cref="InvalidOperationException">
+    /// <paramref name="distance"/> returned <see langword="null"/> for a candidate.
     /// </exception>
     /// <example>
     /// <code>
@@ -85,6 +95,14 @@ public static partial class IComparableExtensions
             }
 
             var candidateDistance = distance(value, candidate);
+            if (candidateDistance is null)
+            {
+                throw new InvalidOperationException
+                (
+                    "The distance function returned null. It must return a distance for every candidate."
+                );
+            }
+
             if (!found || candidateDistance.CompareTo(nearestDistance!) < 0)
             {
                 found = true;
@@ -127,6 +145,9 @@ public static partial class IComparableExtensions
     /// </exception>
     /// <exception cref="ArgumentException">
     /// <paramref name="candidates"/> is <see langword="null"/> or contains no non-null element.
+    /// </exception>
+    /// <exception cref="InvalidOperationException">
+    /// <paramref name="distance"/> returned <see langword="null"/> for a candidate.
     /// </exception>
     /// <example>
     /// <code>
