@@ -118,14 +118,15 @@ public static partial class IComparableExtensions
     /// <param name="value">The value to find the nearest candidate to.</param>
     /// <param name="distance">Returns the distance between <paramref name="value"/> (first argument)
     /// and a candidate (second argument). Smaller means closer.</param>
-    /// <param name="candidates">The values to choose from. At least one must be non-null.</param>
+    /// <param name="candidates">The values to choose from. At least one must be non-null. A
+    /// <see langword="null"/> array, which is what a lone trailing <see langword="null"/>
+    /// argument binds to, is treated as no candidates.</param>
     /// <returns>The candidate with the smallest distance to <paramref name="value"/>.</returns>
     /// <exception cref="ArgumentNullException">
-    /// <paramref name="value"/>, <paramref name="distance"/> or <paramref name="candidates"/> is
-    /// <see langword="null"/>.
+    /// <paramref name="value"/> or <paramref name="distance"/> is <see langword="null"/>.
     /// </exception>
     /// <exception cref="ArgumentException">
-    /// <paramref name="candidates"/> contains no non-null element.
+    /// <paramref name="candidates"/> is <see langword="null"/> or contains no non-null element.
     /// </exception>
     /// <example>
     /// <code>
@@ -139,11 +140,17 @@ public static partial class IComparableExtensions
     (
         this T value,
         Func<T, T, TDistance> distance,
-        params T?[] candidates
+        params T?[]? candidates
     )
         where T : IComparable<T>
         where TDistance : IComparable<TDistance>
     {
-        return value.NearestTo(candidates, distance);
+        // A lone trailing null binds to the params array itself, not to an element of it, so a
+        // null array is no candidates rather than a missing argument.
+        return value.NearestTo
+        (
+            candidates ?? Array.Empty<T?>(),
+            distance
+        );
     }
 }
