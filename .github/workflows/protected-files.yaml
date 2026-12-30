@@ -6,7 +6,8 @@
 #   - only protected files changed   -> pass with a notice; a maintainer reviews the diff
 #   - protected files + anything else -> FAIL, and nothing can bypass it: split the PR
 # "Protected" is every file that shapes what CI checks: the workflows, analyzer config,
-# build props, coverage config, the gitleaks config, the CI tool manifest, the
+# build props (at any depth), the pinned SDK, coverage config, the mutation-score floor,
+# the gitleaks config, the CI tool manifest, the hash-pinned Python requirements, the
 # license-audit policy and the CI scripts pr.yaml and license-audit.yaml run.
 # Because pr.yaml runs on the PR's own copies of those files, a mixed PR would otherwise
 # be able to weaken a gate and pass it in the same change.
@@ -57,7 +58,10 @@ jobs:
                 # foo.dotsettings is as live as foo.DotSettings. The license-audit policy
                 # files are read from main by license-audit.yaml, so a change to them is
                 # configuration the PR cannot test - same rule as the workflows.
-                if echo "$file" | grep -qiE '(\.(globalconfig|ruleset|DotSettings|editorconfig)|^\.github/workflows/.*\.ya?ml|^\.github/license-audit/.*\.json)$'; then protected+=("$file"); else other+=("$file"); fi ;;
+                # Directory.Build.* in a subdirectory overrides the root one for that
+                # subtree; global.json pins the SDK; stryker-config.json holds the
+                # mutation-score floor; .github/requirements/ pins the tools the scans run.
+                if echo "$file" | grep -qiE '(\.(globalconfig|ruleset|DotSettings|editorconfig)|^\.github/workflows/.*\.ya?ml|^\.github/license-audit/.*\.json|^\.github/requirements/.*|(^|/)Directory\.Build\.(props|targets)|(^|/)global\.json|(^|/)stryker-config\.json)$'; then protected+=("$file"); else other+=("$file"); fi ;;
             esac
           done
 
