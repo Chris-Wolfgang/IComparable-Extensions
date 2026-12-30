@@ -43,7 +43,7 @@ dotnet test  tests/Wolfgang.Extensions.IComparable.Tests.Unit/Wolfgang.Extension
 |---|---|---|
 | `.github/workflows/pr.yaml` | Multi-stage validation: gitleaks, changelog fragment check, InspectCode, Linux + Windows + macOS tests with coverage gates, Linux ARM64 + Windows ARM64 tests (Stages 4/5, net6.0+, in parallel), DevSkim | `pull_request` against `main` or `develop` + `push` to `main` |
 | `.github/workflows/protected-files.yaml` | Protected Files Guard: refuses a PR that mixes protected config with other changes (never checks out PR code) | `pull_request_target` |
-| `.github/workflows/release.yaml` | Validate, pack, SBOM, NuGet publish via Trusted Publishing (OIDC), docs deploy, release assets | GitHub Release published |
+| `.github/workflows/release.yaml` | Validate, pack, SBOM, NuGet publish via Trusted Publishing (OIDC), docs deploy, release assets, then publishes the draft release | `v*` tag push |
 | `.github/workflows/docfx.yaml` | DocFX site → `gh-pages` | `workflow_call` (from `release.yaml`) and `workflow_dispatch` |
 | `.github/workflows/build-all-versions.yaml` | Builds every released tag's docs onto `gh-pages/versions/v<n>/` | `workflow_dispatch` |
 | `.github/workflows/codeql.yaml` | CodeQL security-extended scan | PR + push + weekly |
