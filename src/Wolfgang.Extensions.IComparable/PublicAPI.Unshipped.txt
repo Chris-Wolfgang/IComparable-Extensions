@@ -2,8 +2,10 @@
 *REMOVED*static Wolfgang.Extensions.IComparable.IComparableExtensions.Max<T>(this T value, System.Collections.Generic.IEnumerable<T>! others) -> T
 *REMOVED*static Wolfgang.Extensions.IComparable.IComparableExtensions.Max<T>(this T value, T? other, params T[]! others) -> T
 static Wolfgang.Extensions.IComparable.IComparableExtensions.Max<T>(this T value, System.Collections.Generic.IEnumerable<T?>! others) -> T
-static Wolfgang.Extensions.IComparable.IComparableExtensions.Max<T>(this T value, T? other, params T?[]! others) -> T
+static Wolfgang.Extensions.IComparable.IComparableExtensions.Max<T>(this T value, T? other, params T?[]? others) -> T
 *REMOVED*static Wolfgang.Extensions.IComparable.IComparableExtensions.Min<T>(this T value, System.Collections.Generic.IEnumerable<T>! others) -> T
 *REMOVED*static Wolfgang.Extensions.IComparable.IComparableExtensions.Min<T>(this T value, T? other, params T[]! others) -> T
 static Wolfgang.Extensions.IComparable.IComparableExtensions.Min<T>(this T value, System.Collections.Generic.IEnumerable<T?>! others) -> T
-static Wolfgang.Extensions.IComparable.IComparableExtensions.Min<T>(this T value, T? other, params T?[]! others) -> T
+static Wolfgang.Extensions.IComparable.IComparableExtensions.Min<T>(this T value, T? other, params T?[]? others) -> T
+*REMOVED*static Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo<T, TDistance>(this T value, System.Func<T, T, TDistance>! distance, params T?[]! candidates) -> T
+static Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo<T, TDistance>(this T value, System.Func<T, T, TDistance>! distance, params T?[]? candidates) -> T

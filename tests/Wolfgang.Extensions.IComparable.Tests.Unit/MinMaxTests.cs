@@ -134,21 +134,35 @@ public class MinMaxTests
 
 
     [Fact]
-    public void Min_when_the_params_array_is_null_throws_ArgumentNullException()
+    public void Min_when_the_params_array_is_null_treats_it_as_no_further_values()
     {
-        var exception = Assert.Throws<ArgumentNullException>(() => 5.Min(3, null!));
-
-        Assert.Equal("others", exception.ParamName);
+        Assert.Equal(3, 5.Min(3, null));
     }
 
 
 
     [Fact]
-    public void Max_when_the_params_array_is_null_throws_ArgumentNullException()
+    public void Min_when_the_last_argument_is_a_literal_null_ignores_it()
     {
-        var exception = Assert.Throws<ArgumentNullException>(() => 5.Max(3, null!));
+        // The lone null binds to the params array, not to one of its elements.
+        Assert.Equal("a", "b".Min("a", null));
+    }
 
-        Assert.Equal("others", exception.ParamName);
+
+
+    [Fact]
+    public void Max_when_the_params_array_is_null_treats_it_as_no_further_values()
+    {
+        Assert.Equal(5, 5.Max(3, null));
+    }
+
+
+
+    [Fact]
+    public void Max_when_the_last_argument_is_a_literal_null_ignores_it()
+    {
+        // The lone null binds to the params array, not to one of its elements.
+        Assert.Equal("b", "b".Max("a", null));
     }
 
 
