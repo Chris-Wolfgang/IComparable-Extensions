@@ -131,6 +131,16 @@ public class NearestToTests
 
 
     [Fact]
+    public void NearestTo_when_the_params_array_is_null_throws_ArgumentException_like_an_empty_one()
+    {
+        var exception = Assert.Throws<ArgumentException>(() => 5.NearestTo(IntDistance, null));
+
+        Assert.Equal("candidates", exception.ParamName);
+    }
+
+
+
+    [Fact]
     public void NearestTo_when_candidates_is_null_throws_ArgumentNullException()
     {
         var exception = Assert.Throws<ArgumentNullException>(() => 5.NearestTo(null!, IntDistance));
