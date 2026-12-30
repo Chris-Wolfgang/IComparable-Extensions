@@ -39,6 +39,8 @@ jobs:
     name: Validate Release Build
     runs-on: windows-latest
     if: github.repository != 'Chris-Wolfgang/repo-template'
+    outputs:
+      docs-are-latest: ${{ steps.docs-latest.outputs.docs-are-latest }}
     steps:
       # A `release` event only reaches this workflow for a release that was NOT saved
       # as a draft (GitHub skips `created` for drafts), i.e. "Publish release" was
@@ -58,6 +60,34 @@ jobs:
           echo "::error::  - UI flow:  'Save draft' in the UI (do NOT click 'Publish release'), then push the tag."
           echo "::error::See docs/RELEASE-WORKFLOW-SETUP.md."
           exit 1
+
+      # The docs site's root and versions/latest/ show one version. That is the highest
+      # stable version, so a prerelease (a tag containing '-') or a patch on an older
+      # line (v1.1.3 after v1.2.0) is deployed under its own version only.
+      - name: Decide whether this release's docs become 'latest'
+        id: docs-latest
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          latest=false
+          if [[ "$TAG_NAME" != *-* ]]; then
+            # Stable tags only (v1.2.3 or v.1.2.3), highest version last.
+            highest=$(gh api --paginate "repos/$REPO/git/matching-refs/tags/v" --jq '.[].ref' \
+              | sed -e 's#^refs/tags/##' \
+              | { grep -E '^v\.?[0-9]+(\.[0-9]+)*$' || true; } \
+              | sed -e 's/^v\.\{0,1\}//' \
+              | sort -V \
+              | tail -n 1)
+            this=$(printf '%s' "$TAG_NAME" | sed -e 's/^v\.\{0,1\}//')
+            echo "This release: $this; highest stable tag: ${highest:-none}"
+            if [ "$highest" = "$this" ]; then latest=true; fi
+          fi
+          echo "docs-are-latest=$latest" >> "$GITHUB_OUTPUT"
+          echo "Deploy these docs as 'latest': $latest"
 
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -1048,7 +1078,18 @@ jobs:
   # Note: reusable workflow jobs called via `uses:` do not require `runs-on` in the caller
   trigger-docs:
     name: Build & Deploy Documentation
-    needs: validate-release
+    # The site must not show a version that is not on NuGet, so this waits for the
+    # publish. publish-nuget is skipped when the repository packs nothing; the docs
+    # still deploy then, provided packing itself succeeded.
+    needs: [validate-release, pack-and-validate, publish-nuget]
+    if: >-
+      ${{
+        !cancelled()
+        && needs.validate-release.result == 'success'
+        && needs.pack-and-validate.result == 'success'
+        && (needs.publish-nuget.result == 'success'
+            || (needs.publish-nuget.result == 'skipped' && needs.pack-and-validate.outputs.has-packages != 'true'))
+      }}
     permissions:
       contents: write  # Required by docfx.yaml to push to gh-pages branch
     # GitHub's `$/` self-repository syntax is preferred here, but actionlint
@@ -1057,6 +1098,7 @@ jobs:
     uses: ./.github/workflows/docfx.yaml  # zizmor: ignore[self-repository]
     with:
       version: ${{ github.ref_name }}
+      deploy_as_latest: ${{ needs.validate-release.outputs.docs-are-latest == 'true' }}
 
   # Attach the NuGet packages, provenance, build manifest and coverage report to the
   # GitHub Release, then publish it. The release is always a DRAFT while assets are
