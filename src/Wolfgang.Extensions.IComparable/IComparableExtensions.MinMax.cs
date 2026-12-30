@@ -73,7 +73,7 @@ public static partial class IComparableExtensions
     (
         this T value,
         T? other,
-        params T[] others
+        params T?[] others
     ) where T : IComparable<T>
     {
         var result = value.Min(other);
@@ -122,7 +122,7 @@ public static partial class IComparableExtensions
     public static T Min<T>
     (
         this T value,
-        IEnumerable<T> others
+        IEnumerable<T?> others
     ) where T : IComparable<T>
     {
         if (value is null)
@@ -223,7 +223,7 @@ public static partial class IComparableExtensions
     (
         this T value,
         T? other,
-        params T[] others
+        params T?[] others
     ) where T : IComparable<T>
     {
         var result = value.Max(other);
@@ -272,7 +272,7 @@ public static partial class IComparableExtensions
     public static T Max<T>
     (
         this T value,
-        IEnumerable<T> others
+        IEnumerable<T?> others
     ) where T : IComparable<T>
     {
         if (value is null)

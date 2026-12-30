@@ -120,7 +120,7 @@ public class MinMaxTests
     [Fact]
     public void Min_when_called_with_several_strings_skips_null_elements()
     {
-        Assert.Equal("b", "m".Min("x", null!, "b"));
+        Assert.Equal("b", "m".Min("x", null, "b"));
     }
 
 
@@ -128,7 +128,7 @@ public class MinMaxTests
     [Fact]
     public void Max_when_called_with_several_strings_skips_null_elements()
     {
-        Assert.Equal("x", "m".Max(null!, "x", "b"));
+        Assert.Equal("x", "m".Max(null, "x", "b"));
     }
 
 
@@ -180,7 +180,7 @@ public class MinMaxTests
     [Fact]
     public void Max_when_the_sequence_has_null_elements_skips_them()
     {
-        IEnumerable<string> others = new[] { null!, "c", null! };
+        IEnumerable<string?> others = new[] { null, "c", null };
 
         Assert.Equal("c", "a".Max(others));
     }
@@ -350,5 +350,52 @@ public class MinMaxTests
         var exception = Assert.Throws<ArgumentException>(() => 5.Max(Enumerable.Empty<int>()));
 
         Assert.StartsWith("The sequence contains no elements.", exception.Message, StringComparison.Ordinal);
+    }
+
+
+    [Fact]
+    public void Min_when_a_params_candidate_is_a_nullable_variable_ignores_it()
+    {
+        string? missing = null;
+
+        string lowest = "m".Min("x", "b", missing);
+
+        Assert.Equal("b", lowest);
+    }
+
+
+
+    [Fact]
+    public void Max_when_a_params_candidate_is_a_nullable_variable_ignores_it()
+    {
+        string? missing = null;
+
+        string highest = "m".Max("x", "b", missing);
+
+        Assert.Equal("x", highest);
+    }
+
+
+
+    [Fact]
+    public void Min_when_the_sequence_holds_nullable_elements_ignores_the_nulls()
+    {
+        var others = new List<string?> { null, "c", null };
+
+        string lowest = "m".Min(others);
+
+        Assert.Equal("c", lowest);
+    }
+
+
+
+    [Fact]
+    public void Max_when_the_sequence_holds_nullable_elements_ignores_the_nulls()
+    {
+        var others = new List<string?> { null, "x", null };
+
+        string highest = "m".Max(others);
+
+        Assert.Equal("x", highest);
     }
 }
