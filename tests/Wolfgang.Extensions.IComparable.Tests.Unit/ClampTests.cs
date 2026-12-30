@@ -101,6 +101,15 @@ public class ClampTests
 
 
     [Fact]
+    public void Clamp_when_both_bounds_are_null_returns_null()
+    {
+        // Every string is greater than a null maximum, so the null maximum is the result.
+        Assert.Null("m".Clamp(null!, null!));
+    }
+
+
+
+    [Fact]
     public void Clamp_when_value_is_null_throws_ArgumentNullException()
     {
         string? value = null;
