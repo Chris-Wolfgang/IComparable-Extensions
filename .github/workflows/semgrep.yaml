@@ -5,7 +5,7 @@ name: SAST (Semgrep)
 # Semgrep runs a different engine and ruleset from CodeQL (pattern/dataflow
 # rules for C#, a general security-audit pack, and a secrets pack), so it
 # surfaces issues CodeQL's queries don't. Findings upload to Code Scanning
-# (Security tab) as an additional signal; report-only for now (`|| true`) so a
+# (Security tab) as an additional signal; report-only for now (findings never fail the job) so a
 # noisy new ruleset can't block merges — promote to a gate once the baseline is
 # clean.
 #
