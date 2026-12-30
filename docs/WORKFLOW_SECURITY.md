@@ -41,8 +41,11 @@ on:
 **Protected files** — everything that shapes what CI checks:
 - `.github/workflows/*.yml` / `*.yaml` — the workflows themselves
 - `.editorconfig` (root and nested), `*.globalconfig`, `*.ruleset`, `*.DotSettings` — analyzer and InspectCode severities
-- `Directory.Build.props`, `Directory.Build.targets`, `BannedSymbols.txt` — build properties and banned-API rules
+- `Directory.Build.props`, `Directory.Build.targets` (root and nested), `BannedSymbols.txt` — build properties and banned-API rules
+- `global.json` — the pinned .NET SDK
 - `coverlet.runsettings` — coverage collection (exclusions, instrumentation)
+- `stryker-config.json` (any directory) — the mutation-score floor (`thresholds.break`)
+- `.github/requirements/*` — the hash-pinned Python requirements of the Semgrep and zizmor scans
 - `.config/dotnet-tools.json` — the pinned versions of every CI tool (`dotnet tool restore`); a PR must not be able to redirect which tool code CI executes
 - `.github/license-audit/*.json` — license-audit policy (allow-list, ignored packages, URL mappings, overrides), read by `license-audit.yaml`
 - `.gitleaks.toml` — secrets-scan rules and allowlist
