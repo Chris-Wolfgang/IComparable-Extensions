@@ -11,6 +11,8 @@ Welcome to Wolfgang.Extensions.IComparable!
 Without the library, range checks are verbose and easy to get wrong:
 
 ```csharp
+int value = 5, min = 1, max = 10;
+
 // Without Wolfgang.Extensions.IComparable
 if (value.CompareTo(min) >= 0 && value.CompareTo(max) <= 0)
 {

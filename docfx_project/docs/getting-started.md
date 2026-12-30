@@ -53,7 +53,7 @@ int fastest = 42.Min(37, 51); // 37
 ### Validating user input
 
 ```csharp
-int age = GetUserAge();
+int age = 34;
 
 if (!age.IsInRange(0, 120))
 {
