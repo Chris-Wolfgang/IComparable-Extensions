@@ -246,6 +246,41 @@ internal static class DocExampleCompiler
 
 
 
+    /// <summary>
+    /// Compiles a Markdown sample as a C# script, which is how a reader meets it: statements
+    /// and type declarations in any order, with the namespaces in
+    /// <see cref="MarkdownSampleSource.ImplicitUsings"/> already imported.
+    /// </summary>
+    public static IReadOnlyList<Diagnostic> CompileScript(DocExample example)
+    {
+        ArgumentNullException.ThrowIfNull(example);
+
+        // `#line` puts compiler diagnostics on the sample's own file and line.
+        var source = $"#line {example.Line} \"{example.File.Replace('\\', '/')}\"\n{example.Code}";
+        var syntax = CSharpSyntaxTree.ParseText
+        (
+            source,
+            new CSharpParseOptions(kind: SourceCodeKind.Script)
+        );
+
+        var compilation = CSharpCompilation.CreateScriptCompilation
+        (
+            assemblyName: "MarkdownSampleCompilation_" + Guid.NewGuid().ToString("N"),
+            syntaxTree: syntax,
+            references: BuildReferences(),
+            options: new CSharpCompilationOptions
+            (
+                OutputKind.DynamicallyLinkedLibrary,
+                usings: MarkdownSampleSource.ImplicitUsings,
+                nullableContextOptions: NullableContextOptions.Enable
+            )
+        );
+
+        return compilation.GetDiagnostics();
+    }
+
+
+
     private static (IReadOnlyList<string> Usings, string Body, int BodyLineOffset) SplitUsingsAndBody(string code)
     {
         var lines = code.Split('\n');
