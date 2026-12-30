@@ -264,6 +264,10 @@ jobs:
           persist-credentials: false
 
       - name: Setup .NET
+        # A failed SDK download fails this action outright (it has no retry of its own),
+        # so the two steps below wait and run it once more before the job gives up.
+        id: setup-dotnet
+        continue-on-error: true
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73  # v6.1.0
         with:
           # Install every SDK the test stages install. Solutions that
@@ -272,6 +276,25 @@ jobs:
           # packs under a lone 10.0.x SDK, so the solution build below can
           # fail even when the test stages (which install 3.1.x and later)
           # pass. Mirror those stages so InspectCode builds the same TFM set.
+          dotnet-version: |
+            3.1.x
+            5.0.x
+            6.0.x
+            7.0.x
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
+
+      - name: Wait before retrying Setup .NET
+        if: steps.setup-dotnet.outcome == 'failure'
+        shell: bash
+        run: sleep 30
+
+      - name: Setup .NET (retry)
+        if: steps.setup-dotnet.outcome == 'failure'
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73  # v6.1.0
+        with:
           dotnet-version: |
             3.1.x
             5.0.x
@@ -502,6 +525,29 @@ jobs:
           sudo DEBIAN_FRONTEND=noninteractive dpkg -i "$deb"
 
       - name: Setup .NET
+        # A failed SDK download fails this action outright (it has no retry of its own),
+        # so the two steps below wait and run it once more before the job gives up.
+        id: setup-dotnet
+        continue-on-error: true
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73  # v6.1.0
+        with:
+          dotnet-version: |
+            3.1.x
+            5.0.x
+            6.0.x
+            7.0.x
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
+
+      - name: Wait before retrying Setup .NET
+        if: steps.setup-dotnet.outcome == 'failure'
+        shell: bash
+        run: sleep 30
+
+      - name: Setup .NET (retry)
+        if: steps.setup-dotnet.outcome == 'failure'
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73  # v6.1.0
         with:
           dotnet-version: |
@@ -997,6 +1043,29 @@ jobs:
           persist-credentials: false
 
       - name: Setup .NET
+        # A failed SDK download fails this action outright (it has no retry of its own),
+        # so the two steps below wait and run it once more before the job gives up.
+        id: setup-dotnet
+        continue-on-error: true
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73  # v6.1.0
+        with:
+          dotnet-version: |
+            3.1.x
+            5.0.x
+            6.0.x
+            7.0.x
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
+
+      - name: Wait before retrying Setup .NET
+        if: steps.setup-dotnet.outcome == 'failure'
+        shell: bash
+        run: sleep 30
+
+      - name: Setup .NET (retry)
+        if: steps.setup-dotnet.outcome == 'failure'
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73  # v6.1.0
         with:
           dotnet-version: |
@@ -1467,6 +1536,27 @@ jobs:
           persist-credentials: false
 
       - name: Setup .NET
+        # A failed SDK download fails this action outright (it has no retry of its own),
+        # so the two steps below wait and run it once more before the job gives up.
+        id: setup-dotnet
+        continue-on-error: true
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73  # v6.1.0
+        with:
+          dotnet-version: |
+            6.0.x
+            7.0.x
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
+
+      - name: Wait before retrying Setup .NET
+        if: steps.setup-dotnet.outcome == 'failure'
+        shell: bash
+        run: sleep 30
+
+      - name: Setup .NET (retry)
+        if: steps.setup-dotnet.outcome == 'failure'
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73  # v6.1.0
         with:
           dotnet-version: |
@@ -1935,6 +2025,27 @@ jobs:
           persist-credentials: false
 
       - name: Setup .NET
+        # A failed SDK download fails this action outright (it has no retry of its own),
+        # so the two steps below wait and run it once more before the job gives up.
+        id: setup-dotnet
+        continue-on-error: true
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73  # v6.1.0
+        with:
+          dotnet-version: |
+            6.0.x
+            7.0.x
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
+
+      - name: Wait before retrying Setup .NET
+        if: steps.setup-dotnet.outcome == 'failure'
+        shell: bash
+        run: sleep 30
+
+      - name: Setup .NET (retry)
+        if: steps.setup-dotnet.outcome == 'failure'
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73  # v6.1.0
         with:
           dotnet-version: |
@@ -2247,6 +2358,27 @@ jobs:
           persist-credentials: false
 
       - name: Setup .NET
+        # A failed SDK download fails this action outright (it has no retry of its own),
+        # so the two steps below wait and run it once more before the job gives up.
+        id: setup-dotnet
+        continue-on-error: true
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73  # v6.1.0
+        with:
+          dotnet-version: |
+            6.0.x
+            7.0.x
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
+
+      - name: Wait before retrying Setup .NET
+        if: steps.setup-dotnet.outcome == 'failure'
+        shell: bash
+        run: sleep 30
+
+      - name: Setup .NET (retry)
+        if: steps.setup-dotnet.outcome == 'failure'
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73  # v6.1.0
         with:
           dotnet-version: |
