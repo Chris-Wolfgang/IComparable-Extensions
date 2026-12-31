@@ -13,15 +13,14 @@
     is no longer open the matching issue is closed with a comment; if GitHub later reopens that alert
     (the finding came back) an issue this script closed is reopened, while one a maintainer closed by
     hand stays closed. Secret-scanning alerts whose push
-    protection was bypassed get a second, separate issue so the bypass itself is reviewed.
+    protection was bypassed get a second, separate issue so the bypass itself is reviewed. A run that
+    finds no open alert opens no issue.
 
-    -WeeklySummary opens (or comments on) one summary issue listing alerts open longer than -StaleDays.
     -RequestAutofix asks GitHub for a Copilot Autofix on the listed code-scanning alerts (needs
     security-events: write) and records the outcome on the alert's issue.
 
     A 403 on any alert listing is reported as a notice and that alert kind is skipped for the run —
-    nothing is closed on the strength of a listing that failed, and the weekly summary is never closed
-    (and is marked incomplete) while a kind is unavailable.
+    nothing is closed on the strength of a listing that failed.
 
     Tokens: GH_TOKEN (GITHUB_TOKEN in Actions) is used for everything except the secret-scanning and
     Dependabot listings, which use SECURITY_ALERTS_TOKEN when set (fine-grained PAT: Secret scanning alerts
@@ -30,10 +29,6 @@
     Exit code is 1 if any issue create/close/comment failed, so a broken run is visible.
 .PARAMETER Repository
     owner/name. Defaults to GITHUB_REPOSITORY.
-.PARAMETER WeeklySummary
-    Produce the "open longer than N days" summary issue.
-.PARAMETER StaleDays
-    Age threshold for the summary. Default 7.
 .PARAMETER RequestAutofix
     Request Copilot Autofix for the code-scanning alert numbers in -AlertNumbers.
 .PARAMETER AlertNumbers
@@ -46,8 +41,6 @@
 param
 (
     [string]$Repository = $env:GITHUB_REPOSITORY,
-    [switch]$WeeklySummary,
-    [int]$StaleDays = 7,
     [switch]$RequestAutofix,
     [string]$AlertNumbers = '',
     [switch]$DryRun
@@ -58,7 +51,6 @@ $ErrorActionPreference = 'Stop'
 if (-not $Repository) { throw 'Repository is required (owner/name)' }
 
 $label = 'security'
-$summaryMarker = '<!-- security-alert-summary -->'
 
 
 
@@ -193,13 +185,10 @@ function Get-TrackedIssues
         $issue = [pscustomobject]@{ number = $i.number; title = $i.title; body = [string]$i.body; state = $i.state.ToUpper() }
         $key = $null
         if ($issue.body -match '<!-- security-alert: ([a-z-]+#\d+(?:-bypass)?) -->') { $key = $Matches[1] }
-        elseif ($issue.body -match [regex]::Escape($summaryMarker)) { $key = 'summary' }
         if (-not $key) { continue }
-        # Several issues can carry one marker: a closed summary and the open one that replaced it,
-        # or an alert issue closed by hand and re-filed. Keep the OPEN one, and between two of the
-        # same state the newest. The listing is newest first, so a plain last-wins kept the OLDEST
-        # (a closed summary), and every weekly run filed a new summary instead of updating the
-        # open one.
+        # Several issues can carry one marker, for example an alert issue closed by hand and
+        # re-filed. Keep the OPEN one, and between two of the same state the newest. The listing
+        # is newest first, so a plain last-wins would keep the OLDEST.
         $current = $map[$key]
         if (-not $current -or
             ($issue.state -eq 'OPEN' -and $current.state -ne 'OPEN') -or
@@ -376,7 +365,6 @@ foreach ($a in $allOpen)
 # Close issues whose alert is gone (only for kinds we listed successfully).
 foreach ($marker in @($tracked.Keys))
 {
-    if ($marker -eq 'summary') { continue }
     $issue = $tracked[$marker]
     if ($issue.state -ne 'OPEN') { continue }
     $kind, $rest = $marker -split '#', 2
@@ -387,54 +375,6 @@ foreach ($marker in @($tracked.Keys))
     $state = if ($detail.ok) { $detail.data.state } else { 'unknown' }
     if ($state -in @('open', 'unknown')) { continue }
     Close-AlertIssue $issue "alert $kind #$number is now '$state'"
-}
-
-if ($WeeklySummary)
-{
-    $cutoff = (Get-Date).ToUniversalTime().AddDays(-$StaleDays)
-    $stale = @($allOpen | Where-Object { $_.created -lt $cutoff } | Sort-Object created)
-    $summaryIssue = if ($tracked.ContainsKey('summary')) { $tracked['summary'] } else { $null }
-    $incomplete = if ($unavailable.Count -gt 0) { "`n> **Incomplete:** the $($unavailable -join ', ') listing was unavailable this run; alerts of that kind are not shown.`n" } else { '' }
-    if ($stale.Count -eq 0)
-    {
-        if ($unavailable.Count -gt 0) { Write-Host "summary left as-is: $($unavailable -join ', ') unavailable, so 'no stale alerts' cannot be asserted" }
-        elseif ($summaryIssue -and $summaryIssue.state -eq 'OPEN') { Close-AlertIssue $summaryIssue "no alerts open longer than $StaleDays days" }
-        else { Write-Host "no alerts older than $StaleDays days" }
-    }
-    else
-    {
-        $table = ($stale | ForEach-Object { "| $($_.kind) | $($_.severity) | $($_.rule) | ``$($_.path)`` | $($_.created.ToString('yyyy-MM-dd')) | $($_.url) |" }) -join "`n"
-        $text = @"
-$summaryMarker
-**$($stale.Count) alert(s) open longer than $StaleDays days** as of $(Get-Date -Format 'yyyy-MM-dd').
-$incomplete
-
-| Kind | Severity | Rule | Path | Opened | Link |
-|---|---|---|---|---|---|
-$table
-
-_Updated weekly by the security-alerts workflow._
-"@
-        if ($summaryIssue -and $summaryIssue.state -eq 'OPEN')
-        {
-            if ($DryRun) { Write-Host "DRY-RUN comment on summary #$($summaryIssue.number)" }
-            else
-            {
-                $out = & gh issue comment $summaryIssue.number -R $Repository --body $text 2>&1
-                if ($LASTEXITCODE -ne 0) { Write-Warning "summary comment failed: $out"; $script:failures++ } else { Write-Host "updated summary #$($summaryIssue.number)" }
-            }
-        }
-        else
-        {
-            $title = "Security alerts open longer than $StaleDays days"
-            if ($DryRun) { Write-Host "DRY-RUN create summary: $title" }
-            else
-            {
-                $u = & gh issue create -R $Repository --title $title --body $text --label $label 2>&1
-                if ($LASTEXITCODE -ne 0) { Write-Warning "summary create failed: $u"; $script:failures++ } else { Write-Host "opened summary: $u" }
-            }
-        }
-    }
 }
 
 if ($env:GITHUB_OUTPUT) { "new-code-alerts=$($newCodeAlerts -join ',')" | Add-Content $env:GITHUB_OUTPUT }
