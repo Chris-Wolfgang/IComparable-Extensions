@@ -14,7 +14,8 @@
 #   run leaves the check "Expected" forever (repository baseline, required checks).
 # - schedule (weekly Sunday 06:00 UTC) + workflow_dispatch: full runs that also
 #   publish the score-history chart to gh-pages /dev/stryker and keep the single
-#   `kind:mutation-survives` tracking issue current.
+#   `kind:mutation-survives` tracking issue current: opened or updated while mutants
+#   survive, closed when none do.
 #
 # Configuration discovery - every config found is run, none is skipped:
 # - Root stryker-config.json (umbrella) AND every tests/**/stryker-config.json.
@@ -309,7 +310,7 @@ jobs:
     # reads the JSON the stryker job uploaded and the checked-out stryker-config.json files.
     permissions:
       contents: write   # publish the score-history chart to gh-pages
-      issues: write     # upsert the single survivors tracking issue
+      issues: write     # create, update or close the single survivors tracking issue
     steps:
       - name: Check out repo
         # The chart action commits to gh-pages through this clone.
@@ -342,8 +343,9 @@ jobs:
 
       - name: Track surviving mutants
         # Writes the survivor worklist to the run summary and keeps ONE rolling
-        # `kind:mutation-survives` issue up to date (deliberately not one issue per
-        # survivor - there are dozens). Best-effort: never fails the run.
+        # `kind:mutation-survives` issue (deliberately not one issue per survivor -
+        # there can be dozens): created or updated while mutants survive, closed when
+        # none do, and never created for an empty list. Best-effort: never fails the run.
         # !cancelled(): still runs when the chart step above failed.
         if: ${{ !cancelled() }}
         env:
@@ -379,13 +381,27 @@ jobs:
             printf '%s\n' "$survivors"
           } >> "$GITHUB_STEP_SUMMARY"
 
+          # A failed lookup must not read as "no issue": that would open a duplicate.
+          if ! existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --label "kind:mutation-survives" \
+                            --state open --json number --jq '.[0].number // empty'); then
+            echo "::warning::Could not list the survivors issue; leaving issues untouched."
+            exit 0
+          fi
+
+          if (( count == 0 )); then
+            # Nothing survived: close the tracking issue if one is open, and open none.
+            if [ -n "$existing" ]; then
+              gh issue close "$existing" --repo "$GITHUB_REPOSITORY" --reason completed \
+                --comment "No mutants survived in Stryker run ${GITHUB_RUN_ID} (lowest mutation score ${score} %, break floor: ${floors:-none}). Closing; the workflow opens a new issue if a mutant survives again." || true
+            fi
+            exit 0
+          fi
+
           gh label create "kind:mutation-survives" --repo "$GITHUB_REPOSITORY" \
             --color BFD4F2 --description "A mutant survived - a test gap to close" 2>/dev/null || true
           title="Mutation survivors (${count}) - kill these to raise the score"
           body=$(printf '_Auto-updated by the Stryker workflow (run %s). Lowest mutation score **%s %%** (break floor: %s)._\n\n%s\n' \
                    "$GITHUB_RUN_ID" "$score" "${floors:-none}" "$survivors")
-          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --label "kind:mutation-survives" \
-                       --state open --json number --jq '.[0].number' 2>/dev/null || true)
           if [ -n "$existing" ]; then
             gh issue edit "$existing" --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body" || true
           else
