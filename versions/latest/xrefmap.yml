@@ -142,13 +142,13 @@ references:
   fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Max
   nameWithType: IComparableExtensions.Max
 - uid: Wolfgang.Extensions.IComparable.IComparableExtensions.Max``1(``0,System.Collections.Generic.IEnumerable{``0})
-  name: Max<T>(T, IEnumerable<T>)
+  name: Max<T>(T, IEnumerable<T?>)
   href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_Max__1___0_System_Collections_Generic_IEnumerable___0__
   commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.Max``1(``0,System.Collections.Generic.IEnumerable{``0})
   name.vb: Max(Of T)(T, IEnumerable(Of T))
-  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Max<T>(T, System.Collections.Generic.IEnumerable<T>)
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Max<T>(T, System.Collections.Generic.IEnumerable<T?>)
   fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.Max(Of T)(T, System.Collections.Generic.IEnumerable(Of T))
-  nameWithType: IComparableExtensions.Max<T>(T, IEnumerable<T>)
+  nameWithType: IComparableExtensions.Max<T>(T, IEnumerable<T?>)
   nameWithType.vb: IComparableExtensions.Max(Of T)(T, IEnumerable(Of T))
 - uid: Wolfgang.Extensions.IComparable.IComparableExtensions.Max``1(``0,``0)
   name: Max<T>(T, T?)
@@ -160,13 +160,13 @@ references:
   nameWithType: IComparableExtensions.Max<T>(T, T?)
   nameWithType.vb: IComparableExtensions.Max(Of T)(T, T)
 - uid: Wolfgang.Extensions.IComparable.IComparableExtensions.Max``1(``0,``0,``0[])
-  name: Max<T>(T, T?, params T[])
+  name: Max<T>(T, T?, params T?[]?)
   href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_Max__1___0___0___0___
   commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.Max``1(``0,``0,``0[])
   name.vb: Max(Of T)(T, T, ParamArray T())
-  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Max<T>(T, T?, params T[])
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Max<T>(T, T?, params T?[]?)
   fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.Max(Of T)(T, T, ParamArray T())
-  nameWithType: IComparableExtensions.Max<T>(T, T?, params T[])
+  nameWithType: IComparableExtensions.Max<T>(T, T?, params T?[]?)
   nameWithType.vb: IComparableExtensions.Max(Of T)(T, T, ParamArray T())
 - uid: Wolfgang.Extensions.IComparable.IComparableExtensions.Min*
   name: Min
@@ -176,13 +176,13 @@ references:
   fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Min
   nameWithType: IComparableExtensions.Min
 - uid: Wolfgang.Extensions.IComparable.IComparableExtensions.Min``1(``0,System.Collections.Generic.IEnumerable{``0})
-  name: Min<T>(T, IEnumerable<T>)
+  name: Min<T>(T, IEnumerable<T?>)
   href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_Min__1___0_System_Collections_Generic_IEnumerable___0__
   commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.Min``1(``0,System.Collections.Generic.IEnumerable{``0})
   name.vb: Min(Of T)(T, IEnumerable(Of T))
-  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Min<T>(T, System.Collections.Generic.IEnumerable<T>)
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Min<T>(T, System.Collections.Generic.IEnumerable<T?>)
   fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.Min(Of T)(T, System.Collections.Generic.IEnumerable(Of T))
-  nameWithType: IComparableExtensions.Min<T>(T, IEnumerable<T>)
+  nameWithType: IComparableExtensions.Min<T>(T, IEnumerable<T?>)
   nameWithType.vb: IComparableExtensions.Min(Of T)(T, IEnumerable(Of T))
 - uid: Wolfgang.Extensions.IComparable.IComparableExtensions.Min``1(``0,``0)
   name: Min<T>(T, T?)
@@ -194,13 +194,13 @@ references:
   nameWithType: IComparableExtensions.Min<T>(T, T?)
   nameWithType.vb: IComparableExtensions.Min(Of T)(T, T)
 - uid: Wolfgang.Extensions.IComparable.IComparableExtensions.Min``1(``0,``0,``0[])
-  name: Min<T>(T, T?, params T[])
+  name: Min<T>(T, T?, params T?[]?)
   href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_Min__1___0___0___0___
   commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.Min``1(``0,``0,``0[])
   name.vb: Min(Of T)(T, T, ParamArray T())
-  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Min<T>(T, T?, params T[])
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.Min<T>(T, T?, params T?[]?)
   fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.Min(Of T)(T, T, ParamArray T())
-  nameWithType: IComparableExtensions.Min<T>(T, T?, params T[])
+  nameWithType: IComparableExtensions.Min<T>(T, T?, params T?[]?)
   nameWithType.vb: IComparableExtensions.Min(Of T)(T, T, ParamArray T())
 - uid: Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo*
   name: NearestTo
@@ -219,13 +219,13 @@ references:
   nameWithType: IComparableExtensions.NearestTo<T, TDistance>(T, IEnumerable<T?>, Func<T, T, TDistance>)
   nameWithType.vb: IComparableExtensions.NearestTo(Of T, TDistance)(T, IEnumerable(Of T), Func(Of T, T, TDistance))
 - uid: Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo``2(``0,System.Func{``0,``0,``1},``0[])
-  name: NearestTo<T, TDistance>(T, Func<T, T, TDistance>, params T?[])
+  name: NearestTo<T, TDistance>(T, Func<T, T, TDistance>, params T?[]?)
   href: api/Wolfgang.Extensions.IComparable.IComparableExtensions.html#Wolfgang_Extensions_IComparable_IComparableExtensions_NearestTo__2___0_System_Func___0___0___1____0___
   commentId: M:Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo``2(``0,System.Func{``0,``0,``1},``0[])
   name.vb: NearestTo(Of T, TDistance)(T, Func(Of T, T, TDistance), ParamArray T())
-  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo<T, TDistance>(T, System.Func<T, T, TDistance>, params T?[])
+  fullName: Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo<T, TDistance>(T, System.Func<T, T, TDistance>, params T?[]?)
   fullName.vb: Wolfgang.Extensions.IComparable.IComparableExtensions.NearestTo(Of T, TDistance)(T, System.Func(Of T, T, TDistance), ParamArray T())
-  nameWithType: IComparableExtensions.NearestTo<T, TDistance>(T, Func<T, T, TDistance>, params T?[])
+  nameWithType: IComparableExtensions.NearestTo<T, TDistance>(T, Func<T, T, TDistance>, params T?[]?)
   nameWithType.vb: IComparableExtensions.NearestTo(Of T, TDistance)(T, Func(Of T, T, TDistance), ParamArray T())
 - uid: Wolfgang.Extensions.IComparable.RangeBounds
   name: RangeBounds

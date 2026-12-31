@@ -1,23 +1,23 @@
 Summary
-  Generated on: 12/8/2026 - 3:15:17 AM
-  Coverage date: 12/8/2026 - 3:15:13 AM - 12/8/2026 - 3:15:16 AM
+  Generated on: 12/31/2026 - 11:15:35 PM
+  Coverage date: 12/31/2026 - 11:15:29 PM - 12/31/2026 - 11:15:33 PM
   Parser: MultiReport (3x Cobertura)
   Assemblies: 4
-  Classes: 19
-  Files: 19
+  Classes: 21
+  Files: 20
   Line coverage: 100%
-  Covered lines: 903
+  Covered lines: 1069
   Uncovered lines: 0
-  Coverable lines: 903
-  Total lines: 3451
-  Branch coverage: 84.4% (245 of 290)
-  Covered branches: 245
-  Total branches: 290
-  Method coverage: 100% (211 of 211)
-  Full method coverage: 100% (211 of 211)
-  Covered methods: 211
-  Fully covered methods: 211
-  Total methods: 211
+  Coverable lines: 1069
+  Total lines: 3896
+  Branch coverage: 85.2% (271 of 318)
+  Covered branches: 271
+  Total branches: 318
+  Method coverage: 100% (235 of 235)
+  Full method coverage: 100% (235 of 235)
+  Covered methods: 235
+  Fully covered methods: 235
+  Total methods: 235
 
 Wolfgang.Extensions.IComparable                                                      100%
   Wolfgang.Extensions.IComparable.IComparableExtensions                              100%
@@ -28,6 +28,8 @@ Wolfgang.Extensions.IComparable.Tests.DocExamples                               
   Wolfgang.Extensions.IComparable.Tests.DocExamples.DocExampleInfrastructureTests    100%
   Wolfgang.Extensions.IComparable.Tests.DocExamples.DocExampleRotTests               100%
   Wolfgang.Extensions.IComparable.Tests.DocExamples.DocExampleSource                 100%
+  Wolfgang.Extensions.IComparable.Tests.DocExamples.MarkdownSampleRotTests           100%
+  Wolfgang.Extensions.IComparable.Tests.DocExamples.MarkdownSampleSource             100%
 
 Wolfgang.Extensions.IComparable.Tests.Fuzz                                           100%
   Wolfgang.Extensions.IComparable.Tests.Fuzz.ComparisonClampMinMaxProperties         100%

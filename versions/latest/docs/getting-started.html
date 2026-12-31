@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/docfx_project/docs/getting-started.md/#L1">
+      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.1/docfx_project/docs/getting-started.md/#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -83,7 +83,7 @@
 <h2 id="prerequisites">Prerequisites</h2>
 <ul>
 <li>To use the package: any project targeting .NET Framework 4.6.2+, .NET Standard 2.0, or .NET 8.0+</li>
-<li>To build this repository: the .NET 11.0 SDK (the library also targets <code>net11.0</code>)</li>
+<li>To build this repository: the .NET 11.0 SDK (a build-tool requirement only; it does not limit the framework your own project targets)</li>
 </ul>
 <h2 id="installation">Installation</h2>
 <h3 id="via-nuget-package-manager">Via NuGet Package Manager</h3>
@@ -109,10 +109,16 @@ if (score.IsInRange(0, 100))
 {
     Console.WriteLine(&quot;Score is within 0-100 (inclusive)&quot;);
 }
+
+// Clamp — keep a value inside inclusive bounds
+int volume = 130.Clamp(0, 100); // 100
+
+// Min / Max — the smallest or largest of several values
+int fastest = 42.Min(37, 51); // 37
 </code></pre>
 <h2 id="examples">Examples</h2>
 <h3 id="validating-user-input">Validating user input</h3>
-<pre><code class="lang-csharp">int age = GetUserAge();
+<pre><code class="lang-csharp">int age = 34;
 
 if (!age.IsInRange(0, 120))
 {
@@ -167,6 +173,7 @@ if (employee.IsInRange(minSalary, maxSalary))
 }
 </code></pre>
 <h2 id="quick-reference">Quick Reference</h2>
+<h3 id="range-checks">Range checks</h3>
 <table>
 <thead>
 <tr>
@@ -208,6 +215,70 @@ if (employee.IsInRange(minSalary, maxSalary))
 </tr>
 </tbody>
 </table>
+<h3 id="comparisons">Comparisons</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Comparison</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IsGreaterThan</code></td>
+<td><code>&gt;</code></td>
+<td><code>5.IsGreaterThan(5)</code> → <code>false</code></td>
+</tr>
+<tr>
+<td><code>IsGreaterThanOrEqualTo</code></td>
+<td><code>&gt;=</code></td>
+<td><code>5.IsGreaterThanOrEqualTo(5)</code> → <code>true</code></td>
+</tr>
+<tr>
+<td><code>IsLessThan</code></td>
+<td><code>&lt;</code></td>
+<td><code>5.IsLessThan(5)</code> → <code>false</code></td>
+</tr>
+<tr>
+<td><code>IsLessThanOrEqualTo</code></td>
+<td><code>&lt;=</code></td>
+<td><code>5.IsLessThanOrEqualTo(5)</code> → <code>true</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="picking-a-value">Picking a value</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Returns</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Clamp(min, max)</code></td>
+<td>The value, or the bound it lies outside of</td>
+<td><code>15.Clamp(1, 10)</code> → <code>10</code></td>
+</tr>
+<tr>
+<td><code>Min(...)</code></td>
+<td>The smallest of two values, several values or a sequence</td>
+<td><code>7.Min(3, 9, 5)</code> → <code>3</code></td>
+</tr>
+<tr>
+<td><code>Max(...)</code></td>
+<td>The largest of two values, several values or a sequence</td>
+<td><code>7.Max(3, 9, 5)</code> → <code>9</code></td>
+</tr>
+<tr>
+<td><code>NearestTo(...)</code></td>
+<td>The candidate at the smallest distance, which you supply</td>
+<td><code>5.NearestTo((a, b) =&gt; Math.Abs(a - b), 1, 3, 8)</code> → <code>3</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="next-steps">Next Steps</h2>
 <ul>
 <li>Explore the <a href="https://chris-wolfgang.github.io/IComparable-Extensions/versions/latest/api/Wolfgang.Extensions.IComparable.html">API Reference</a> for detailed documentation</li>
@@ -218,7 +289,9 @@ if (employee.IsInRange(minSalary, maxSalary))
 <h3 id="method-not-available-on-intellisense">Method not available on IntelliSense</h3>
 <p>Ensure the <code>using Wolfgang.Extensions.IComparable;</code> directive is present and that the type you're calling the extension on implements <code>IComparable&lt;T&gt;</code> (most BCL types do).</p>
 <h3 id="null-arguments">Null arguments</h3>
-<p><code>IsBetween</code> / <code>IsInRange</code> throw <code>ArgumentNullException</code> when the value itself is null, and <code>IsInRange</code> throws <code>ArgumentOutOfRangeException</code> for a <code>RangeBounds</code> value other than the four defined ones. Null bounds are passed through to <code>T.CompareTo</code>, which for <code>string</code> returns <code>+1</code> against null — so the inclusive lower-bound check passes against a null lower bound while the upper-bound check fails against a null upper bound.</p>
+<p>Every method throws <code>ArgumentNullException</code> when the value itself is null, and <code>IsInRange</code> throws <code>ArgumentOutOfRangeException</code> for a <code>RangeBounds</code> value other than the four defined ones.</p>
+<p>For <code>IsBetween</code> and <code>IsInRange</code>, null bounds are passed through to <code>T.CompareTo</code>, which for <code>string</code> returns <code>+1</code> against null — so the inclusive lower-bound check passes against a null lower bound while the upper-bound check fails against a null upper bound. The four comparison methods pass a null <code>other</code> through in the same way.</p>
+<p><code>Min</code>, <code>Max</code> and <code>NearestTo</code> ignore null candidates. A null sequence of candidates, or a null distance function, throws <code>ArgumentNullException</code>.</p>
 <h2 id="additional-resources">Additional Resources</h2>
 <ul>
 <li><a href="https://github.com/Chris-Wolfgang/IComparable-Extensions">GitHub Repository</a></li>
@@ -229,7 +302,7 @@ if (employee.IsInRange(minSalary, maxSalary))
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/docfx_project/docs/getting-started.md/#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.1/docfx_project/docs/getting-started.md/#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>

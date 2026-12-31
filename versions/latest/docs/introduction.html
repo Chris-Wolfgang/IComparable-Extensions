@@ -16,7 +16,7 @@
       <meta name="docfx:rel" content="../">
       
       
-      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/docfx_project/docs/introduction.md/#L1">
+      <meta name="docfx:docurl" content="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.1/docfx_project/docs/introduction.md/#L1">
       <meta name="loc:inThisArticle" content="In this article">
       <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
       <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
@@ -81,10 +81,12 @@
 
 <p>Welcome to Wolfgang.Extensions.IComparable!</p>
 <h2 id="overview">Overview</h2>
-<p><strong>Wolfgang.Extensions.IComparable</strong> is a lightweight .NET library that provides extension methods for types implementing the <code>IComparable&lt;T&gt;</code> interface. It simplifies common comparison operations, making range checks read the way you'd say them — <code>value.IsBetween(low, high)</code> instead of <code>value.CompareTo(low) &gt; 0 &amp;&amp; value.CompareTo(high) &lt; 0</code>.</p>
+<p><strong>Wolfgang.Extensions.IComparable</strong> is a lightweight .NET library that provides extension methods for types implementing the <code>IComparable&lt;T&gt;</code> interface. It simplifies common comparison operations, making range checks read the way you'd say them — <code>value.IsBetween(low, high)</code> instead of <code>value.CompareTo(low) &gt; 0 &amp;&amp; value.CompareTo(high) &lt; 0</code>. It also brings <code>Clamp</code>, <code>Min</code>, <code>Max</code> and <code>NearestTo</code> to every comparable type.</p>
 <h2 id="why-use-this-library">Why Use This Library?</h2>
 <p>Without the library, range checks are verbose and easy to get wrong:</p>
-<pre><code class="lang-csharp">// Without Wolfgang.Extensions.IComparable
+<pre><code class="lang-csharp">int value = 5, min = 1, max = 10;
+
+// Without Wolfgang.Extensions.IComparable
 if (value.CompareTo(min) &gt;= 0 &amp;&amp; value.CompareTo(max) &lt;= 0)
 {
     // Value is in range
@@ -101,6 +103,10 @@ if (value.IsInRange(min, max))
 <li><strong><code>IsBetween</code></strong> — strict (exclusive) range check: <code>value &gt; lower &amp;&amp; value &lt; upper</code></li>
 <li><strong><code>IsInRange</code></strong> — inclusive range check: <code>value &gt;= lower &amp;&amp; value &lt;= upper</code></li>
 <li><strong><code>IsInRange(lower, upper, bounds)</code></strong> — the bounds' treatment as a <code>RangeBounds</code> argument, for half-open ranges such as <code>lower &lt;= value &lt; upper</code></li>
+<li><strong><code>IsGreaterThan</code>, <code>IsGreaterThanOrEqualTo</code>, <code>IsLessThan</code>, <code>IsLessThanOrEqualTo</code></strong> — single comparisons without reading the sign of <code>CompareTo</code></li>
+<li><strong><code>Clamp</code></strong> — constrains a value to an inclusive range, like <code>Math.Clamp</code> but for any <code>IComparable&lt;T&gt;</code></li>
+<li><strong><code>Min</code> / <code>Max</code></strong> — the smallest or largest of two values, several values or a sequence</li>
+<li><strong><code>NearestTo</code></strong> — the candidate closest to a value, using a distance you supply</li>
 <li><strong>Type-safe</strong> — works with any type that implements <code>IComparable&lt;T&gt;</code></li>
 <li><strong>No package dependencies</strong> — the package references nothing at run time</li>
 <li><strong>Multi-target</strong> — runs on .NET Framework 4.6.2+, .NET Standard 2.0+, and .NET 8.0+</li>
@@ -115,6 +121,45 @@ bool result = value.IsBetween(1, 10); // true — 5 &gt; 1 AND 5 &lt; 10
 <p>Determines if a value is <strong>within the range</strong> of two bounds (inclusive):</p>
 <pre><code class="lang-csharp">int value = 5;
 bool result = value.IsInRange(5, 10); // true — 5 &gt;= 5 AND 5 &lt;= 10
+</code></pre>
+<p>Pass a <code>RangeBounds</code> value to say which bounds are in the range:</p>
+<pre><code class="lang-csharp">var start = new DateTime(2026, 4, 1);
+var end = new DateTime(2026, 7, 1);
+
+bool first = start.IsInRange(start, end, RangeBounds.ExcludeUpper); // true — the start is in the range
+bool last = end.IsInRange(start, end, RangeBounds.ExcludeUpper);    // false — the end is not
+</code></pre>
+<h3 id="isgreaterthan-isgreaterthanorequalto-islessthan-islessthanorequalto">IsGreaterThan, IsGreaterThanOrEqualTo, IsLessThan, IsLessThanOrEqualTo</h3>
+<p>Compare a value with <strong>one other value</strong>:</p>
+<pre><code class="lang-csharp">var installed = new Version(2, 1);
+bool newer = installed.IsGreaterThan(new Version(2, 0));              // true
+bool supported = installed.IsGreaterThanOrEqualTo(new Version(2, 1)); // true — equal counts
+bool outdated = installed.IsLessThan(new Version(2, 1));              // false — equal is not less
+bool notNewer = installed.IsLessThanOrEqualTo(new Version(2, 1));     // true — equal counts
+</code></pre>
+<h3 id="clamp">Clamp</h3>
+<p>Returns the value <strong>constrained to an inclusive range</strong>. It throws <code>ArgumentException</code> when the minimum is greater than the maximum:</p>
+<pre><code class="lang-csharp">int high = 15.Clamp(1, 10); // 10
+int low = 0.Clamp(1, 10);   // 1
+int same = 5.Clamp(1, 10);  // 5
+</code></pre>
+<h3 id="min-and-max">Min and Max</h3>
+<p>Return the <strong>smallest</strong> or <strong>largest</strong> of two values, several values or a sequence. Null candidates are ignored, ties return the earliest value, and an empty sequence throws <code>ArgumentException</code>:</p>
+<pre><code class="lang-csharp">var deadline = new DateTime(2026, 9, 30);
+DateTime capped = deadline.Min(new DateTime(2026, 6, 30)); // 2026-06-30
+
+int highest = 7.Max(3, 9, 5); // 9
+
+var readings = new List&lt;int&gt; { 12, 4, 30 };
+int lowest = 10.Min(readings); // 4
+</code></pre>
+<h3 id="nearestto">NearestTo</h3>
+<p>Returns the <strong>candidate closest to the value</strong>. <code>IComparable&lt;T&gt;</code> orders values but does not say how far apart they are, so you supply the distance. Null candidates are ignored, ties return the earliest candidate, and <code>ArgumentException</code> is thrown when there is no candidate to return:</p>
+<pre><code class="lang-csharp">int snapped = 5.NearestTo((a, b) =&gt; Math.Abs(a - b), 1, 3, 8, 12); // 3
+
+var milestones = new List&lt;DateTime&gt; { new DateTime(2026, 1, 15), new DateTime(2026, 3, 1) };
+var target = new DateTime(2026, 3, 15);
+DateTime nearest = target.NearestTo(milestones, (a, b) =&gt; (a - b).Duration()); // 2026-03-01
 </code></pre>
 <h2 id="supported-types">Supported Types</h2>
 <p>Any type implementing <code>IComparable&lt;T&gt;</code> works, including:</p>
@@ -136,7 +181,7 @@ bool result = value.IsInRange(5, 10); // true — 5 &gt;= 5 AND 5 &lt;= 10
 </article>
 
         <div class="contribution d-print-none">
-          <a href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.0/docfx_project/docs/introduction.md/#L1" class="edit-link">Edit this page</a>
+          <a href="https://github.com/Chris-Wolfgang/IComparable-Extensions/blob/v1.2.1/docfx_project/docs/introduction.md/#L1" class="edit-link">Edit this page</a>
         </div>
 
         <div class="next-article d-print-none border-top" id="nextArticle"></div>
