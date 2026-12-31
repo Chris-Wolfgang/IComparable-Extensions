@@ -2,8 +2,8 @@
 #
 # Nightly: every open code-scanning, secret-scanning, and Dependabot alert becomes one
 # issue (label `security`); the issue is closed when the alert closes; push-protection
-# bypasses get their own issue. Mondays (or on demand): a summary issue of alerts open
-# longer than 7 days. Logic lives in scripts/security-alerts.ps1 so it can be run locally.
+# bypasses get their own issue. A run that finds no open alert opens nothing. Logic lives
+# in scripts/security-alerts.ps1 so it can be run locally.
 #
 # Tokens: GITHUB_TOKEN reads code-scanning alerts and does all issue writes. It CANNOT read
 # secret-scanning alerts (even with security-events: read), and Dependabot readability varies
@@ -27,10 +27,6 @@ on:
     inputs:
       dry_run:
         description: 'Print actions without creating or closing anything'
-        type: boolean
-        default: false
-      weekly_summary:
-        description: 'Also produce the "open longer than 7 days" summary'
         type: boolean
         default: false
 
@@ -69,12 +65,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SECURITY_ALERTS_TOKEN: ${{ secrets.SECURITY_ALERTS_TOKEN }}
           DRY_RUN: ${{ inputs.dry_run == true && '1' || '' }}
-          FORCE_SUMMARY: ${{ inputs.weekly_summary == true && '1' || '' }}
         run: |
           $flags = @()
           if ($env:DRY_RUN) { $flags += '-DryRun' }
-          # Weekly summary on Mondays (UTC) or when requested.
-          if ($env:FORCE_SUMMARY -or (Get-Date).ToUniversalTime().DayOfWeek -eq 'Monday') { $flags += '-WeeklySummary' }
           pwsh ./scripts/security-alerts.ps1 -Repository $env:GITHUB_REPOSITORY @flags
 
   autofix:
