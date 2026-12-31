@@ -77,6 +77,12 @@ public static partial class IComparableExtensions
         params T?[]? others
     ) where T : IComparable<T>
     {
+        // Stryker disable once Statement,Block : the two-value Min overload called below throws the same ArgumentNullException for value, so removing this throw is not observable.
+        if (value is null)
+        {
+            throw new ArgumentNullException(nameof(value));
+        }
+
         var result = value.Min(other);
 
         if (others is null)
@@ -229,6 +235,12 @@ public static partial class IComparableExtensions
         params T?[]? others
     ) where T : IComparable<T>
     {
+        // Stryker disable once Statement,Block : the two-value Max overload called below throws the same ArgumentNullException for value, so removing this throw is not observable.
+        if (value is null)
+        {
+            throw new ArgumentNullException(nameof(value));
+        }
+
         var result = value.Max(other);
 
         if (others is null)
