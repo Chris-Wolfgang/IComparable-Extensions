@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-31
+
+### Fixed
+
+- `Min` and `Max` now accept nullable candidates (`params T?[]` and `IEnumerable<T?>`), so passing a `string?` variable or a `List<string?>` no longer produces nullable warnings; `null` candidates were already ignored. (#593)
+- `NearestTo` now throws `InvalidOperationException` when the distance function returns `null`, instead of a `NullReferenceException` or a wrong result, and its documentation says that a `NaN` distance orders first. (#595)
+- A lone trailing `null` argument to `Min`, `Max` or `NearestTo` (which C# binds to the `params` array itself) is now treated as no further candidates instead of throwing `ArgumentNullException`. (#594)
+
+### Documentation
+
+- The `Clamp` documentation now says what a `null` bound does: a `null` minimum sets no lower limit, and when both bounds are `null` the result is `null`. (#591)
+- The NuGet package description and tags, the README and the documentation site now cover every method: the comparison methods, `Clamp`, `Min`, `Max` and `NearestTo` as well as `IsBetween` and `IsInRange`. The README also lists .NET 11 as a supported framework and says how each method treats `null` arguments. (#576)
+
+### Internal
+
+- `PackageValidationBaselineVersion` advances to 1.2.0 now that the release is on the NuGet CDN, so the next release validates its API surface against what actually shipped. (#519)
+- The `params` overloads of `Min` and `Max` now check `value` for `null` themselves instead of relying on the two-value overload they call. The exception thrown is unchanged. (#608)
+
 ## [1.2.0] - 2026-12-07
 
 ### Added
@@ -211,7 +229,8 @@ Initial release (#1, #4).
 - Both work for any `T : IComparable<T>` and target `net462`,
   `netstandard2.0`, `net8.0` and `net10.0`.
 
-[Unreleased]: https://github.com/Chris-Wolfgang/IComparable-Extensions/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/Chris-Wolfgang/IComparable-Extensions/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/Chris-Wolfgang/IComparable-Extensions/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Chris-Wolfgang/IComparable-Extensions/compare/v1.1.2...v1.2.0
 [1.1.2]: https://github.com/Chris-Wolfgang/IComparable-Extensions/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/Chris-Wolfgang/IComparable-Extensions/compare/v1.1.0...v1.1.1
