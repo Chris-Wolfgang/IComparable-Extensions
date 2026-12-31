@@ -55,12 +55,13 @@ public static partial class IComparableExtensions
     /// <typeparam name="T">The type of the values being compared.</typeparam>
     /// <param name="value">The first value.</param>
     /// <param name="other">The second value.</param>
-    /// <param name="others">Any further values.</param>
+    /// <param name="others">Any further values. A <see langword="null"/> array, which is what a
+    /// lone trailing <see langword="null"/> argument binds to, means no further values.</param>
     /// <returns>
     /// The smallest of the values.
     /// </returns>
     /// <exception cref="ArgumentNullException">
-    /// <paramref name="value"/> or <paramref name="others"/> is <see langword="null"/>.
+    /// <paramref name="value"/> is <see langword="null"/>.
     /// </exception>
     /// <example>
     /// <code>
@@ -73,14 +74,21 @@ public static partial class IComparableExtensions
     (
         this T value,
         T? other,
-        params T[] others
+        params T?[]? others
     ) where T : IComparable<T>
     {
+        // Stryker disable once Statement,Block : the two-value Min overload called below throws the same ArgumentNullException for value, so removing this throw is not observable.
+        if (value is null)
+        {
+            throw new ArgumentNullException(nameof(value));
+        }
+
         var result = value.Min(other);
 
         if (others is null)
         {
-            throw new ArgumentNullException(nameof(others));
+            // A lone trailing null binds to the params array itself, not to an element of it.
+            return result;
         }
 
         foreach (var item in others)
@@ -122,7 +130,7 @@ public static partial class IComparableExtensions
     public static T Min<T>
     (
         this T value,
-        IEnumerable<T> others
+        IEnumerable<T?> others
     ) where T : IComparable<T>
     {
         if (value is null)
@@ -205,12 +213,13 @@ public static partial class IComparableExtensions
     /// <typeparam name="T">The type of the values being compared.</typeparam>
     /// <param name="value">The first value.</param>
     /// <param name="other">The second value.</param>
-    /// <param name="others">Any further values.</param>
+    /// <param name="others">Any further values. A <see langword="null"/> array, which is what a
+    /// lone trailing <see langword="null"/> argument binds to, means no further values.</param>
     /// <returns>
     /// The largest of the values.
     /// </returns>
     /// <exception cref="ArgumentNullException">
-    /// <paramref name="value"/> or <paramref name="others"/> is <see langword="null"/>.
+    /// <paramref name="value"/> is <see langword="null"/>.
     /// </exception>
     /// <example>
     /// <code>
@@ -223,14 +232,21 @@ public static partial class IComparableExtensions
     (
         this T value,
         T? other,
-        params T[] others
+        params T?[]? others
     ) where T : IComparable<T>
     {
+        // Stryker disable once Statement,Block : the two-value Max overload called below throws the same ArgumentNullException for value, so removing this throw is not observable.
+        if (value is null)
+        {
+            throw new ArgumentNullException(nameof(value));
+        }
+
         var result = value.Max(other);
 
         if (others is null)
         {
-            throw new ArgumentNullException(nameof(others));
+            // A lone trailing null binds to the params array itself, not to an element of it.
+            return result;
         }
 
         foreach (var item in others)
@@ -272,7 +288,7 @@ public static partial class IComparableExtensions
     public static T Max<T>
     (
         this T value,
-        IEnumerable<T> others
+        IEnumerable<T?> others
     ) where T : IComparable<T>
     {
         if (value is null)

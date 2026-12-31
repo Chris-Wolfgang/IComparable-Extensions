@@ -5,8 +5,9 @@ namespace Wolfgang.Extensions.IComparable.Tests.DocExamples;
 /// <summary>
 /// Exercises the paths of the doc-example harness that a green
 /// <see cref="DocExampleRotTests"/> run never reaches on its own: the
-/// "src project not found" failure and the xunit serialization round-trip
-/// that a discovery/execution split relies on.
+/// "src project not found" failure, the one-line <c>&lt;code&gt;</c> failure, the Markdown
+/// extraction and its compile failure, and the xunit serialization round-trip that a
+/// discovery/execution split relies on.
 /// </summary>
 public sealed class DocExampleInfrastructureTests
 {
@@ -24,6 +25,62 @@ public sealed class DocExampleInfrastructureTests
         );
 
         Assert.Contains(startDirectory, exception.Message, StringComparison.Ordinal);
+    }
+
+
+
+    [Theory]
+    [InlineData("/// <example>", "/// <code>int x = 1;</code>", "/// </example>")]
+    [InlineData("/// <summary>One line.</summary>", "/// <example><code>int x = 1;</code></example>", "public int X;")]
+    public void A_code_element_that_opens_and_closes_on_one_line_fails_the_extraction(params string[] lines)
+    {
+        var exception = Assert.Throws<InvalidDataException>
+        (
+            () => DocExampleSource.ExtractFromLines("Sample.cs", lines).ToArray()
+        );
+
+        Assert.Contains("Sample.cs:2", exception.Message, StringComparison.Ordinal);
+    }
+
+
+
+    [Fact]
+    public void Only_csharp_fences_are_extracted_from_a_Markdown_page()
+    {
+        string[] lines =
+        {
+            "# Page",
+            "```bash",
+            "dotnet add package Example",
+            "```",
+            "Text.",
+            "```csharp",
+            "int x = 1;",
+            "```",
+        };
+
+        var sample = Assert.Single(MarkdownSampleSource.ExtractFromLines("Page.md", lines));
+
+        Assert.Equal
+        (
+            ("Page.md", 7, "int x = 1;"),
+            (sample.File, sample.Line, sample.Code.Trim())
+        );
+    }
+
+
+
+    [Fact]
+    public void A_Markdown_sample_that_calls_a_member_the_library_does_not_have_fails_to_compile()
+    {
+        var sample = new DocExample("Page.md", 7, "bool gone = 5.IsNoLongerHere(1, 10);");
+
+        var errors = DocExampleCompiler
+            .CompileScript(sample)
+            .Where(diagnostic => diagnostic.Severity == Microsoft.CodeAnalysis.DiagnosticSeverity.Error)
+            .Select(diagnostic => diagnostic.ToString());
+
+        Assert.Contains(errors, error => error.StartsWith("Page.md(7,", StringComparison.Ordinal));
     }
 
 

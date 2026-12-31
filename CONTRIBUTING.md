@@ -84,7 +84,7 @@ All code is analyzed by these tools during build:
 
 5. **Microsoft.CodeAnalysis.BannedApiAnalyzers**
    - Blocks usage of APIs listed in `BannedSymbols.txt`
-   - Enforces async-first patterns (see below)
+   - See [Banned APIs](#banned-apis) below
 
 6. **Meziantou.Analyzer**
    - Comprehensive code quality checks
@@ -106,60 +106,19 @@ All code is analyzed by these tools during build:
      condition — only fires for src projects that have committed
      baseline files
 
-### Async-First Enforcement
+### Banned APIs
 
-This library **prohibits synchronous blocking calls** via `BannedSymbols.txt`. The following APIs are **banned**:
+`BannedSymbols.txt` lists APIs that must not be used, and the reason or the replacement for each. Using
+one under `src/` is a build error (`RS0030`); tests, benchmarks and examples may use them. The list covers:
 
-#### ❌ Blocking Async Operations
-```csharp
-// Banned - blocks threads
-task.Wait();
-task.Result;
-Task.WaitAll(tasks);
+- **Blocking on tasks and threads:** `Task.Wait`, `Task.Result`, `Task.WaitAll`, `Thread.Sleep`
+- **Synchronous I/O:** `File.ReadAllText`, `Stream.Read`, `Console.ReadLine`
+- **Obsolete or insecure APIs:** `WebClient`, `BinaryFormatter`
+- **`DateTime.Now`:** use `DateTimeOffset.UtcNow`
 
-// Required - truly async
-await task;
-await Task.WhenAll(tasks);
-```
-
-#### ❌ Synchronous I/O
-```csharp
-// Banned
-File.ReadAllText(path);
-stream.Read(buffer, 0, count);
-File.WriteAllText(path, contents);
-
-// Required
-await File.ReadAllTextAsync(path);
-await stream.ReadAsync(buffer, 0, count);
-await File.WriteAllTextAsync(path, contents);
-```
-
-#### ❌ Thread Blocking
-```csharp
-// Banned
-Thread.Sleep(1000);
-Console.ReadLine();
-
-// Required
-await Task.Delay(1000);
-// Avoid blocking console reads in async code
-```
-
-#### ❌ Obsolete/Insecure APIs
-```csharp
-// Banned
-var client = new WebClient();
-var formatter = new BinaryFormatter();
-var now = DateTime.Now; // Use DateTimeOffset
-
-// Required
-var client = new HttpClient();
-// Use System.Text.Json.JsonSerializer
-var now = DateTimeOffset.UtcNow;
-```
-
-**Why?** This ensures all code is **truly asynchronous** and **non-blocking**, providing optimal performance in async contexts.
+The list is shared with other repositories, and most of it does not come up here. This library is
+synchronous: its methods compare values in memory and do no I/O, so it has no `async` members and a new
+comparison method should not be one.
 
 ---
 
@@ -236,8 +195,7 @@ View the complete configuration in [.editorconfig](.editorconfig).
 - Add relevant tests for new features or bug fixes.
 - Document any public APIs with XML documentation comments.
 - Ensure all analyzer warnings are addressed (they're treated as errors in Release builds).
-- Use async/await patterns - no blocking calls allowed.
-- Include `CancellationToken` parameters in async methods where appropriate.
+- Keep the public methods synchronous, and do not use the [banned APIs](#banned-apis).
 
 ---
 
@@ -248,6 +206,24 @@ View the complete configuration in [.editorconfig](.editorconfig).
 - Reference related issues in your pull request description.
 - Keep changes focused and atomic - one feature/fix per PR.
 - Update documentation if you change public APIs.
+- Add a [changelog fragment](#changelog-fragment) if you change anything under `src/`.
+- Put [protected configuration files](#protected-configuration-files) in a pull request of their own.
+
+### Changelog fragment
+
+Do not edit `CHANGELOG.md`. A pull request that changes `src/` adds one file under `changelog/unreleased/`
+with a `type:` line and a sentence for the user of the package. The `Changelog Fragment Check` fails without
+it, unless a maintainer adds the `no-changelog` label for a change with no user-visible effect. See
+[changelog/unreleased/README.md](changelog/unreleased/README.md) for the format and the types.
+
+### Protected configuration files
+
+Some files decide what CI checks: the workflows, the analyzer and code-style settings, the shared build
+properties and banned-API list, the coverage, license and secret-scan settings, the pinned tool versions,
+and the scripts that the CI gates run. The `Protected Files Guard` fails a pull request that changes any of
+them together with anything else, so split those changes into their own pull request, which a maintainer
+reviews on its own. If your code needs the configuration change, that pull request goes first. See
+[docs/WORKFLOW_SECURITY.md](docs/WORKFLOW_SECURITY.md) for the exact list and the reasons.
 
 ---
 

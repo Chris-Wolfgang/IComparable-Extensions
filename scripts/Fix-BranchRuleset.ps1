@@ -39,6 +39,8 @@
 
 .NOTES
     Requires: GitHub CLI (gh) authenticated with admin permissions
+    Requires: Setup-BranchRuleset.ps1 in the same folder. It deletes itself after a successful
+    first run; restore it from scripts/ in Chris-Wolfgang/repo-template.
     Install gh: https://cli.github.com/
 #>
 
@@ -54,6 +56,15 @@ param(
     [Parameter()]
     [switch]$RequireLinearHistory
 )
+
+# The replacement ruleset is created by Setup-BranchRuleset.ps1, which deletes itself after its
+# first successful run. Check for it before anything else: without it the script can do nothing,
+# so there is no point in querying GitHub or asking the user to confirm a plan.
+$setupScript = Join-Path $PSScriptRoot "Setup-BranchRuleset.ps1"
+if (-not (Test-Path -LiteralPath $setupScript)) {
+    Write-Host "Setup-BranchRuleset.ps1 not found next to this script; nothing was changed. It deletes itself after a successful first run: restore it from scripts/Setup-BranchRuleset.ps1 in Chris-Wolfgang/repo-template, or create the ruleset manually in the repository's settings under Rules." -ForegroundColor Yellow
+    exit 1
+}
 
 # Check if gh CLI is installed
 try {
@@ -246,15 +257,6 @@ function Invoke-RulesetUpdate {
     } finally {
         if (Test-Path $tempFile) { Remove-Item $tempFile -Force }
     }
-}
-
-# The replacement is created by Setup-BranchRuleset.ps1; make sure it is there BEFORE the
-# old ruleset is renamed aside, so a missing script never leaves a '(replacing)' ruleset behind.
-$setupScript = Join-Path $PSScriptRoot "Setup-BranchRuleset.ps1"
-if (-not (Test-Path $setupScript)) {
-    Write-Host "Setup-BranchRuleset.ps1 not found next to this script; nothing was changed. Restore it (it is deleted after a successful first run) or create the ruleset manually." -ForegroundColor Yellow
-    Write-Host "View rulesets at: https://github.com/$Repository/settings/rules" -ForegroundColor Cyan
-    exit 1
 }
 
 # Undo the rename if anything after it fails, so main is never left with an oddly named

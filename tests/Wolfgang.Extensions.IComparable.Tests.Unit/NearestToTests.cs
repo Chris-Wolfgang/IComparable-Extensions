@@ -131,6 +131,50 @@ public class NearestToTests
 
 
     [Fact]
+    public void NearestTo_when_the_params_array_is_null_throws_ArgumentException_like_an_empty_one()
+    {
+        var exception = Assert.Throws<ArgumentException>(() => 5.NearestTo(IntDistance, null));
+
+        Assert.Equal("candidates", exception.ParamName);
+    }
+
+
+
+    [Fact]
+    public void NearestTo_when_the_distance_of_the_first_candidate_is_null_throws_InvalidOperationException()
+    {
+        var exception = Assert.Throws<InvalidOperationException>
+        (
+            () => "b".NearestTo(new[] { "far", "bb" }, (_, candidate) => candidate.Length > 2 ? null! : "1")
+        );
+
+        Assert.StartsWith("The distance function returned null.", exception.Message, StringComparison.Ordinal);
+    }
+
+
+
+    [Fact]
+    public void NearestTo_when_the_distance_of_a_later_candidate_is_null_throws_InvalidOperationException()
+    {
+        Assert.Throws<InvalidOperationException>
+        (
+            () => "b".NearestTo(new[] { "bb", "far" }, (_, candidate) => candidate.Length > 2 ? null! : "1")
+        );
+    }
+
+
+
+    [Fact]
+    public void NearestTo_when_a_distance_is_NaN_returns_that_candidate_because_NaN_orders_first()
+    {
+        var nearest = 5.0.NearestTo((a, b) => Math.Abs(a - b), 4.9, double.NaN);
+
+        Assert.True(double.IsNaN(nearest));
+    }
+
+
+
+    [Fact]
     public void NearestTo_when_candidates_is_null_throws_ArgumentNullException()
     {
         var exception = Assert.Throws<ArgumentNullException>(() => 5.NearestTo(null!, IntDistance));
