@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798751814623,
+  "lastUpdate": 1798755012163,
   "repoUrl": "https://github.com/Chris-Wolfgang/IComparable-Extensions",
   "entries": {
     "BenchmarkDotNet": [
@@ -3000,6 +3000,126 @@ window.BENCHMARK_DATA = {
             "value": 39.15473473072052,
             "unit": "ns",
             "range": "± 0.2184837059835267"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "distinct": true,
+          "id": "301a729560ad05e9557c0c8d84d35c6abeca8859",
+          "message": "release: v1.2.1\n\nPatch release: three fixes to Min, Max and NearestTo (nullable candidates\naccepted, a null params array treated as no further candidates, a null\ndistance reported as InvalidOperationException), documentation for every\nmethod, and CI and test hardening. No new public API. Sets <Version> to 1.2.1,\nfolds PublicAPI.Unshipped.txt into PublicAPI.Shipped.txt and assembles the\nseven changelog fragments into CHANGELOG.md.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T17:05:24-05:00",
+          "tree_id": "ce9f4fc78b88f6885b5e6b4ae820be6559e83305",
+          "url": "https://github.com/Chris-Wolfgang/IComparable-Extensions/commit/301a729560ad05e9557c0c8d84d35c6abeca8859"
+        },
+        "date": 1798755010051,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_Int_Inside",
+            "value": 0.2772713229060173,
+            "unit": "ns",
+            "range": "± 0.007959106125994427"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_Int_Inside",
+            "value": 1.0224367479483287,
+            "unit": "ns",
+            "range": "± 0.02074346423629194"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_Int_AtLower",
+            "value": 0.28365285384158295,
+            "unit": "ns",
+            "range": "± 0.0019003728904219465"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_Int_AtLower",
+            "value": 0.8506185511747996,
+            "unit": "ns",
+            "range": "± 0.02541496549799391"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_String_Inside",
+            "value": 59.559959411621094,
+            "unit": "ns",
+            "range": "± 0.04612739279606512"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_String_Inside",
+            "value": 60.96961337327957,
+            "unit": "ns",
+            "range": "± 0.12130373403671012"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_String_AtLower",
+            "value": 1.5423488567272823,
+            "unit": "ns",
+            "range": "± 0.0019934149719925283"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_String_AtLower",
+            "value": 3.7489180540045104,
+            "unit": "ns",
+            "range": "± 0.021294567334205285"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_Int_Inside",
+            "value": 0.008118350058794022,
+            "unit": "ns",
+            "range": "± 0.0011690037310573915"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_Int_Inside",
+            "value": 1.0228146178026993,
+            "unit": "ns",
+            "range": "± 0.016167678167798447"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_Int_AtLower",
+            "value": 0.011581885317961374,
+            "unit": "ns",
+            "range": "± 0.010259408303289879"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_Int_AtLower",
+            "value": 1.031258715937535,
+            "unit": "ns",
+            "range": "± 0.03802128919561653"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_String_Inside",
+            "value": 59.43145247300466,
+            "unit": "ns",
+            "range": "± 0.4715125982126619"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_String_Inside",
+            "value": 61.09301835298538,
+            "unit": "ns",
+            "range": "± 0.34621250386449554"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_String_AtLower",
+            "value": 33.72038930654526,
+            "unit": "ns",
+            "range": "± 0.19381100688544145"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_String_AtLower",
+            "value": 35.18546788891157,
+            "unit": "ns",
+            "range": "± 0.054512591040742284"
           }
         ]
       }
