@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798165185155,
+  "lastUpdate": 1798751814623,
   "repoUrl": "https://github.com/Chris-Wolfgang/IComparable-Extensions",
   "entries": {
     "BenchmarkDotNet": [
@@ -2880,6 +2880,126 @@ window.BENCHMARK_DATA = {
             "value": 34.58962124586105,
             "unit": "ns",
             "range": "± 0.09495169234327072"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "committer": {
+            "email": "210299580+Chris-Wolfgang@users.noreply.github.com",
+            "name": "Chris Wolfgang",
+            "username": "Chris-Wolfgang"
+          },
+          "distinct": true,
+          "id": "7f0a13180a10b09ed51dd89fb449ae8b4e464fcc",
+          "message": "ci(security-alerts): stop producing the weekly summary issue (#605)\n\nEvery open alert already has its own issue, opened when the alert appears and\nclosed when it closes. The Monday summary of alerts older than 7 days repeated\nthose issues in one more issue that was commented on every week. The workflow\nno longer asks the script for it; the script's summary code is removed in the\nnext PR.\n\nRefs #306\n\nCo-authored-by: Claude Fable 5.2 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T16:11:58-05:00",
+          "tree_id": "260a13b8ce99e570e73a77dd3140c6e930a6c446",
+          "url": "https://github.com/Chris-Wolfgang/IComparable-Extensions/commit/7f0a13180a10b09ed51dd89fb449ae8b4e464fcc"
+        },
+        "date": 1798751812177,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_Int_Inside",
+            "value": 0.5858625459174315,
+            "unit": "ns",
+            "range": "± 0.008967198563940258"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_Int_Inside",
+            "value": 1.7559144323070843,
+            "unit": "ns",
+            "range": "± 0.022539307016488565"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_Int_AtLower",
+            "value": 0.29535258437196416,
+            "unit": "ns",
+            "range": "± 0.005558812250993087"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_Int_AtLower",
+            "value": 1.490244439492623,
+            "unit": "ns",
+            "range": "± 0.007342381450848211"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_String_Inside",
+            "value": 66.50254476070404,
+            "unit": "ns",
+            "range": "± 0.3584558539821982"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_String_Inside",
+            "value": 67.46575860182445,
+            "unit": "ns",
+            "range": "± 0.4406934898057247"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.Manual_String_AtLower",
+            "value": 1.0574849247932434,
+            "unit": "ns",
+            "range": "± 0.00879925967157966"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsBetweenBenchmarks.IsBetween_String_AtLower",
+            "value": 4.3001158609986305,
+            "unit": "ns",
+            "range": "± 0.0045544568874550375"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_Int_Inside",
+            "value": 0.29145600150028866,
+            "unit": "ns",
+            "range": "± 0.0009600892103340691"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_Int_Inside",
+            "value": 1.4880479996403058,
+            "unit": "ns",
+            "range": "± 0.011921614703126963"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_Int_AtLower",
+            "value": 0.30573004360000294,
+            "unit": "ns",
+            "range": "± 0.013423113784841826"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_Int_AtLower",
+            "value": 1.4787228430310886,
+            "unit": "ns",
+            "range": "± 0.0029017279767901915"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_String_Inside",
+            "value": 64.27663944164912,
+            "unit": "ns",
+            "range": "± 0.638622152179542"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_String_Inside",
+            "value": 66.40503386656444,
+            "unit": "ns",
+            "range": "± 0.2615473696848733"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.Manual_String_AtLower",
+            "value": 34.696683963139854,
+            "unit": "ns",
+            "range": "± 0.0822378719357639"
+          },
+          {
+            "name": "Wolfgang.Extensions.IComparable.Benchmarks.IsInRangeBenchmarks.IsInRange_String_AtLower",
+            "value": 39.15473473072052,
+            "unit": "ns",
+            "range": "± 0.2184837059835267"
           }
         ]
       }
