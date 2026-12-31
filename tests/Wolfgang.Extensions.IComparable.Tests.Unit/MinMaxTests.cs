@@ -266,6 +266,30 @@ public class MinMaxTests
 
 
     [Fact]
+    public void Min_with_further_values_when_value_is_null_throws_ArgumentNullException()
+    {
+        string? value = null;
+
+        var exception = Assert.Throws<ArgumentNullException>(() => value!.Min("a", "b", "c"));
+
+        Assert.Equal("value", exception.ParamName);
+    }
+
+
+
+    [Fact]
+    public void Max_with_further_values_when_value_is_null_throws_ArgumentNullException()
+    {
+        string? value = null;
+
+        var exception = Assert.Throws<ArgumentNullException>(() => value!.Max("a", "b", "c"));
+
+        Assert.Equal("value", exception.ParamName);
+    }
+
+
+
+    [Fact]
     public void Min_with_a_sequence_when_value_is_null_throws_ArgumentNullException()
     {
         string? value = null;
