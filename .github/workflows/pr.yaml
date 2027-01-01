@@ -2226,6 +2226,7 @@ jobs:
             echo "|---|---|"
           } >> "$GITHUB_STEP_SUMMARY"
 
+          projects_run=0
           for test_proj in "${test_projects[@]}"; do
             echo "=========================================="
             echo "Testing project: $test_proj"
@@ -2295,14 +2296,20 @@ jobs:
             opted_out=false
             while IFS= read -r fw; do
               [ -z "$fw" ] && continue
-              is_test_value=$(dotnet msbuild "$test_proj" -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getProperty:IsTestProject 2>/dev/null | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')
+              if ! probe_out=$(dotnet msbuild "$test_proj" -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getProperty:IsTestProject 2>"$RUNNER_TEMP/msbuild-eval.err"); then
+                echo "::error file=$test_proj::MSBuild evaluation of IsTestProject failed for $test_proj ($fw)"; printf '%s\n' "$probe_out"; cat "$RUNNER_TEMP/msbuild-eval.err"; exit 1
+              fi
+              is_test_value=$(printf '%s' "$probe_out" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')
               if [ "$is_test_value" = "true" ]; then
                 is_test_project=true; break
               fi
               if [ "$is_test_value" = "false" ]; then
                 opted_out=true; break
               fi
-              if dotnet msbuild "$test_proj" -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getItem:PackageReference 2>/dev/null | grep -qi '"Identity": *"Microsoft.NET.Test.Sdk"'; then
+              if ! probe_out=$(dotnet msbuild "$test_proj" -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getItem:PackageReference 2>"$RUNNER_TEMP/msbuild-eval.err"); then
+                echo "::error file=$test_proj::MSBuild evaluation of PackageReference failed for $test_proj ($fw)"; printf '%s\n' "$probe_out"; cat "$RUNNER_TEMP/msbuild-eval.err"; exit 1
+              fi
+              if grep -qi '"Identity": *"Microsoft.NET.Test.Sdk"' <<< "$probe_out"; then
                 is_test_project=true; break
               fi
             done <<< "$frameworks"
@@ -2339,8 +2346,16 @@ jobs:
               fi
               rm -f "$test_log"
             done <<< "$frameworks"
+            projects_run=$((projects_run + 1))
             echo ""
           done
+
+          # Every project under ./tests was skipped, so this stage tested nothing on ARM64.
+          # Same rule as Stages 1-3.
+          if [ "$projects_run" -eq 0 ] && find ./src -type f \( -name "*.csproj" -o -name "*.vbproj" -o -name "*.fsproj" \) -print -quit 2>/dev/null | grep -q .; then
+            echo "::error::No test project under ./tests ran, but ./src contains projects — refusing to pass a stage that tested nothing."
+            exit 1
+          fi
 
   test-windows-arm64:
     name: "Stage 5: Windows ARM64 Tests"
@@ -2560,6 +2575,7 @@ jobs:
             echo "|---|---|"
           } >> "$GITHUB_STEP_SUMMARY"
 
+          projects_run=0
           for test_proj in "${test_projects[@]}"; do
             echo "=========================================="
             echo "Testing project: $test_proj"
@@ -2629,14 +2645,20 @@ jobs:
             opted_out=false
             while IFS= read -r fw; do
               [ -z "$fw" ] && continue
-              is_test_value=$(dotnet msbuild "$test_proj" -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getProperty:IsTestProject 2>/dev/null | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')
+              if ! probe_out=$(dotnet msbuild "$test_proj" -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getProperty:IsTestProject 2>"$RUNNER_TEMP/msbuild-eval.err"); then
+                echo "::error file=$test_proj::MSBuild evaluation of IsTestProject failed for $test_proj ($fw)"; printf '%s\n' "$probe_out"; cat "$RUNNER_TEMP/msbuild-eval.err"; exit 1
+              fi
+              is_test_value=$(printf '%s' "$probe_out" | tr -d '[:space:]' | tr '[:upper:]' '[:lower:]')
               if [ "$is_test_value" = "true" ]; then
                 is_test_project=true; break
               fi
               if [ "$is_test_value" = "false" ]; then
                 opted_out=true; break
               fi
-              if dotnet msbuild "$test_proj" -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getItem:PackageReference 2>/dev/null | grep -qi '"Identity": *"Microsoft.NET.Test.Sdk"'; then
+              if ! probe_out=$(dotnet msbuild "$test_proj" -noLogo -p:Configuration=Release "-p:TargetFramework=$fw" -getItem:PackageReference 2>"$RUNNER_TEMP/msbuild-eval.err"); then
+                echo "::error file=$test_proj::MSBuild evaluation of PackageReference failed for $test_proj ($fw)"; printf '%s\n' "$probe_out"; cat "$RUNNER_TEMP/msbuild-eval.err"; exit 1
+              fi
+              if grep -qi '"Identity": *"Microsoft.NET.Test.Sdk"' <<< "$probe_out"; then
                 is_test_project=true; break
               fi
             done <<< "$frameworks"
@@ -2673,8 +2695,16 @@ jobs:
               fi
               rm -f "$test_log"
             done <<< "$frameworks"
+            projects_run=$((projects_run + 1))
             echo ""
           done
+
+          # Every project under ./tests was skipped, so this stage tested nothing on ARM64.
+          # Same rule as Stages 1-3.
+          if [ "$projects_run" -eq 0 ] && find ./src -type f \( -name "*.csproj" -o -name "*.vbproj" -o -name "*.fsproj" \) -print -quit 2>/dev/null | grep -q .; then
+            echo "::error::No test project under ./tests ran, but ./src contains projects — refusing to pass a stage that tested nothing."
+            exit 1
+          fi
 
 
   # ============================================================================
