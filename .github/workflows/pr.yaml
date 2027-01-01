@@ -575,6 +575,7 @@ jobs:
           fi
 
       - name: Restore and build (exclude .NET Framework-only projects)
+        shell: bash
         run: |
           echo "Finding .NET project files in repository (via find command)..."
 
@@ -1582,6 +1583,7 @@ jobs:
           fi
 
       - name: Restore and build (exclude .NET Framework-only projects)
+        shell: bash
         run: |
           echo "Enumerating tracked .NET project files (git ls-files)..."
 
@@ -2071,6 +2073,7 @@ jobs:
           fi
 
       - name: Restore and build (exclude .NET Framework-only projects)
+        shell: bash
         run: |
           echo "Enumerating tracked .NET project files (git ls-files)..."
           
