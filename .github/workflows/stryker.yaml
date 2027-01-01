@@ -344,13 +344,15 @@ jobs:
       - name: Track surviving mutants
         # Writes the survivor worklist to the run summary and keeps ONE rolling
         # `kind:mutation-survives` issue (deliberately not one issue per survivor -
-        # there can be dozens): created or updated while mutants survive, closed when
-        # none do, and never created for an empty list. Best-effort: never fails the run.
+        # there can be dozens): created or updated while mutants survive or are not
+        # covered by any test, closed when there are none AND the Stryker job passed,
+        # and never created for an empty list. Best-effort: never fails the run.
         # !cancelled(): still runs when the chart step above failed.
         if: ${{ !cancelled() }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           STRYKER_SCORE: ${{ needs.stryker.outputs.score }}
+          STRYKER_RESULT: ${{ needs.stryker.result }}
         shell: bash
         run: |
           set -uo pipefail
@@ -364,8 +366,8 @@ jobs:
           # report per config.
           survivors=$(for report in "${reports[@]}"; do
             jq -r '.files | to_entries[] | .key as $f | .value.mutants[]?
-                   | select(.status=="Survived")
-                   | "- `\($f):\(.location.start.line)` - \(.mutatorName)"' "$report"
+                   | select(.status=="Survived" or .status=="NoCoverage")
+                   | "- `\($f):\(.location.start.line)` - \(.mutatorName)\(if .status=="NoCoverage" then " (no test covers it)" else "" end)"' "$report"
           done | sort -u)
           count=$(printf '%s\n' "$survivors" | grep -c '^- ' || true)
           floors=$(for cfg in stryker-config.json tests/**/stryker-config.json; do
@@ -389,7 +391,13 @@ jobs:
           fi
 
           if (( count == 0 )); then
-            # Nothing survived: close the tracking issue if one is open, and open none.
+            # Nothing to list. Close the tracking issue only when the Stryker job itself
+            # passed: a failed job (score under the floor from timeouts or compile
+            # errors, or a config that produced no report) is not "no survivors".
+            if [ "$STRYKER_RESULT" != "success" ]; then
+              echo "::warning::No surviving or uncovered mutant was reported, but the Stryker job ended '${STRYKER_RESULT}'; leaving issues untouched."
+              exit 0
+            fi
             if [ -n "$existing" ]; then
               gh issue close "$existing" --repo "$GITHUB_REPOSITORY" --reason completed \
                 --comment "No mutants survived in Stryker run ${GITHUB_RUN_ID} (lowest mutation score ${score} %, break floor: ${floors:-none}). Closing; the workflow opens a new issue if a mutant survives again." || true
