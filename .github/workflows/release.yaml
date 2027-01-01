@@ -1225,11 +1225,15 @@ jobs:
           TAG_NAME: ${{ github.ref_name }}
           RELEASE_ID: ${{ steps.draft.outputs.release-id }}
           PRERELEASE: ${{ steps.draft.outputs.prerelease }}
+          HIGHEST_STABLE: ${{ needs.validate-release.outputs.docs-are-latest }}
         run: |
           set -euo pipefail
-          # Drafts and prereleases cannot be "latest", so only ask for it on a stable release.
-          make_latest=true
-          if [ "$PRERELEASE" = "true" ]; then make_latest=false; fi
+          # "Latest" follows the same rule as the docs site: only the highest stable
+          # version. A prerelease, or a patch on an older line (v1.1.3 after v1.2.0),
+          # is published without taking the Latest badge from the newer release.
+          make_latest=false
+          if [ "$HIGHEST_STABLE" = "true" ] && [ "$PRERELEASE" != "true" ]; then make_latest=true; fi
+          echo "Mark $TAG_NAME as latest: $make_latest (highest stable: ${HIGHEST_STABLE:-unknown}, prerelease: $PRERELEASE)"
           gh api "repos/$GH_REPO/releases/$RELEASE_ID" -X PATCH -F draft=false -f make_latest="$make_latest" --jq '.html_url'
 
           if [ "$(gh release view "$TAG_NAME" --json isImmutable --jq '.isImmutable')" = "true" ]; then
