@@ -149,6 +149,8 @@ The deploy steps that docfx.yaml runs in both cases:
   │                          footer via _appFooter)
   ├─ Generate versions.json from v* tags → _site/versions.json
   ├─ Deploy _site/ to gh-pages /versions/<v>/  (always)
+  ├─ Refresh gh-pages /versions.json            (always, so the
+  │      picker lists the version even when it is not 'latest')
   │
   │  --- The remaining two steps only run when `deploy_as_latest`
   │      is true (the default; uncheck on workflow_dispatch when
