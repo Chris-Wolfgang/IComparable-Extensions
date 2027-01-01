@@ -11,7 +11,9 @@ name: Release on Tag Push
 # a draft has no tag yet, so a UI draft on its own never starts a run; `created`
 # only reaches this workflow when someone clicks "Publish release" directly in
 # the UI, which the guard in validate-release refuses (assets cannot be attached
-# to an immutable release once it is published).
+# to an immutable release once it is published). The tag that such a click creates
+# can start a tag-push run as well, so validate-release also refuses a tag push
+# whose release is already published.
 on:
   push:
     tags: ['v*']
@@ -59,6 +61,37 @@ jobs:
           echo "::error::  - CLI flow: 'git push origin ${GITHUB_REF_NAME}' with no release created in the UI, or"
           echo "::error::  - UI flow:  'Save draft' in the UI (do NOT click 'Publish release'), then push the tag."
           echo "::error::See docs/RELEASE-WORKFLOW-SETUP.md."
+          exit 1
+
+      # A tag push carries no release in its event, so the guard above does not see a
+      # release that was published in the UI for this tag (before the push, or while
+      # an earlier run was still queued). Look it up: `releases/tags/<tag>` returns
+      # published releases only, so a draft (the UI-first flow) answers 404 and passes.
+      # Any other answer fails the job, so the package is never pushed to NuGet for a
+      # release whose assets can no longer be attached.
+      - name: Refuse a tag whose release is already published
+        if: github.event_name != 'release'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          set -uo pipefail
+          if gh api "repos/$REPO/releases/tags/$TAG_NAME" --jq '.html_url' > published.txt 2> lookup-error.txt; then
+            echo "::error::Release '$TAG_NAME' is already published ($(cat published.txt)), so its assets can no longer be attached."
+            echo "::error::Nothing was built or pushed to NuGet. Delete the release and the tag, then use one of:"
+            echo "::error::  - CLI flow: 'git push origin $TAG_NAME' with no release created in the UI, or"
+            echo "::error::  - UI flow:  'Save draft' in the UI (do NOT click 'Publish release'), then push the tag."
+            echo "::error::See docs/RELEASE-WORKFLOW-SETUP.md."
+            exit 1
+          fi
+          if grep -q 'HTTP 404' lookup-error.txt; then
+            echo "No published release for $TAG_NAME; continuing."
+            exit 0
+          fi
+          echo "::error::Could not tell whether a release for '$TAG_NAME' is already published:"
+          cat lookup-error.txt
           exit 1
 
       # The docs site's root and versions/latest/ show one version. That is the highest
