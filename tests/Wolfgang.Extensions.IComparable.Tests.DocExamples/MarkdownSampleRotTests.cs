@@ -93,7 +93,17 @@ internal static class MarkdownSampleSource
             if (!inSample)
             {
                 // Only a csharp fence opens a sample; any other fence, and its closing line,
-                // falls through here and is skipped.
+                // falls through here and is skipped. A C# fence spelled another way would be
+                // skipped the same way, and never compiled, so refuse it.
+                if (trimmed.Equals("```cs", StringComparison.OrdinalIgnoreCase) ||
+                    trimmed.Equals("```c#", StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new InvalidDataException
+                    (
+                        $"{file}:{i + 1} opens a C# fence as '{trimmed}', which is not compiled. Use ```csharp."
+                    );
+                }
+
                 inSample = trimmed.Equals("```csharp", StringComparison.OrdinalIgnoreCase);
                 sampleStartLine = i + 2; // 1-based, first content line follows the fence
                 buffer.Clear();
@@ -108,6 +118,14 @@ internal static class MarkdownSampleSource
             }
 
             buffer.AppendLine(lines[i]);
+        }
+
+        if (inSample)
+        {
+            throw new InvalidDataException
+            (
+                $"{file}:{sampleStartLine - 1} opens a csharp fence that is never closed, so the sample would not be compiled."
+            );
         }
     }
 }

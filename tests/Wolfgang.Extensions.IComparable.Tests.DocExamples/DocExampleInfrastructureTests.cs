@@ -44,6 +44,66 @@ public sealed class DocExampleInfrastructureTests
 
 
 
+    [Theory]
+    [InlineData(1, "/// <example><code>", "/// int x = 1;", "/// </code></example>")]
+    [InlineData(2, "/// <example>", "/// <code language=\"csharp\">", "/// int x = 1;", "/// </code>", "/// </example>")]
+    [InlineData(2, "/// <example>", "/// <code>int x = 1;", "/// </code>", "/// </example>")]
+    [InlineData(4, "/// <example>", "/// <code>", "/// int x = 1;", "/// int y = 2;</code>", "/// </example>")]
+    [InlineData(3, "/// <example>", "/// Text only.", "/// </example>")]
+    [InlineData(4, "/// <example>", "/// <code>", "/// int x = 1;", "/// </example>")]
+    [InlineData(1, "/// <example>", "/// <code>", "/// int x = 1;", "/// </code>")]
+    public void An_example_in_a_shape_the_extractor_cannot_read_fails_the_extraction(int line, params string[] lines)
+    {
+        var exception = Assert.Throws<InvalidDataException>
+        (
+            () => DocExampleSource.ExtractFromLines("Sample.cs", lines).ToArray()
+        );
+
+        Assert.Contains($"Sample.cs:{line} ", exception.Message, StringComparison.Ordinal);
+    }
+
+
+
+    [Fact]
+    public void An_example_with_text_around_a_bare_code_block_is_extracted()
+    {
+        string[] lines =
+        {
+            "/// <example>",
+            "/// Clamp a value:",
+            "/// <code>",
+            "/// int x = 1;",
+            "/// </code>",
+            "/// </example>",
+        };
+
+        var example = Assert.Single(DocExampleSource.ExtractFromLines("Sample.cs", lines));
+
+        Assert.Equal
+        (
+            ("Sample.cs", 4, "int x = 1;"),
+            (example.File, example.Line, example.Code.Trim())
+        );
+    }
+
+
+
+    [Theory]
+    [InlineData(2, "# Page", "```cs", "int x = 1;", "```")]
+    [InlineData(2, "# Page", "```C#", "int x = 1;", "```")]
+    [InlineData(2, "# Page", "```csharp", "int x = 1;")]
+    public void A_Markdown_sample_in_a_shape_the_extractor_cannot_read_fails_the_extraction(int line, params string[] lines)
+    {
+        var exception = Assert.Throws<InvalidDataException>
+        (
+            () => MarkdownSampleSource.ExtractFromLines("Page.md", lines).ToArray()
+        );
+
+        Assert.Contains($"Page.md:{line} ", exception.Message, StringComparison.Ordinal);
+    }
+
+
+
     [Fact]
     public void Only_csharp_fences_are_extracted_from_a_Markdown_page()
     {
