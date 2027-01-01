@@ -71,18 +71,15 @@ public class IComparableExtensionsProperties
 
 
     // -- double --------------------------------------------------------------
-    // NaN is intentionally excluded — string.CompareTo and double.CompareTo
-    // disagree on NaN behaviour by design (double treats NaN as equal to NaN
-    // for sorting), and the library's contract is "whatever T.CompareTo does".
-    // The properties are trivially true when NaN appears; we filter it upstream
-    // rather than let it produce noise in property counter-examples.
+    // NaN is included. The library's contract is "whatever T.CompareTo does", and
+    // double.CompareTo gives NaN a place in the order (below every other value,
+    // equal to itself), so the property holds for NaN as for any other input.
 
     [FuzzProperty]
     public Property IsBetween_on_double_matches_manual_CompareTo() =>
         Prop.ForAll<double, double, double>((value, lower, upper) =>
-            double.IsNaN(value) || double.IsNaN(lower) || double.IsNaN(upper)
-                || value.IsBetween(lower, upper)
-                    == (value.CompareTo(lower) > 0 && value.CompareTo(upper) < 0));
+            value.IsBetween(lower, upper)
+                == (value.CompareTo(lower) > 0 && value.CompareTo(upper) < 0));
 
 
 
