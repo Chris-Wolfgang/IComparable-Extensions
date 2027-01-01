@@ -4,8 +4,9 @@ using System;
 namespace Wolfgang.Extensions.IComparable.Tests.Unit;
 
 /// <summary>
-/// Verifies the value-type hot paths through <see cref="IComparableExtensions.IsBetween{T}"/>
-/// and <see cref="IComparableExtensions.IsInRange{T}(T, T, T)"/> allocate zero managed bytes. The
+/// Verifies the value-type hot paths through <see cref="IComparableExtensions.IsBetween{T}"/>,
+/// <see cref="IComparableExtensions.IsInRange{T}(T, T, T)"/>, the four comparison methods,
+/// <c>Clamp</c> and the two-value <c>Min</c> / <c>Max</c> allocate zero managed bytes. The
 /// generic constraint <c>where T : IComparable&lt;T&gt;</c> allows non-boxing calls to
 /// <c>T.CompareTo(T)</c> for value types; if a future change ever accidentally boxes T
 /// (for example by widening the constraint to non-generic <c>IComparable</c>, or by
@@ -119,6 +120,172 @@ public class AllocationTests
             for (var i = 0; i < Iterations; i++)
             {
                 _ = 5.0.IsBetween(1.0, 10.0);
+            }
+        });
+    }
+
+
+
+    [Fact]
+    public void IsGreaterThan_on_int_allocates_zero_bytes()
+    {
+        AssertZeroAllocation(() =>
+        {
+            for (var i = 0; i < Iterations; i++)
+            {
+                _ = 5.IsGreaterThan(1);
+            }
+        });
+    }
+
+
+
+    [Fact]
+    public void IsGreaterThanOrEqualTo_on_int_allocates_zero_bytes()
+    {
+        AssertZeroAllocation(() =>
+        {
+            for (var i = 0; i < Iterations; i++)
+            {
+                _ = 5.IsGreaterThanOrEqualTo(1);
+            }
+        });
+    }
+
+
+
+    [Fact]
+    public void IsLessThan_on_int_allocates_zero_bytes()
+    {
+        AssertZeroAllocation(() =>
+        {
+            for (var i = 0; i < Iterations; i++)
+            {
+                _ = 5.IsLessThan(10);
+            }
+        });
+    }
+
+
+
+    [Fact]
+    public void IsLessThanOrEqualTo_on_int_allocates_zero_bytes()
+    {
+        AssertZeroAllocation(() =>
+        {
+            for (var i = 0; i < Iterations; i++)
+            {
+                _ = 5.IsLessThanOrEqualTo(10);
+            }
+        });
+    }
+
+
+
+    [Fact]
+    public void IsGreaterThan_on_DateTime_allocates_zero_bytes()
+    {
+        var value = new DateTime(2026, 5, 15);
+        var lower = new DateTime(2026, 4, 1);
+        var upper = new DateTime(2026, 6, 30);
+        AssertZeroAllocation(() =>
+        {
+            for (var i = 0; i < Iterations; i++)
+            {
+                _ = value.IsGreaterThan(lower);
+            }
+        });
+    }
+
+
+
+    [Fact]
+    public void Clamp_on_int_allocates_zero_bytes()
+    {
+        AssertZeroAllocation(() =>
+        {
+            for (var i = 0; i < Iterations; i++)
+            {
+                _ = 15.Clamp(1, 10);
+            }
+        });
+    }
+
+
+
+    [Fact]
+    public void Clamp_on_DateTime_allocates_zero_bytes()
+    {
+        var value = new DateTime(2026, 5, 15);
+        var lower = new DateTime(2026, 4, 1);
+        var upper = new DateTime(2026, 6, 30);
+        AssertZeroAllocation(() =>
+        {
+            for (var i = 0; i < Iterations; i++)
+            {
+                _ = value.Clamp(lower, upper);
+            }
+        });
+    }
+
+
+
+    [Fact]
+    public void Min_of_two_ints_allocates_zero_bytes()
+    {
+        AssertZeroAllocation(() =>
+        {
+            for (var i = 0; i < Iterations; i++)
+            {
+                _ = 5.Min(1);
+            }
+        });
+    }
+
+
+
+    [Fact]
+    public void Max_of_two_ints_allocates_zero_bytes()
+    {
+        AssertZeroAllocation(() =>
+        {
+            for (var i = 0; i < Iterations; i++)
+            {
+                _ = 5.Max(10);
+            }
+        });
+    }
+
+
+
+    [Fact]
+    public void Min_of_two_DateTimes_allocates_zero_bytes()
+    {
+        var value = new DateTime(2026, 5, 15);
+        var lower = new DateTime(2026, 4, 1);
+        var upper = new DateTime(2026, 6, 30);
+        AssertZeroAllocation(() =>
+        {
+            for (var i = 0; i < Iterations; i++)
+            {
+                _ = value.Min(lower);
+            }
+        });
+    }
+
+
+
+    [Fact]
+    public void Max_of_two_DateTimes_allocates_zero_bytes()
+    {
+        var value = new DateTime(2026, 5, 15);
+        var lower = new DateTime(2026, 4, 1);
+        var upper = new DateTime(2026, 6, 30);
+        AssertZeroAllocation(() =>
+        {
+            for (var i = 0; i < Iterations; i++)
+            {
+                _ = value.Max(upper);
             }
         });
     }
