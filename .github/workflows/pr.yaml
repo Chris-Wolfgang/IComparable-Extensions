@@ -1712,15 +1712,15 @@ jobs:
             test_projects+=("$file")
           done < <(find ./tests -type f \( -name "*.csproj" -o -name "*.vbproj" -o -name "*.fsproj" \) -not -name "*.Tests.Integration.*" -print0)
 
-          # Report any integration test projects deliberately excluded from the
-          # coverage gate, so the skip is visible rather than silent (they are
-          # expected to run in a separate workflow).
+          # Report any integration test projects deliberately excluded from this
+          # stage, so the skip is visible rather than silent (Stage 1 runs them
+          # and holds them to the coverage gate).
           excluded_integration=()
           while IFS= read -r -d '' file; do
             excluded_integration+=("$file")
           done < <(find ./tests -type f \( -name "*.csproj" -o -name "*.vbproj" -o -name "*.fsproj" \) -name "*.Tests.Integration.*" -print0)
           if [ ${#excluded_integration[@]} -gt 0 ]; then
-            echo "::notice::Excluded ${#excluded_integration[@]} integration test project(s) from the coverage gate (expected to run in a separate workflow): ${excluded_integration[*]}"
+            echo "::notice::Excluded ${#excluded_integration[@]} integration test project(s) from Stage 3 (Stage 1 runs and coverage-gates them): ${excluded_integration[*]}"
           fi
 
           if [ ${#test_projects[@]} -eq 0 ]; then
@@ -1839,6 +1839,10 @@ jobs:
             echo ""
           done
 
+          # The coverage steps below read this: every project that ran collects coverage,
+          # so "projects ran but no coverage file exists" means the collector broke.
+          echo "$projects_run" > "$RUNNER_TEMP/stage3-projects-run.txt"
+
           # Every project was skipped, so nothing below has anything to gate.
           if [ "$projects_run" -eq 0 ] && find ./src -type f \( -name "*.csproj" -o -name "*.vbproj" -o -name "*.fsproj" \) -print -quit 2>/dev/null | grep -q .; then
             echo "::error::No test project under ./tests ran, but ./src contains projects — refusing to pass a stage that tested nothing."
@@ -1857,7 +1861,12 @@ jobs:
               -targetdir:"CoverageReport" \
               -reporttypes:"Html;TextSummary;MarkdownSummaryGithub;CsvSummary"
           else
-            echo "ℹ️  No coverage files found - skipping report generation"
+            ran=$(cat "$RUNNER_TEMP/stage3-projects-run.txt" 2>/dev/null || echo unknown)
+            if [ "$ran" != "0" ]; then
+              echo "::error::Tests ran (test projects run: $ran) but no coverage.cobertura.xml was produced — the coverage collector did not load. Refusing to skip the coverage gate."
+              exit 1
+            fi
+            echo "ℹ️  No test project ran and no coverage files were found - skipping report generation"
           fi
 
       - name: Enforce coverage thresholds
@@ -1868,7 +1877,12 @@ jobs:
           # actually collected — instead of failing with "Coverage report
           # not generated!" on jobs that legitimately had nothing to cover.
           if ! find ./TestResults -name "coverage.cobertura.xml" -print -quit 2>/dev/null | grep -q .; then
-            echo "ℹ️  No coverage files produced — skipping coverage gate (consistent with the prior 'skipping report generation' notice)."
+            ran=$(cat "$RUNNER_TEMP/stage3-projects-run.txt" 2>/dev/null || echo unknown)
+            if [ "$ran" != "0" ]; then
+              echo "::error::Tests ran (test projects run: $ran) but no coverage.cobertura.xml was produced — the coverage collector did not load. Refusing to pass a gate that measured nothing."
+              exit 1
+            fi
+            echo "ℹ️  No test project ran and no coverage files were produced — skipping coverage gate."
             exit 0
           fi
           if [ ! -f "CoverageReport/Summary.txt" ]; then
