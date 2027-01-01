@@ -79,6 +79,7 @@ Ensure the following settings are enabled:
    - **UI notes first:** on the **Releases** page choose **Draft a new release**, enter the tag `vX.Y.Z` targeting `main`, write the title and notes (the new CHANGELOG section is a good body), and click **Save draft** — *not* **Publish release**. Then push the tag as above; the workflow reuses your draft and appends the generated notes.
 4. Do **not** click **Publish release** in the UI. A release published (or created) from the UI fails `validate-release` by design, before anything is built or pushed to NuGet: an immutable release cannot take assets after it is published. That holds for the run the release itself starts and for a tag-push run whose tag already has a published release.
 5. For a test run, use a prerelease tag. The tag still has to match the csproj: set `<Version>0.0.1-test</Version>` and tag `v0.0.1-test`, or the run stops at the version check. A tag containing `-` is published as a prerelease and never marked latest.
+6. Only the highest stable version is marked **Latest** on the Releases page, the same rule the docs site uses for its root: a patch on an older line (`v1.1.3` after `v1.2.0`) is published without taking the badge from the newer release.
 
 ### Expected Workflow Behavior
 
