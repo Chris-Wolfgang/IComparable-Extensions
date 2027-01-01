@@ -77,7 +77,7 @@ Ensure the following settings are enabled:
 3. Push the tag. `release.yaml` triggers on `push: tags: ['v*']`, attaches the assets to a draft release, and only then publishes it, so the release is complete before it becomes immutable. Either:
    - **CLI:** `git tag vX.Y.Z origin/main` then `git push origin vX.Y.Z`. The workflow creates the draft with generated notes.
    - **UI notes first:** on the **Releases** page choose **Draft a new release**, enter the tag `vX.Y.Z` targeting `main`, write the title and notes (the new CHANGELOG section is a good body), and click **Save draft** — *not* **Publish release**. Then push the tag as above; the workflow reuses your draft and appends the generated notes.
-4. Do **not** click **Publish release** in the UI. A release published (or created) from the UI fails the first step of `validate-release` by design: an immutable release cannot take assets after it is published.
+4. Do **not** click **Publish release** in the UI. A release published (or created) from the UI fails `validate-release` by design, before anything is built or pushed to NuGet: an immutable release cannot take assets after it is published. That holds for the run the release itself starts and for a tag-push run whose tag already has a published release.
 5. For a test run, use a prerelease tag. The tag still has to match the csproj: set `<Version>0.0.1-test</Version>` and tag `v0.0.1-test`, or the run stops at the version check. A tag containing `-` is published as a prerelease and never marked latest.
 
 ### Expected Workflow Behavior
