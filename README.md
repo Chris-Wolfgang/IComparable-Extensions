@@ -44,7 +44,8 @@ This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) f
 All methods are generic extension methods on `T where T : IComparable<T>`. Each throws `ArgumentNullException` when `value` is `null`. How the other arguments treat `null` depends on the method:
 
 - `IsBetween`, `IsInRange`, `IsGreaterThan`, `IsGreaterThanOrEqualTo`, `IsLessThan` and `IsLessThanOrEqualTo` pass the bounds or `other` to `T.CompareTo` unchanged, so a `null` there follows that type's own rules.
-- `Min`, `Max` and `NearestTo` ignore a `null` candidate. A `null` sequence of candidates, or a `null` `distance` function, throws `ArgumentNullException`.
+- `Min`, `Max` and `NearestTo` ignore a `null` candidate. A `null` `IEnumerable<T>` of candidates, or a `null` `distance` function, throws `ArgumentNullException`. A `null` `params` array counts as no candidates: `Min` and `Max` return the result so far, and `NearestTo` throws `ArgumentException`, as it does for an empty list.
+- `Clamp` compares a `null` bound like any other value, and `null` orders before every other value. A `null` `min` sets no lower limit. A `null` `max` is accepted only together with a `null` `min`, and the result is then `null`; a `null` `max` with a non-null `min` throws `ArgumentException`, because `min` is then greater than `max`.
 
 | Method | Bound semantics | Returns `true` when |
 |---|---|---|

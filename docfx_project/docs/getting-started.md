@@ -167,7 +167,9 @@ Every method throws `ArgumentNullException` when the value itself is null, and `
 
 For `IsBetween` and `IsInRange`, null bounds are passed through to `T.CompareTo`, which for `string` returns `+1` against null — so the inclusive lower-bound check passes against a null lower bound while the upper-bound check fails against a null upper bound. The four comparison methods pass a null `other` through in the same way.
 
-`Min`, `Max` and `NearestTo` ignore null candidates. A null sequence of candidates, or a null distance function, throws `ArgumentNullException`.
+`Min`, `Max` and `NearestTo` ignore null candidates. A null `IEnumerable<T>` of candidates, or a null distance function, throws `ArgumentNullException`. A null `params` array counts as no candidates: `Min` and `Max` return the result so far, and `NearestTo` throws `ArgumentException`, as it does for an empty list.
+
+`Clamp` compares a null bound like any other value, and null orders before every other value. A null `min` sets no lower limit. A null `max` is accepted only together with a null `min`, and the result is then null; a null `max` with a non-null `min` throws `ArgumentException`, because `min` is then greater than `max`.
 
 ## Additional Resources
 
