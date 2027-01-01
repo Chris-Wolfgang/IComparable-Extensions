@@ -147,6 +147,8 @@ if (-not $SkipTests -and $failed.Count -eq 0) {
     }
     else {
         $projectsRun = 0
+        # Test assemblies that ran with coverage collection; each must have a report row (Step 3).
+        $ranCoverageAssemblies = @()
         foreach ($testProj in $testProjects) {
             Write-Host ""
             Write-Host "Testing: $($testProj.FullName)" -ForegroundColor White
@@ -259,6 +261,12 @@ if (-not $SkipTests -and $failed.Count -eq 0) {
 
             if ($failed.Count -gt 0) { break }
             $projectsRun++
+            # Same assembly-name rule as the coverage gate in Step 3 and pr.yaml. Coverage is
+            # collected on .NET 5+ only (see $testArgs above), so only those runs owe a row.
+            if (@($frameworks | Where-Object { $_ -match '^net([5-9]|[1-9][0-9]+)\.' }).Count -gt 0) {
+                $asmMatch = [regex]::Match((Get-Content $testProj.FullName -Raw), '<AssemblyName>([^<]+)</AssemblyName>')
+                $ranCoverageAssemblies += $(if ($asmMatch.Success) { $asmMatch.Groups[1].Value.Trim() } else { $testProj.BaseName })
+            }
         }
 
         # Every project was skipped, so the coverage gate would have nothing to measure.
@@ -341,6 +349,17 @@ if (-not $SkipTests -and -not $SkipCoverage -and $failed.Count -eq 0) {
                     else {
                         Write-Pass "  $module — ${percent}%"
                     }
+                }
+            }
+
+            # Mirror pr.yaml Stage 1: every test assembly that ran must appear in the report.
+            # A missing row means its coverage was never collected, and an unmeasured
+            # assembly must not pass.
+            $summaryModules = @(Get-Content "CoverageReport/Summary.txt" | ForEach-Object { if ($_ -match '^(\S+)\s') { $Matches[1] } })
+            foreach ($asm in ($ranCoverageAssemblies | Sort-Object -Unique)) {
+                if ($summaryModules -notcontains $asm) {
+                    Write-Fail "  $asm — tests ran but no coverage was recorded (is coverlet.collector referenced?)"
+                    $failedProjects += "$asm (no coverage data)"
                 }
             }
 
@@ -442,6 +461,24 @@ if (-not $SkipSecurity) {
         Write-Host "gitleaks not found — installing..."
         # Keep in step with GITLEAKS_VERSION in .github/workflows/pr.yaml.
         $version = "8.30.1"
+        # SHA-256 of each archive this script can download, from gitleaks_<ver>_checksums.txt
+        # on the release page (pr.yaml pins the linux_x64 one). Update all five when bumping.
+        $gitleaksSha256 = @{
+            "gitleaks_${version}_windows_x64.zip"     = 'd29144deff3a68aa93ced33dddf84b7fdc26070add4aa0f4513094c8332afc4e'  # DevSkim: ignore DS173237 - a release checksum, not a secret
+            "gitleaks_${version}_linux_x64.tar.gz"    = '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb'  # DevSkim: ignore DS173237 - a release checksum, not a secret
+            "gitleaks_${version}_linux_arm64.tar.gz"  = 'e4a487ee7ccd7d3a7f7ec08657610aa3606637dab924210b3aee62570fb4b080'  # DevSkim: ignore DS173237 - a release checksum, not a secret
+            "gitleaks_${version}_darwin_x64.tar.gz"   = 'dfe101a4db2255fc85120ac7f3d25e4342c3c20cf749f2c20a18081af1952709'  # DevSkim: ignore DS173237 - a release checksum, not a secret
+            "gitleaks_${version}_darwin_arm64.tar.gz" = 'b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5'  # DevSkim: ignore DS173237 - a release checksum, not a secret
+        }
+        # True only when the downloaded archive has the pinned SHA-256. A mismatch (or an
+        # archive with no pinned hash) is reported and nothing is extracted or run.
+        function Test-GitleaksArchive([string]$Path, [string]$Name) {
+            $expected = $gitleaksSha256[$Name]
+            $actual = if (Test-Path $Path) { (Get-FileHash -Path $Path -Algorithm SHA256).Hash.ToLowerInvariant() } else { '<no file>' }
+            if ($expected -and $actual -eq $expected) { return $true }
+            Write-Fail "gitleaks download $Name failed checksum verification (expected $expected, got $actual) - not extracted"
+            return $false
+        }
         if ($IsWindows -or $env:OS -match 'Windows') {
             $archive = "gitleaks_${version}_windows_x64.zip"
             $url = "https://github.com/gitleaks/gitleaks/releases/download/v${version}/$archive"
@@ -452,9 +489,11 @@ if (-not $SkipSecurity) {
             # default parser uses the IE engine and throws on stock/minimal
             # Windows installs. PowerShell 7+ accepts it as a no-op.
             Invoke-WebRequest -Uri $url -OutFile $zip -UseBasicParsing
-            Expand-Archive -Path $zip -DestinationPath $dest -Force
+            if (Test-GitleaksArchive $zip $archive) {
+                Expand-Archive -Path $zip -DestinationPath $dest -Force
+                $env:PATH = "$dest;$env:PATH"
+            }
             Remove-Item $zip -ErrorAction SilentlyContinue
-            $env:PATH = "$dest;$env:PATH"
         }
         else {
             # gitleaks ships separate darwin / linux builds, and on both we
@@ -482,21 +521,34 @@ if (-not $SkipSecurity) {
             # stdin. GNU tar without '-f' defaults to /dev/tape (or another
             # default depending on the TAPE env var), which can hang silently
             # in CI / fresh shells.
-            curl -sSfL $url | tar -xz -f - -C $localBin gitleaks
+            # Downloaded to a file first so the checksum is verified before anything is extracted.
+            $tarball = Join-Path ([IO.Path]::GetTempPath()) $archive
+            curl -sSfL -o $tarball $url
+            if ($LASTEXITCODE -eq 0 -and (Test-GitleaksArchive $tarball $archive)) {
+                tar -xz -f $tarball -C $localBin gitleaks
+            }
+            Remove-Item $tarball -ErrorAction SilentlyContinue
             if (-not ($env:PATH -split [IO.Path]::PathSeparator | Where-Object { $_ -eq $localBin })) {
                 $env:PATH = "$localBin$([IO.Path]::PathSeparator)$env:PATH"
             }
         }
     }
 
-    # `gitleaks git` (8.19+) replaces the deprecated `detect --source`.
-    gitleaks git --verbose --redact .
-    if ($LASTEXITCODE -ne 0) {
-        Write-Fail "Gitleaks found secrets"
+    if (-not (Get-Command gitleaks -ErrorAction SilentlyContinue)) {
+        # The download failed or did not match its checksum. A scan that did not run fails.
+        Write-Fail "gitleaks is not available - the secrets scan did not run"
         $failed += "Gitleaks"
     }
     else {
-        Write-Pass "No secrets detected"
+        # `gitleaks git` (8.19+) replaces the deprecated `detect --source`.
+        gitleaks git --verbose --redact .
+        if ($LASTEXITCODE -ne 0) {
+            Write-Fail "Gitleaks found secrets"
+            $failed += "Gitleaks"
+        }
+        else {
+            Write-Pass "No secrets detected"
+        }
     }
 }
 
