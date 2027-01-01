@@ -97,6 +97,8 @@ internal static class DocExampleSource
         var inExample = false;
         var inCode = false;
         var codeStartLine = 0;
+        var exampleStartLine = 0;
+        var yieldedInExample = false;
         var buffer = new StringBuilder();
 
         for (var i = 0; i < lines.Length; i++)
@@ -123,19 +125,52 @@ internal static class DocExampleSource
                 );
             }
 
+            var opensExample = !inExample && content.Contains("<example>", StringComparison.Ordinal);
+            if (inExample || opensExample)
+            {
+                // The scan reads code only from the lines between a bare <code> line and a
+                // bare </code> line. Any other shape would be skipped without a trace, so
+                // refuse it: the example would never be compiled.
+                var tag = content.Trim();
+                if (content.Contains("<code", StringComparison.Ordinal) && !string.Equals(tag, "<code>", StringComparison.Ordinal))
+                {
+                    throw new InvalidDataException
+                    (
+                        $"{file}:{i + 1} has a <code> tag that shares its line with other text or carries attributes, so the example would not be compiled. Put a bare <code> on its own line."
+                    );
+                }
+
+                if (content.Contains("</code>", StringComparison.Ordinal) && !string.Equals(tag, "</code>", StringComparison.Ordinal))
+                {
+                    throw new InvalidDataException
+                    (
+                        $"{file}:{i + 1} has a </code> tag that shares its line with other text, so part of the example would not be compiled. Put </code> on its own line."
+                    );
+                }
+            }
+
             if (!inExample)
             {
-                if (content.Contains("<example>", StringComparison.Ordinal))
+                if (opensExample)
                 {
                     inExample = true;
+                    exampleStartLine = i + 1;
+                    yieldedInExample = false;
                 }
                 continue;
             }
 
             if (content.Contains("</example>", StringComparison.Ordinal))
             {
+                if (inCode || !yieldedInExample)
+                {
+                    throw new InvalidDataException
+                    (
+                        $"{file}:{i + 1} closes the <example> opened at line {exampleStartLine} without a complete <code> block, so nothing in it would be compiled."
+                    );
+                }
+
                 inExample = false;
-                inCode = false;
                 continue;
             }
 
@@ -155,11 +190,20 @@ internal static class DocExampleSource
                 var snippet = WebUtility.HtmlDecode(buffer.ToString());
                 yield return new DocExample(file, codeStartLine, snippet);
                 inCode = false;
+                yieldedInExample = true;
                 buffer.Clear();
                 continue;
             }
 
             buffer.AppendLine(content);
+        }
+
+        if (inExample)
+        {
+            throw new InvalidDataException
+            (
+                $"{file}:{exampleStartLine} opens an <example> that is never closed, so it would not be compiled."
+            );
         }
     }
 
