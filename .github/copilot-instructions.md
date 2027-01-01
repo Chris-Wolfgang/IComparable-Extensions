@@ -49,13 +49,14 @@ dotnet test  tests/Wolfgang.Extensions.IComparable.Tests.Unit/Wolfgang.Extension
 | `.github/workflows/codeql.yaml` | CodeQL security-extended scan | PR + push + weekly |
 | `.github/workflows/semgrep.yaml` | Semgrep SAST (hash-pinned install) | PR + push + `workflow_dispatch` |
 | `.github/workflows/actions-audit.yaml` | actionlint + zizmor on the workflow files | PR + push + `workflow_dispatch` |
-| `.github/workflows/scorecard.yaml` | OSSF Scorecard | push to `main` + weekly + branch-protection changes |
-| `.github/workflows/license-audit.yaml` | Transitive license allow-list + third-party notices | PR + push + weekly |
+| `.github/workflows/scorecard.yaml` | OSSF Scorecard | push to `main` + weekly + branch-protection changes + `workflow_dispatch` |
+| `.github/workflows/license-audit.yaml` | Transitive license allow-list + third-party notices | PR + push + weekly + `workflow_dispatch` |
 | `.github/workflows/sbom.yaml` | CycloneDX SBOM artifact | PR + push + `workflow_dispatch` |
 | `.github/workflows/sourcelink.yaml` | `dotnet sourcelink test` on the net10.0 PDB | PR + push + `workflow_dispatch` |
-| `.github/workflows/reproducible-build.yaml` | Builds the same commit twice from clean and compares the output hashes | PR + push + `workflow_dispatch` |
+| `.github/workflows/reproducible-build.yaml` | Builds the same commit twice from clean and compares the output hashes | PR + `workflow_dispatch` |
 | `.github/workflows/aot-smoke.yaml` | Native AOT publish + run of every `PublishAot` project (`Tests.Aot`) on linux-x64 and linux-arm64 | PR + `workflow_dispatch` + `workflow_call` from `release.yaml` |
 | `.github/workflows/stryker.yaml` | Stryker.NET mutation testing + survivor issue | PR + weekly + `workflow_dispatch` |
+| `.github/workflows/fuzz.yaml` | FsCheck properties (`Tests.Fuzz`) at 100,000 cases each; files or updates an issue when a property fails | weekly + `workflow_dispatch` |
 | `.github/workflows/benchmarks.yaml` | BenchmarkDotNet → `gh-pages` chart | push to `main` + `workflow_dispatch` |
 | `.github/workflows/pr-benchmarks.yaml` | BenchmarkDotNet delta table as a PR comment (advisory) | PR + `workflow_dispatch` |
 | `.github/workflows/security-alerts.yml` | Files/updates issues for open security alerts | nightly + `workflow_dispatch` |
@@ -92,7 +93,7 @@ root/
 ├── docfx_project/                     # Docs site source
 ├── docs/                              # Hand-authored markdown (ADRs, release setup, workflow security)
 ├── changelog/unreleased/              # One fragment per src/ change; assembled at release time
-└── scripts/                           # PowerShell + bash helpers (build-pr, format, Setup-Labels, …)
+└── scripts/                           # PowerShell helpers (build-pr, format, Setup-Labels, …)
 ```
 
 ## Coding conventions
@@ -138,6 +139,14 @@ These rules come from the repo's `.editorconfig`, `Directory.Build.props`, and `
 - **Don't use `string ==` for case-insensitive comparison** — `MA0006` will fail the build; use the `StringComparison`-aware overload.
 - **Don't commit `*.user`, `obj/`, `bin/`, `StrykerOutput/`** — all gitignored, but worth double-checking with `git status` before committing.
 
+## Maintenance framework
+
+Ongoing improvement work is tracked under one evergreen parent issue per repo, `Maintenance: IComparable-Extensions` (label `maintenance`). The parent lists candidate work by category and is never closed.
+
+- Actual work is a sub-issue created from the **Maintenance task** template (`.github/ISSUE_TEMPLATE/maintenance-task.yaml`). The template applies the `maintenance-task` label; add the matching `maintenance - <category>` label by hand after creating it (security, performance, testing, cleanup, docs, API or CI/CD).
+- A PR that finishes a sub-issue says `Fixes #<n>` in its body. Close the sub-issue, never the parent.
+- `scripts/Setup-Labels.ps1` creates the labels and `scripts/Setup-Maintenance.ps1` creates the parent issue; both are one-time setup.
+
 ## Trust these instructions
 
-This file has been validated against the repository state after v1.2.0 (December 2026). If you find these instructions incomplete or wrong, prefer asking for an updated version over guessing — the authoritative in-repo sources are `.editorconfig`, `Directory.Build.props`, `CONTRIBUTING.md`, and the workflow files under `.github/workflows/`.
+This file has been validated against the repository state after v1.2.1 (January 2027). If you find these instructions incomplete or wrong, prefer asking for an updated version over guessing — the authoritative in-repo sources are `.editorconfig`, `Directory.Build.props`, `CONTRIBUTING.md`, and the workflow files under `.github/workflows/`.
