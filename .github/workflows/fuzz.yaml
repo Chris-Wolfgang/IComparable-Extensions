@@ -40,6 +40,7 @@ jobs:
             11.0.x
 
       - name: Run fuzz properties
+        id: fuzz
         env:
           FSCHECK_MAX_TESTS: '100000'
         shell: bash  # explicit, for pipefail: `| tee` must not mask a failing property
@@ -66,7 +67,10 @@ jobs:
           retention-days: 30
 
       - name: File an issue on failure
-        if: failure()
+        # Only when the fuzz step itself failed: a checkout or SDK-setup outage is not
+        # a counter-example and must not open an issue that says FsCheck found one.
+        if: failure() && steps.fuzz.outcome == 'failure'
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -76,8 +80,23 @@ jobs:
             "The weekly \`fuzz.yaml\` run failed at 100,000 cases per property." \
             "Run: ${RUN_URL} (the \`fuzz-results\` artifact holds the TRX log)." \
             "FsCheck's failure message names the shrunk counter-example and a Replay seed. Add it as \`[FuzzProperty(Replay = \"<seed>\")]\` on the failing property to replay the case locally, then commit a regression test.")
-          gh issue create \
+          # One open issue at a time: a failure that is still unfixed next week adds a
+          # comment to the existing issue instead of opening another.
+          title_prefix="Continuous fuzz found a failing case"
+          existing=$(gh issue list \
             --repo "$REPO" \
-            --title "Continuous fuzz found a failing case ($(date -u +%Y-%m-%d))" \
+            --state open \
             --label "maintenance - testing" \
-            --body "$body"
+            --limit 200 \
+            --json number,title \
+            --jq "[.[] | select(.title | startswith(\"$title_prefix\"))][0].number // empty")
+          if [ -n "$existing" ]; then
+            echo "Open fuzz issue #$existing exists - adding this run as a comment."
+            gh issue comment "$existing" --repo "$REPO" --body "$body"
+          else
+            gh issue create \
+              --repo "$REPO" \
+              --title "$title_prefix ($(date -u +%Y-%m-%d))" \
+              --label "maintenance - testing" \
+              --body "$body"
+          fi
