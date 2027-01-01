@@ -64,6 +64,7 @@ jobs:
       - name: Merge per-class BDN reports
         id: locate
         working-directory: benchmarks/Wolfgang.Extensions.IComparable.Benchmarks
+        shell: bash
         run: |
           # BDN's --exporters json writes one *-report-full-compressed.json per
           # benchmark class. github-action-benchmark consumes a single file, so
