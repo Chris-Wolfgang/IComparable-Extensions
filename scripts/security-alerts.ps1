@@ -19,8 +19,8 @@
     -RequestAutofix asks GitHub for a Copilot Autofix on the listed code-scanning alerts (needs
     security-events: write) and records the outcome on the alert's issue.
 
-    A 403 on any alert listing is reported as a notice and that alert kind is skipped for the run —
-    nothing is closed on the strength of a listing that failed.
+    A failed alert listing (403, 404 or any other error) is reported as a notice and that alert kind
+    is skipped for the run — nothing is closed on the strength of a listing that failed.
 
     Tokens: GH_TOKEN (GITHUB_TOKEN in Actions) is used for everything except the secret-scanning and
     Dependabot listings, which use SECURITY_ALERTS_TOKEN when set (fine-grained PAT: Secret scanning alerts
@@ -116,7 +116,10 @@ function Get-Alerts
             403
             {
                 $perm = if ($Kind -eq 'secret-scanning') { 'Secret scanning alerts' } else { 'Dependabot alerts' }
-                if ($token) { "SECURITY_ALERTS_TOKEN is set but was denied — edit that PAT (Settings → Developer settings → Personal access tokens) and add '${perm}: Read-only', then re-run" }
+                # Code-scanning never uses SECURITY_ALERTS_TOKEN (see Get-AlertReadToken), so a
+                # PAT cannot fix its 403: the token in GH_TOKEN needs security-events: read.
+                if ($Kind -eq 'code-scanning') { "token lacks permission — the workflow job needs 'security-events: read' (a local run needs a token with code-scanning read access)" }
+                elseif ($token) { "SECURITY_ALERTS_TOKEN is set but was denied — edit that PAT (Settings → Developer settings → Personal access tokens) and add '${perm}: Read-only', then re-run" }
                 else { "token lacks permission — set a SECURITY_ALERTS_TOKEN repository secret (fine-grained PAT with '${perm}: Read-only')" }
             }
             404 { 'feature not enabled or no analyses yet' }
@@ -359,7 +362,24 @@ foreach ($a in $allOpen)
             Write-Host "alert $marker still open but issue #$($tracked[$marker].number) was closed manually — leaving it"
         }
     }
-    if ($a.bypass -and -not $tracked.ContainsKey("$marker-bypass")) { New-AlertIssue $a -Bypass | Out-Null }
+    if ($a.bypass)
+    {
+        $bypassMarker = "$marker-bypass"
+        if (-not $tracked.ContainsKey($bypassMarker)) { New-AlertIssue $a -Bypass | Out-Null }
+        elseif ($tracked[$bypassMarker].state -eq 'CLOSED')
+        {
+            # Same rule as the alert's own issue above: the close loop below closes a bypass
+            # issue when the alert closes, so it comes back when the alert does.
+            if (Test-ClosedByWorkflow $tracked[$bypassMarker])
+            {
+                Reopen-AlertIssue $tracked[$bypassMarker] "alert $marker is open again"
+            }
+            else
+            {
+                Write-Host "alert $marker still open but bypass issue #$($tracked[$bypassMarker].number) was closed manually — leaving it"
+            }
+        }
+    }
 }
 
 # Close issues whose alert is gone (only for kinds we listed successfully).
