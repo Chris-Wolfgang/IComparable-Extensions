@@ -395,14 +395,11 @@ jobs:
         # the newly-generated one has at least as many entries AND retains every
         # previously-published version label. If anything shrunk or went missing,
         # abort the deploy so the version selector cannot be wiped by accident.
-        # Only runs when an actual root-touching deploy is happening:
-        # - inputs.deploy_to_pages != false (otherwise it's a dry-run and
-        #   nothing deploys at all)
-        # - inputs.deploy_as_latest != false (otherwise the deploy writes
-        #   only versions/<dir>/ and never touches the root versions.json,
-        #   so there's nothing for the preservation guard to protect — a
-        #   transient Pages-fetch failure would block a legitimate rebuild)
-        if: inputs.deploy_to_pages != false && inputs.deploy_as_latest != false
+        # Runs for every real deploy (inputs.deploy_to_pages != false; otherwise
+        # it's a dry-run and nothing deploys at all). A deploy that is not
+        # 'latest' writes the root versions.json too, so the version picker
+        # lists the new version, and needs the same protection.
+        if: inputs.deploy_to_pages != false
         env:
           # github.event.repository is missing under workflow_call, so derive the
           # repo name from github.repository ("owner/repo") instead — works under
@@ -520,6 +517,7 @@ jobs:
         #   versions/<version>/   – versioned docs (real DocFX index.html)
         #   versions/latest/      – latest alias   (real DocFX index.html) [deploy_as_latest only]
         #   /                     – version-picker index.html + shared assets [deploy_as_latest only]
+        #   /versions.json        – version list for the picker [every deploy]
         #
         # Stale root files from the previous build are removed before copying new content,
         # so outdated DocFX assets do not linger.  The versions/ folder is always preserved
@@ -592,9 +590,9 @@ jobs:
             # ('dev' is where benchmark-action/github-action-benchmark stores its
             # chart + accumulated data.js — wiping it loses chart history on every release.)
             # Gated on DEPLOY_AS_LATEST=true because the root is only repopulated
-            # (version-picker index.html, root versions.json, shared assets) in that
-            # branch below — a rebuild of an older version (deploy_as_latest=false)
-            # would otherwise strip the root and leave only /versions/<x>/ paths.
+            # (version-picker index.html, shared assets) in that branch below — a
+            # rebuild of an older version (deploy_as_latest=false) refreshes only
+            # the root versions.json and would otherwise strip the rest of the root.
             if ($env:DEPLOY_AS_LATEST -eq 'true') {
               Get-ChildItem -Path $WORK_DIR -Force | Where-Object {
                 $_.Name -notin @('.git', 'CNAME', '.nojekyll', 'versions', 'dev')
@@ -682,6 +680,14 @@ jobs:
               # Deploy site-root assets (root index.html + picker JS at /public/, etc.)
               Copy-Item -Path "$siteDir/*" -Destination $WORK_DIR -Recurse -Force
               Write-Host "✅ Copied site-root assets"
+            } else {
+              # The version picker on every page reads the ROOT versions.json only
+              # (docfx_project/public/version-picker.js). Refresh it even when this
+              # version does not become 'latest' (a prerelease, or a patch on an
+              # older line), or the docs just deployed under versions/<dir>/ could
+              # only be reached by typing their URL. Nothing else at the root changes.
+              Copy-Item -LiteralPath (Join-Path $siteDir 'versions.json') -Destination (Join-Path $WORK_DIR 'versions.json') -Force
+              Write-Host "✅ Refreshed the root versions.json"
             }
 
             # Single commit and push.
