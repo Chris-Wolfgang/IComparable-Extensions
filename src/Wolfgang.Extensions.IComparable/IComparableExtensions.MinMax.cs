@@ -11,6 +11,12 @@ public static partial class IComparableExtensions
     /// <see cref="IComparable{T}.CompareTo(T)"/>. When values compare equal, the earliest one (starting with <paramref name="value"/>) is returned.
     /// A <see langword="null"/> candidate is ignored, so the result is never <see langword="null"/>.
     /// </summary>
+    /// <remarks>
+    /// Values are ordered by <typeparamref name="T"/>'s own
+    /// <see cref="IComparable{T}.CompareTo(T)"/>, whatever it says. For <see cref="double"/> and
+    /// <see cref="float"/> that puts <c>NaN</c> before every other value, so <c>NaN</c> is the
+    /// smallest value and is returned whenever it is among the values (as <c>Math.Min</c> does).
+    /// </remarks>
     /// <typeparam name="T">The type of the values being compared.</typeparam>
     /// <param name="value">The first value.</param>
     /// <param name="other">The second value.</param>
@@ -52,6 +58,12 @@ public static partial class IComparableExtensions
     /// <paramref name="others"/>, according to <see cref="IComparable{T}.CompareTo(T)"/>. When values compare equal, the earliest one (starting with <paramref name="value"/>) is returned.
     /// A <see langword="null"/> candidate is ignored, so the result is never <see langword="null"/>.
     /// </summary>
+    /// <remarks>
+    /// Values are ordered by <typeparamref name="T"/>'s own
+    /// <see cref="IComparable{T}.CompareTo(T)"/>, whatever it says. For <see cref="double"/> and
+    /// <see cref="float"/> that puts <c>NaN</c> before every other value, so <c>NaN</c> is the
+    /// smallest value and is returned whenever it is among the values (as <c>Math.Min</c> does).
+    /// </remarks>
     /// <typeparam name="T">The type of the values being compared.</typeparam>
     /// <param name="value">The first value.</param>
     /// <param name="other">The second value.</param>
@@ -106,6 +118,12 @@ public static partial class IComparableExtensions
     /// according to <see cref="IComparable{T}.CompareTo(T)"/>. When values compare equal, the earliest one (starting with <paramref name="value"/>) is returned.
     /// A <see langword="null"/> candidate is ignored, so the result is never <see langword="null"/>.
     /// </summary>
+    /// <remarks>
+    /// Values are ordered by <typeparamref name="T"/>'s own
+    /// <see cref="IComparable{T}.CompareTo(T)"/>, whatever it says. For <see cref="double"/> and
+    /// <see cref="float"/> that puts <c>NaN</c> before every other value, so <c>NaN</c> is the
+    /// smallest value and is returned whenever it is among the values (as <c>Math.Min</c> does).
+    /// </remarks>
     /// <typeparam name="T">The type of the values being compared.</typeparam>
     /// <param name="value">The first value.</param>
     /// <param name="others">The other values. It must contain at least one element.</param>
@@ -169,6 +187,13 @@ public static partial class IComparableExtensions
     /// <see cref="IComparable{T}.CompareTo(T)"/>. When values compare equal, the earliest one (starting with <paramref name="value"/>) is returned.
     /// A <see langword="null"/> candidate is ignored, so the result is never <see langword="null"/>.
     /// </summary>
+    /// <remarks>
+    /// Values are ordered by <typeparamref name="T"/>'s own
+    /// <see cref="IComparable{T}.CompareTo(T)"/>, whatever it says. For <see cref="double"/> and
+    /// <see cref="float"/> that puts <c>NaN</c> before every other value, so <c>NaN</c> is
+    /// returned only when every value is <c>NaN</c>. <c>Math.Max</c> differs: it returns
+    /// <c>NaN</c> when either value is <c>NaN</c>.
+    /// </remarks>
     /// <typeparam name="T">The type of the values being compared.</typeparam>
     /// <param name="value">The first value.</param>
     /// <param name="other">The second value.</param>
@@ -210,6 +235,13 @@ public static partial class IComparableExtensions
     /// <paramref name="others"/>, according to <see cref="IComparable{T}.CompareTo(T)"/>. When values compare equal, the earliest one (starting with <paramref name="value"/>) is returned.
     /// A <see langword="null"/> candidate is ignored, so the result is never <see langword="null"/>.
     /// </summary>
+    /// <remarks>
+    /// Values are ordered by <typeparamref name="T"/>'s own
+    /// <see cref="IComparable{T}.CompareTo(T)"/>, whatever it says. For <see cref="double"/> and
+    /// <see cref="float"/> that puts <c>NaN</c> before every other value, so <c>NaN</c> is
+    /// returned only when every value is <c>NaN</c>. <c>Math.Max</c> differs: it returns
+    /// <c>NaN</c> when either value is <c>NaN</c>.
+    /// </remarks>
     /// <typeparam name="T">The type of the values being compared.</typeparam>
     /// <param name="value">The first value.</param>
     /// <param name="other">The second value.</param>
@@ -264,6 +296,13 @@ public static partial class IComparableExtensions
     /// according to <see cref="IComparable{T}.CompareTo(T)"/>. When values compare equal, the earliest one (starting with <paramref name="value"/>) is returned.
     /// A <see langword="null"/> candidate is ignored, so the result is never <see langword="null"/>.
     /// </summary>
+    /// <remarks>
+    /// Values are ordered by <typeparamref name="T"/>'s own
+    /// <see cref="IComparable{T}.CompareTo(T)"/>, whatever it says. For <see cref="double"/> and
+    /// <see cref="float"/> that puts <c>NaN</c> before every other value, so <c>NaN</c> is
+    /// returned only when every value is <c>NaN</c>. <c>Math.Max</c> differs: it returns
+    /// <c>NaN</c> when either value is <c>NaN</c>.
+    /// </remarks>
     /// <typeparam name="T">The type of the values being compared.</typeparam>
     /// <param name="value">The first value.</param>
     /// <param name="others">The other values. It must contain at least one element.</param>

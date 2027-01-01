@@ -138,4 +138,28 @@ public class ClampTests
 
         Assert.StartsWith("The minimum must be less than or equal to the maximum.", exception.Message, StringComparison.Ordinal);
     }
+
+
+
+    [Fact]
+    public void Clamp_when_value_is_NaN_returns_the_minimum_because_NaN_orders_first()
+    {
+        Assert.Equal(1.0, double.NaN.Clamp(1.0, 10.0));
+    }
+
+
+
+    [Fact]
+    public void Clamp_when_the_maximum_is_NaN_throws_because_NaN_orders_before_the_minimum()
+    {
+        Assert.Throws<ArgumentException>(() => 5.0.Clamp(1.0, double.NaN));
+    }
+
+
+
+    [Fact]
+    public void Clamp_when_the_minimum_is_NaN_sets_no_lower_limit()
+    {
+        Assert.Equal(-5.0, (-5.0).Clamp(double.NaN, 10.0));
+    }
 }

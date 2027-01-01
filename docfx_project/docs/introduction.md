@@ -32,7 +32,7 @@ if (value.IsInRange(min, max))
 - **`IsInRange`** — inclusive range check: `value >= lower && value <= upper`
 - **`IsInRange(lower, upper, bounds)`** — the bounds' treatment as a `RangeBounds` argument, for half-open ranges such as `lower <= value < upper`
 - **`IsGreaterThan`, `IsGreaterThanOrEqualTo`, `IsLessThan`, `IsLessThanOrEqualTo`** — single comparisons without reading the sign of `CompareTo`
-- **`Clamp`** — constrains a value to an inclusive range, like `Math.Clamp` but for any `IComparable<T>`
+- **`Clamp`** — constrains a value to an inclusive range, like `Math.Clamp` but for any `IComparable<T>`. Values are ordered by `CompareTo`, so `double.NaN` orders first and the result can differ from `Math.Clamp` (see the method's remarks)
 - **`Min` / `Max`** — the smallest or largest of two values, several values or a sequence
 - **`NearestTo`** — the candidate closest to a value, using a distance you supply
 - **Type-safe** — works with any type that implements `IComparable<T>`

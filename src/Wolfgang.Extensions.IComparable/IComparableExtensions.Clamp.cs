@@ -32,14 +32,24 @@ public static partial class IComparableExtensions
     /// <paramref name="min"/>, and the result is then <see langword="null"/>, because every
     /// value is greater than a <see langword="null"/> maximum. Check the bounds first if they
     /// can both be <see langword="null"/>.
+    /// <para>
+    /// Values are ordered by <typeparamref name="T"/>'s own
+    /// <see cref="IComparable{T}.CompareTo(T)"/>, whatever it says. For <see cref="double"/> and
+    /// <see cref="float"/> that puts <c>NaN</c> before every other value, so the result differs
+    /// from <c>Math.Clamp</c>: a <c>NaN</c> <paramref name="value"/> is below
+    /// <paramref name="min"/> and <paramref name="min"/> is returned (<c>Math.Clamp</c> returns
+    /// <c>NaN</c>), a <c>NaN</c> <paramref name="max"/> is below any other
+    /// <paramref name="min"/> and throws <see cref="ArgumentException"/>, and a <c>NaN</c>
+    /// <paramref name="min"/> sets no lower limit. Check for <c>NaN</c> first if it can occur.
+    /// </para>
     /// </remarks>
     /// <exception cref="ArgumentNullException">
     /// <paramref name="value"/> is <see langword="null"/>.
     /// </exception>
     /// <exception cref="ArgumentException">
-    /// <paramref name="min"/> is greater than <paramref name="max"/> (the same rule as
-    /// <c>Math.Clamp</c>), as decided by <see cref="Comparer{T}.Default"/>, which orders a
-    /// <see langword="null"/> bound before every other value.
+    /// <paramref name="min"/> is greater than <paramref name="max"/>, as decided by
+    /// <see cref="Comparer{T}.Default"/>, which orders a <see langword="null"/> bound, and a
+    /// <c>NaN</c> one, before every other value.
     /// </exception>
     /// <example>
     /// <code>
