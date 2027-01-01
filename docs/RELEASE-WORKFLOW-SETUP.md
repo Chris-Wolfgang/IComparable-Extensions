@@ -4,7 +4,7 @@ This guide explains how to configure a repository to use the standard `release.y
 
 ## Overview
 
-The release workflow triggers when you **publish a GitHub Release** and implements a comprehensive validation and automatic deployment process that:
+The release workflow triggers when you **push a `v*` tag** and implements a comprehensive validation and automatic deployment process that:
 - ✅ Checks the release tag matches a `<Version>` (or `<PackageVersion>`) declared in `src/`
 - ✅ Tests all target frameworks per test project on Windows
 - ✅ Enforces the per-assembly line-coverage gate (`CODECOV_MINIMUM` in `release.yaml`)
@@ -96,6 +96,8 @@ Ensure the following settings are enabled:
 3. **verify-docs-build** (Windows) — skipped when there is no `docfx_project/docfx.json`
    - Builds the DocFX site without deploying, so a docs error blocks the package instead of landing after it
 
+   **aot-smoke** runs beside it (after `validate-release`): it publishes the AOT smoke project with Native AOT on linux-x64 and linux-arm64 and runs it. `publish-nuget` waits for it too, so a trimming or AOT break blocks the package.
+
 4. **publish-nuget** (1-2 minutes, Windows) — only when packages were produced
    - `NuGet/login` mints a short-lived key via OIDC trusted publishing
    - `dotnet nuget push --skip-duplicate` for every `.nupkg`
@@ -128,7 +130,7 @@ Ensure the following settings are enabled:
 
 **Problem:** `validate-release` fails at "Validate release tag matches csproj version".
 
-**Solution:** The tag (`v1.2.3`, leading `v` optional) must equal a `<Version>` or `<PackageVersion>` declared in a `src/` csproj. Fix the csproj (or the tag), merge, delete the release and the tag, and publish again.
+**Solution:** The tag (`v1.2.3`, leading `v` optional) must equal a `<Version>` or `<PackageVersion>` declared in a `src/` csproj. Fix the csproj (or the tag), merge, delete the tag (and the draft release, if one exists), and push the tag again.
 
 ### Tests Fail on a Specific Framework
 
@@ -209,23 +211,26 @@ Before pushing a production release tag (for example `v1.0.0`):
               │                                  │
               ▼                                  ▼
 ┌────────────────────────────┐    ┌────────────────────────────┐
-│  verify-docs-build         │    │  trigger-docs → docfx.yaml │
+│  verify-docs-build         │    │  aot-smoke                 │
 │  DocFX build, no deploy    │    │  (after validate-release)  │
-└────────────────────────────┘    │  versioned deploy to       │
-              │                   │  gh-pages                  │
-              ▼ (only if docs build)└──────────────────────────┘
+└────────────────────────────┘    │  Native AOT publish + run  │
+              │                   └────────────────────────────┘
+              │                                  │
+              ▼ (only if both pass)              ▼
 ┌──────────────────────────────────────────────────────────────┐
 │  publish-nuget (Windows)                                     │
 │  • NuGet/login (OIDC trusted publishing)                     │
 │  • dotnet nuget push --skip-duplicate                        │
 └──────────────────────────────────────────────────────────────┘
-                            │
-                            ▼
-┌──────────────────────────────────────────────────────────────┐
-│  update-release-artifacts                                    │
-│  • gh release upload: *.nupkg, *.snupkg, *.bom.json,         │
-│    release-coverage.zip                                      │
-└──────────────────────────────────────────────────────────────┘
+              │                                  │
+              ▼                                  ▼
+┌────────────────────────────┐    ┌────────────────────────────┐
+│  update-release-artifacts  │    │  trigger-docs → docfx.yaml │
+│  • attach *.nupkg,         │    │  versioned deploy to       │
+│    *.snupkg, *.bom.json,   │    │  gh-pages                  │
+│    release-coverage.zip    │    └────────────────────────────┘
+│  • publish the release     │
+└────────────────────────────┘
 ```
 
 ## Support
