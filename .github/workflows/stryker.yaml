@@ -234,9 +234,15 @@ jobs:
                 exit 1
               fi
               is_test=$(printf '%s' "$is_test" | tr -d '[:space:]')
-              if [ "${is_test,,}" != "true" ]; then
-                echo "Skipping $proj: not a test project (IsTestProject=${is_test:-<empty>})"
+              if [ "${is_test,,}" = "false" ]; then
+                echo "Skipping $proj: not a test project (IsTestProject=false)"
                 continue
+              fi
+              if [ "${is_test,,}" != "true" ]; then
+                # Empty is not "no": the probe reads the outer build of a multi-target
+                # project, where Microsoft.NET.Test.Sdk may set nothing.
+                echo "::error file=$proj::Could not determine whether $proj is a test project - MSBuild returned '${is_test}' for IsTestProject. Declare <IsTestProject> in the project file."
+                exit 1
               fi
               run_one "$(dirname "$proj") (defaults)" "$(dirname "$proj")"
             done
