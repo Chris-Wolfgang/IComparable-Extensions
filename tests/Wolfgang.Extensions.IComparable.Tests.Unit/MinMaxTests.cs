@@ -436,4 +436,32 @@ public class MinMaxTests
 
         Assert.Equal("x", highest);
     }
+
+
+
+    [Fact]
+    public void Min_when_a_value_is_NaN_returns_NaN_because_NaN_orders_first()
+    {
+        Assert.True(double.IsNaN(5.0.Min(double.NaN)));
+        Assert.True(double.IsNaN(double.NaN.Min(5.0)));
+        Assert.True(double.IsNaN(5.0.Min(4.0, double.NaN, 3.0)));
+    }
+
+
+
+    [Fact]
+    public void Max_when_a_value_is_NaN_returns_the_other_value_because_NaN_orders_first()
+    {
+        Assert.Equal(5.0, 5.0.Max(double.NaN));
+        Assert.Equal(5.0, double.NaN.Max(5.0));
+        Assert.Equal(6.0, 5.0.Max(double.NaN, 6.0));
+    }
+
+
+
+    [Fact]
+    public void Max_when_every_value_is_NaN_returns_NaN()
+    {
+        Assert.True(double.IsNaN(double.NaN.Max(double.NaN)));
+    }
 }
