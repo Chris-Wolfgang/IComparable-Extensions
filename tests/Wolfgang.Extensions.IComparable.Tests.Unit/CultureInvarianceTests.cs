@@ -9,7 +9,8 @@ namespace Wolfgang.Extensions.IComparable.Tests.Unit;
 
 /// <summary>
 /// Verifies the library adds no culture-sensitivity of its own — every call to
-/// <see cref="IComparableExtensions.IsBetween{T}"/> / <see cref="IComparableExtensions.IsInRange{T}(T, T, T)"/>
+/// <see cref="IComparableExtensions.IsBetween{T}"/> / <see cref="IComparableExtensions.IsInRange{T}(T, T, T)"/>,
+/// the comparison methods, <c>Clamp</c> and <c>Min</c> / <c>Max</c>
 /// agrees with what <c>T.CompareTo(T)</c> would say under the same culture. When
 /// <c>T = string</c>, that means the extensions propagate whatever culture-sensitivity
 /// <see cref="string.CompareTo(string)"/> has (per ADR-0005). When <c>T</c> is a
@@ -72,6 +73,18 @@ public class CultureInvarianceTests
             new object[] { 90, true },     // Q2 end
             new object[] { -1, false },    // 2026-03-31
             new object[] { 91, false }     // 2026-07-01
+        );
+
+
+
+    public static IEnumerable<object[]> IntClampCases() =>
+        Cross
+        (
+            new object[] { 5, 5 },
+            new object[] { 1, 1 },       // at the lower bound
+            new object[] { 10, 10 },     // at the upper bound
+            new object[] { 0, 1 },       // below: clamped up
+            new object[] { 11, 10 }      // above: clamped down
         );
 
 
@@ -167,6 +180,92 @@ public class CultureInvarianceTests
 
 
 
+    [Theory]
+    [MemberData(nameof(IntClampCases))]
+    public void Clamp_on_int_is_culture_invariant(string cultureName, int value, int expected)
+    {
+        using var _ = new CultureScope(cultureName);
+
+        Assert.Equal(expected, value.Clamp(1, 10));
+    }
+
+
+
+    [Theory]
+    [MemberData(nameof(Cultures))]
+    public void Min_and_Max_on_int_are_culture_invariant(string cultureName)
+    {
+        using var _ = new CultureScope(cultureName);
+
+        Assert.Equal(3, 7.Min(3));
+        Assert.Equal(7, 7.Max(3));
+    }
+
+
+
+    [Theory]
+    [MemberData(nameof(Cultures))]
+    public void Comparison_methods_on_int_are_culture_invariant(string cultureName)
+    {
+        using var _ = new CultureScope(cultureName);
+
+        Assert.True(7.IsGreaterThan(3));
+        Assert.True(7.IsGreaterThanOrEqualTo(7));
+        Assert.True(3.IsLessThan(7));
+        Assert.True(7.IsLessThanOrEqualTo(7));
+    }
+
+
+
+    [Theory]
+    [MemberData(nameof(Cultures))]
+    public void Clamp_on_string_agrees_with_string_CompareTo_under_culture(string cultureName)
+    {
+        using var _ = new CultureScope(cultureName);
+
+        // Clamp checks its bounds with Comparer<T>.Default and the value with T.CompareTo.
+        // For string both are the culture-sensitive comparison, so the result must be the
+        // one the CompareTo chain gives under the same culture (ADR-0005).
+        AssertClampMatchesCompareTo("m", "a", "z");
+        AssertClampMatchesCompareTo("A", "a", "z");    // mixed case
+        AssertClampMatchesCompareTo("0", "a", "z");    // below the range
+        AssertClampMatchesCompareTo("zz", "a", "z");   // above the range
+        AssertClampMatchesCompareTo("İ", "H", "J");    // dotted capital I
+        AssertClampMatchesCompareTo("ı", "H", "J");    // dotless small i
+    }
+
+
+
+    [Theory]
+    [MemberData(nameof(Cultures))]
+    public void Min_and_Max_on_string_agree_with_string_CompareTo_under_culture(string cultureName)
+    {
+        using var _ = new CultureScope(cultureName);
+
+        AssertMinMaxMatchCompareTo("a", "A");
+        AssertMinMaxMatchCompareTo("i", "I");
+        AssertMinMaxMatchCompareTo("ı", "I");
+        AssertMinMaxMatchCompareTo("İ", "i");
+        AssertMinMaxMatchCompareTo("ß", "ss");   // compare equal under some cultures: a tie
+    }
+
+
+
+    [Theory]
+    [MemberData(nameof(Cultures))]
+    public void Comparison_methods_on_string_agree_with_string_CompareTo_under_culture(string cultureName)
+    {
+        using var _ = new CultureScope(cultureName);
+
+        AssertComparisonsMatchCompareTo("a", "A");
+        AssertComparisonsMatchCompareTo("i", "I");
+        AssertComparisonsMatchCompareTo("ı", "I");
+        AssertComparisonsMatchCompareTo("İ", "i");
+        AssertComparisonsMatchCompareTo("ß", "ss");
+    }
+
+
+
     private static IEnumerable<object[]> Cross(params object[][] rows) =>
         Cultures
             .SelectMany(culture => rows.Select(row => new[] { culture[0], row[0], row[1] }));
@@ -185,6 +284,45 @@ public class CultureInvarianceTests
     {
         var expected = value.CompareTo(lower) > 0 && value.CompareTo(upper) < 0;
         Assert.Equal(expected, value.IsBetween(lower, upper));
+    }
+
+
+
+    private static void AssertClampMatchesCompareTo(string value, string min, string max)
+    {
+        var expected = value;
+        if (value.CompareTo(min) < 0)
+        {
+            expected = min;
+        }
+        else if (value.CompareTo(max) > 0)
+        {
+            expected = max;
+        }
+
+        Assert.Equal(expected, value.Clamp(min, max));
+    }
+
+
+
+    private static void AssertMinMaxMatchCompareTo(string value, string other)
+    {
+        // A tie returns the earliest value, which is the receiver.
+        var expectedMin = value.CompareTo(other) <= 0 ? value : other;
+        var expectedMax = value.CompareTo(other) >= 0 ? value : other;
+        Assert.Equal(expectedMin, value.Min(other));
+        Assert.Equal(expectedMax, value.Max(other));
+    }
+
+
+
+    private static void AssertComparisonsMatchCompareTo(string value, string other)
+    {
+        var comparison = value.CompareTo(other);
+        Assert.Equal(comparison > 0, value.IsGreaterThan(other));
+        Assert.Equal(comparison >= 0, value.IsGreaterThanOrEqualTo(other));
+        Assert.Equal(comparison < 0, value.IsLessThan(other));
+        Assert.Equal(comparison <= 0, value.IsLessThanOrEqualTo(other));
     }
 }
 
