@@ -493,10 +493,16 @@ jobs:
         #   3. Collapse consecutive hyphens into one.
         #   4. Strip leading dots and hyphens (avoids hidden/awkward directory names).
         #   5. Fall back to "latest" if the result is empty, ".", or "..".
+        # A real deploy then requires the result to be a SemVer tag name (vMAJOR.MINOR.PATCH,
+        # optionally -PRERELEASE), the same pattern versions.json is built from. Anything else,
+        # such as a branch name from a dispatch with a blank version, would be written to a
+        # versions/ folder that versions.json never lists, and with deploy_as_latest would
+        # replace the site root and versions/latest/ with docs of an unreleased ref.
         id: dest
         env:
           INPUT_VERSION: ${{ inputs.version }}
           REF_NAME: ${{ github.ref_name }}
+          DEPLOY_TO_PAGES: ${{ inputs.deploy_to_pages != false }}
         shell: pwsh
         run: |
           $raw = if ($env:INPUT_VERSION -ne '') { $env:INPUT_VERSION } else { $env:REF_NAME }
@@ -506,6 +512,11 @@ jobs:
           $sanitized = $sanitized -replace '^[.\-]+', ''
           if ([string]::IsNullOrEmpty($sanitized) -or $sanitized -eq '.' -or $sanitized -eq '..') {
             $sanitized = 'latest'
+          }
+          $semverRe = '^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z.-]+)?$'
+          if ($env:DEPLOY_TO_PAGES -eq 'true' -and $sanitized -cnotmatch $semverRe) {
+            Write-Host "::error::Refusing to deploy docs for '$raw': the destination '$sanitized' is not a vMAJOR.MINOR.PATCH tag name. Pass the release tag as 'version', run the workflow from the tag, or untick deploy_to_pages for a dry run."
+            exit 1
           }
           Add-Content -Path $env:GITHUB_OUTPUT -Value "dir=$sanitized"
 
