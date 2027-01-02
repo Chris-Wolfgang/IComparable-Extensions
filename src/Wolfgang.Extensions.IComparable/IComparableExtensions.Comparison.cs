@@ -34,7 +34,7 @@ public static partial class IComparableExtensions
     public static bool IsGreaterThan<T>
     (
         this T value,
-        T other
+        T? other
     ) where T : IComparable<T>
     {
         if (value is null)
@@ -42,7 +42,7 @@ public static partial class IComparableExtensions
             throw new ArgumentNullException(nameof(value));
         }
 
-        return 0 < value.CompareTo(other);
+        return 0 < value.CompareTo(other!);
     }
 
 
@@ -75,7 +75,7 @@ public static partial class IComparableExtensions
     public static bool IsLessThan<T>
     (
         this T value,
-        T other
+        T? other
     ) where T : IComparable<T>
     {
         if (value is null)
@@ -83,7 +83,7 @@ public static partial class IComparableExtensions
             throw new ArgumentNullException(nameof(value));
         }
 
-        return value.CompareTo(other) < 0;
+        return value.CompareTo(other!) < 0;
     }
 
 
@@ -116,7 +116,7 @@ public static partial class IComparableExtensions
     public static bool IsGreaterThanOrEqualTo<T>
     (
         this T value,
-        T other
+        T? other
     ) where T : IComparable<T>
     {
         if (value is null)
@@ -124,7 +124,7 @@ public static partial class IComparableExtensions
             throw new ArgumentNullException(nameof(value));
         }
 
-        return 0 <= value.CompareTo(other);
+        return 0 <= value.CompareTo(other!);
     }
 
 
@@ -157,7 +157,7 @@ public static partial class IComparableExtensions
     public static bool IsLessThanOrEqualTo<T>
     (
         this T value,
-        T other
+        T? other
     ) where T : IComparable<T>
     {
         if (value is null)
@@ -165,6 +165,6 @@ public static partial class IComparableExtensions
             throw new ArgumentNullException(nameof(value));
         }
 
-        return value.CompareTo(other) <= 0;
+        return value.CompareTo(other!) <= 0;
     }
 }
