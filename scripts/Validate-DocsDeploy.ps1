@@ -6,8 +6,9 @@
 .DESCRIPTION
     Checks that the root of origin/gh-pages contains index.html, versions.json and
     .nojekyll, that versions.json is correctly structured, that every referenced
-    version folder exists with an index.html, and that the root holds nothing left
-    over from an earlier deploy.
+    version folder exists with an index.html, that versions/ holds no folder that
+    versions.json does not list, and that the root holds nothing left over from an
+    earlier deploy.
 
     Inspects a detached temporary worktree of origin/gh-pages so it validates what
     is actually deployed, not a stale local branch.
@@ -223,6 +224,7 @@ try {
     else {
         $realRoot = [System.IO.Path]::GetFullPath($workDir)
         $missing = @()
+        $listedFolders = @()
         foreach ($v in $versions) {
             $ver = Get-ExactProperty $v 'version'
             $url = Get-ExactProperty $v 'url'
@@ -236,6 +238,7 @@ try {
             }
             $folderName = $url.Trim('/')
             if (-not $folderName) { continue }
+            $listedFolders += $folderName
 
             # Reject anything that could escape the gh-pages root via parent-dir
             # traversal, backslash injection or absolute paths - defence against a
@@ -274,6 +277,25 @@ try {
         }
         else {
             Write-Pass "All versioned folders exist and contain index.html"
+        }
+
+        # The other direction: a folder under versions/ that versions.json does not list is
+        # still served, but the version picker never shows it, so nothing refreshes it and
+        # nobody sees that it is out of date. The names are compared case-sensitively,
+        # because the site's URLs are.
+        $versionsDir = Join-Path $workDir 'versions'
+        $unlisted = @()
+        if (Test-Path -LiteralPath $versionsDir -PathType Container) {
+            $unlisted = @(Get-ChildItem -LiteralPath $versionsDir -Directory -Force |
+                ForEach-Object { $_.Name } |
+                Where-Object { "versions/$_" -cnotin $listedFolders } |
+                Sort-Object)
+        }
+        foreach ($name in $unlisted) {
+            Write-Fail "versions/$name/ is deployed but versions.json does not list it - remove the folder or list the version"
+        }
+        if ($unlisted.Count -eq 0) {
+            Write-Pass "Every folder under versions/ is listed in versions.json"
         }
     }
 

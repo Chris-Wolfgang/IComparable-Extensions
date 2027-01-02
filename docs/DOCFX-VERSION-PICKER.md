@@ -84,9 +84,11 @@ Two changes from a stock DocFX project:
 ### 3. `docfx_project/versions.json` (stub)
 
 Committed as `[]` (empty array). The `docfx.yaml` workflow regenerates
-the real `versions.json` at deploy time from the set of actual `v*`
-tags that have versioned docs deployed (D6 derivation) and writes it
-to the gh-pages site root. The empty stub is the fanout-safe default —
+the real `versions.json` at deploy time from the repository's `v*`
+tags (D6 derivation) and writes it to the gh-pages site root. It does
+not look at which folders are deployed; `scripts/Validate-DocsDeploy.ps1`
+checks that the list and the folders under `versions/` agree, in both
+directions. The empty stub is the fanout-safe default —
 no DateTime-Extensions paths leak into other repos when this folder is
 synced fleet-wide.
 
