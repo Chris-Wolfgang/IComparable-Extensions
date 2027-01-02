@@ -49,8 +49,8 @@ public static partial class IComparableExtensions
     public static bool IsBetween<T>
     (
         this T value,
-        T lowerBound,
-        T upperBound
+        T? lowerBound,
+        T? upperBound
     ) where T : IComparable<T>
     {
         // Stryker disable once Statement,Block : the IsInRange overload called below throws the same ArgumentNullException for value, so removing this throw is not observable.
@@ -108,8 +108,8 @@ public static partial class IComparableExtensions
     public static bool IsInRange<T>
     (
         this T value,
-        T lowerBound,
-        T upperBound
+        T? lowerBound,
+        T? upperBound
     ) where T : IComparable<T>
     {
         // Stryker disable once Statement,Block : the IsInRange overload called below throws the same ArgumentNullException for value, so removing this throw is not observable.
@@ -177,8 +177,8 @@ public static partial class IComparableExtensions
     public static bool IsInRange<T>
     (
         this T value,
-        T lowerBound,
-        T upperBound,
+        T? lowerBound,
+        T? upperBound,
         RangeBounds bounds
     ) where T : IComparable<T>
     {
@@ -198,7 +198,7 @@ public static partial class IComparableExtensions
         }
 
         // Bitwise tests, not Enum.HasFlag, which boxes on .NET Framework.
-        var lower = value.CompareTo(lowerBound);
+        var lower = value.CompareTo(lowerBound!);
         var aboveLower = (bounds & RangeBounds.ExcludeLower) == RangeBounds.IncludeBoth
             ? 0 <= lower
             : 0 < lower;
@@ -208,7 +208,7 @@ public static partial class IComparableExtensions
             return false;
         }
 
-        var upper = value.CompareTo(upperBound);
+        var upper = value.CompareTo(upperBound!);
 
         return (bounds & RangeBounds.ExcludeUpper) == RangeBounds.IncludeBoth
             ? upper <= 0

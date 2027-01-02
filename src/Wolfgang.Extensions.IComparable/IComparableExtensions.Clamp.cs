@@ -67,8 +67,8 @@ public static partial class IComparableExtensions
     public static T Clamp<T>
     (
         this T value,
-        T min,
-        T max
+        T? min,
+        T? max
     ) where T : IComparable<T>
     {
         if (value is null)
@@ -78,7 +78,7 @@ public static partial class IComparableExtensions
 
         // Comparer<T>.Default orders a null bound before every non-null value, so a null
         // min never trips the check and the bounds keep their CompareTo semantics below.
-        if (Comparer<T>.Default.Compare(min, max) > 0)
+        if (Comparer<T>.Default.Compare(min!, max!) > 0)
         {
             throw new ArgumentException
             (
@@ -87,13 +87,13 @@ public static partial class IComparableExtensions
             );
         }
 
-        if (value.CompareTo(min) < 0)
+        if (value.CompareTo(min!) < 0)
         {
-            return min;
+            return min!;
         }
 
-        return value.CompareTo(max) > 0
-            ? max
+        return value.CompareTo(max!) > 0
+            ? max!
             : value;
     }
 }
